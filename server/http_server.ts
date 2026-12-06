@@ -1,0 +1,346 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { CompendiumStore, StoreError } from './compendium_store.ts';
+
+export interface CompendiumServerOptions {
+  store: CompendiumStore;
+  webDistDir?: string;
+  logger?: (message: string, err?: unknown) => void;
+}
+
+const MAX_STATIC_FILE_BYTES = 16 * 1024 * 1024;
+
+const SECURITY_HEADERS: Readonly<Record<string, string>> = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+};
+
+const MIME_TYPES: Readonly<Record<string, string>> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+function applySecurityHeaders(res: http.ServerResponse): void {
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+    res.setHeader(k, v);
+  }
+}
+
+function sendJson(
+  res: http.ServerResponse,
+  status: number,
+  payload: unknown,
+  headOnly: boolean,
+  extraHeaders?: Record<string, string>,
+): void {
+  const body = JSON.stringify(payload);
+  applySecurityHeaders(res);
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Content-Length', Buffer.byteLength(body));
+  if (extraHeaders) {
+    for (const [k, v] of Object.entries(extraHeaders)) {
+      res.setHeader(k, v);
+    }
+  }
+  res.writeHead(status);
+  if (headOnly) {
+    res.end();
+  } else {
+    res.end(body);
+  }
+}
+
+function parseOptionalInt(raw: string | null): number | undefined {
+  if (raw === null || raw.trim() === '') return undefined;
+  if (!/^-?\d+$/.test(raw.trim())) {
+    throw new StoreError(400, 'INVALID_INTEGER', 'Numeric query parameter must be an integer.');
+  }
+  return Number.parseInt(raw.trim(), 10);
+}
+
+function parseBoolFlag(params: URLSearchParams, ...keys: string[]): boolean {
+  for (const key of keys) {
+    const val = params.get(key);
+    if (val !== null) {
+      const lower = val.trim().toLowerCase();
+      if (lower === '1' || lower === 'true' || lower === 'yes') return true;
+      if (lower === '0' || lower === 'false' || lower === 'no' || lower === '') return false;
+      throw new StoreError(400, 'INVALID_BOOLEAN', `Invalid boolean value for '${key}'.`);
+    }
+  }
+  return false;
+}
+
+function decodeSegment(segment: string): string {
+  try {
+    const decoded = decodeURIComponent(segment);
+    if (decoded.includes('\0')) {
+      throw new StoreError(400, 'INVALID_PATH', 'Invalid path segment.');
+    }
+    return decoded;
+  } catch (err) {
+    if (err instanceof StoreError) throw err;
+    throw new StoreError(400, 'INVALID_PATH', 'Malformed URL encoding.');
+  }
+}
+
+function resolveStaticFile(webDistDir: string, pathname: string): string | null {
+  let decodedPath: string;
+  try {
+    decodedPath = decodeURIComponent(pathname);
+  } catch {
+    throw new StoreError(400, 'INVALID_PATH', 'Malformed URL encoding.');
+  }
+
+  if (decodedPath.includes('\0') || decodedPath.includes('\\')) {
+    throw new StoreError(400, 'INVALID_PATH', 'Invalid request path.');
+  }
+
+  // Reject any explicit traversal segments before resolving.
+  const segments = decodedPath.split('/');
+  if (segments.some((s) => s === '..')) {
+    throw new StoreError(403, 'FORBIDDEN_PATH', 'Path traversal is not permitted.');
+  }
+
+  const rootResolved = path.resolve(webDistDir);
+  if (!fs.existsSync(rootResolved)) return null;
+  const rootReal = fs.realpathSync(rootResolved);
+
+  const relative = decodedPath.replace(/^\/+/, '');
+  const candidate = path.resolve(rootReal, relative || 'index.html');
+  if (candidate !== rootReal && !candidate.startsWith(rootReal + path.sep)) {
+    throw new StoreError(403, 'FORBIDDEN_PATH', 'Path traversal is not permitted.');
+  }
+
+  const verifyRealFile = (filePath: string): string | null => {
+    if (!fs.existsSync(filePath)) return null;
+    const real = fs.realpathSync(filePath);
+    if (real !== rootReal && !real.startsWith(rootReal + path.sep)) {
+      throw new StoreError(403, 'FORBIDDEN_PATH', 'Path traversal is not permitted.');
+    }
+    const stat = fs.statSync(real);
+    if (!stat.isFile()) return null;
+    if (stat.size > MAX_STATIC_FILE_BYTES) {
+      throw new StoreError(413, 'PAYLOAD_TOO_LARGE', 'Static asset exceeds maximum allowed size.');
+    }
+    return real;
+  };
+
+  const direct = verifyRealFile(candidate);
+  if (direct) return direct;
+
+  // SPA fallback for client-side routes (paths without a file extension).
+  const hasExt = path.extname(relative) !== '';
+  if (!hasExt) {
+    return verifyRealFile(path.join(rootReal, 'index.html'));
+  }
+
+  return null;
+}
+
+export function createCompendiumServer(options: CompendiumServerOptions): http.Server {
+  const { store, webDistDir, logger } = options;
+
+  const server = http.createServer((req, res) => {
+    const method = (req.method ?? 'GET').toUpperCase();
+    const headOnly = method === 'HEAD';
+
+    if (method !== 'GET' && method !== 'HEAD') {
+      sendJson(
+        res,
+        405,
+        { error: 'Method not allowed', code: 'METHOD_NOT_ALLOWED' },
+        false,
+        { Allow: 'GET, HEAD' },
+      );
+      return;
+    }
+
+    try {
+      const rawUrl = req.url ?? '/';
+      // Reject raw traversal tokens before URL normalization can collapse them.
+      if (rawUrl.includes('\0') || /(?:^|\/)\.\.(?:\/|\?|#|$)|%2e%2e|%5c/i.test(rawUrl)) {
+        sendJson(res, 403, { error: 'Forbidden path', code: 'FORBIDDEN_PATH' }, headOnly);
+        return;
+      }
+
+      const parsedUrl = new URL(rawUrl, 'http://127.0.0.1');
+      const pathname = parsedUrl.pathname;
+      const qp = parsedUrl.searchParams;
+
+      if (pathname.startsWith('/api/')) {
+        handleApiRoute(pathname, qp, store, res, headOnly);
+        return;
+      }
+
+      if (webDistDir) {
+        const staticFile = resolveStaticFile(webDistDir, pathname);
+        if (staticFile) {
+          const ext = path.extname(staticFile).toLowerCase();
+          const mime = MIME_TYPES[ext] ?? 'application/octet-stream';
+          const content = fs.readFileSync(staticFile);
+          applySecurityHeaders(res);
+          res.setHeader('Content-Type', mime);
+          res.setHeader(
+            'Cache-Control',
+            ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable',
+          );
+          res.setHeader('Content-Length', content.byteLength);
+          res.writeHead(200);
+          res.end(headOnly ? undefined : content);
+          return;
+        }
+      }
+
+      sendJson(res, 404, { error: 'Not found', code: 'NOT_FOUND' }, headOnly);
+    } catch (err) {
+      if (err instanceof StoreError) {
+        sendJson(res, err.status, { error: err.message, code: err.code }, headOnly);
+        return;
+      }
+      if (logger) {
+        logger('Unhandled request error', err);
+      }
+      sendJson(res, 500, { error: 'Internal server error', code: 'INTERNAL_ERROR' }, headOnly);
+    }
+  });
+
+  server.requestTimeout = 30_000;
+  server.headersTimeout = 10_000;
+  server.keepAliveTimeout = 5_000;
+
+  return server;
+}
+
+function handleApiRoute(
+  pathname: string,
+  qp: URLSearchParams,
+  store: CompendiumStore,
+  res: http.ServerResponse,
+  headOnly: boolean,
+): void {
+  const trimmed = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const parts = trimmed.split('/').filter(Boolean);
+
+  // Expect /api/v1/...
+  if (parts.length < 3 || parts[0] !== 'api' || parts[1] !== 'v1') {
+    sendJson(res, 404, { error: 'Not found', code: 'NOT_FOUND' }, headOnly);
+    return;
+  }
+
+  const resource = parts[2];
+
+  if (resource === 'health' && parts.length === 3) {
+    sendJson(res, 200, { ok: true }, headOnly);
+    return;
+  }
+
+  if (resource === 'stats' && parts.length === 3) {
+    sendJson(res, 200, store.getStats(), headOnly);
+    return;
+  }
+
+  if (resource === 'sources' && parts.length === 3) {
+    const edition = qp.get('edition') ?? undefined;
+    sendJson(res, 200, { items: store.listSources(edition) }, headOnly);
+    return;
+  }
+
+  if (resource === 'entities' && parts.length === 4) {
+    const type = decodeSegment(parts[3]);
+    const result = store.listEntities(type, {
+      edition: qp.get('edition') ?? undefined,
+      mode: qp.get('mode') ?? undefined,
+      q: qp.get('q') ?? undefined,
+      book: qp.get('book') ?? undefined,
+      category: qp.get('category') ?? undefined,
+      hideLeaks: parseBoolFlag(qp, 'hide_leaks', 'exclude_leaks'),
+      sort: qp.get('sort') ?? undefined,
+      limit: parseOptionalInt(qp.get('limit')),
+      offset: parseOptionalInt(qp.get('offset')),
+    });
+    sendJson(res, 200, result, headOnly);
+    return;
+  }
+
+  if (resource === 'entities' && parts.length === 5) {
+    const type = decodeSegment(parts[3]);
+    const slug = decodeSegment(parts[4]);
+    const mode = qp.get('mode') ?? 'raw';
+    const entity = store.getEntity(type, slug, mode);
+    if (!entity) {
+      sendJson(res, 404, { error: 'Entity not found', code: 'NOT_FOUND' }, headOnly);
+      return;
+    }
+    sendJson(res, 200, entity, headOnly);
+    return;
+  }
+
+  if (resource === 'search' && parts.length === 3) {
+    const q = qp.get('q') ?? '';
+    const result = store.search({
+      q,
+      edition: qp.get('edition') ?? undefined,
+      mode: qp.get('mode') ?? undefined,
+      hideLeaks: parseBoolFlag(qp, 'hide_leaks', 'exclude_leaks'),
+      limit: parseOptionalInt(qp.get('limit')),
+    });
+    sendJson(res, 200, result, headOnly);
+    return;
+  }
+
+  if (resource === 'pages' && parts.length === 4) {
+    const masterRef = decodeSegment(parts[3]);
+    const page = store.getPage(masterRef);
+    if (!page) {
+      sendJson(res, 404, { error: 'Page not found', code: 'NOT_FOUND' }, headOnly);
+      return;
+    }
+    sendJson(res, 200, page, headOnly);
+    return;
+  }
+
+  if (resource === 'issues' && parts.length === 3) {
+    const items = store.getIssues({
+      severity: qp.get('severity') ?? undefined,
+      category: qp.get('category') ?? undefined,
+      status: qp.get('status') ?? undefined,
+      q: qp.get('q') ?? undefined,
+    });
+    sendJson(res, 200, { items }, headOnly);
+    return;
+  }
+
+  if (resource === 'issues' && parts.length === 4) {
+    const issueCode = decodeSegment(parts[3]);
+    const matches = store.getIssues({ issueCode });
+    if (matches.length === 0) {
+      sendJson(res, 404, { error: 'Issue not found', code: 'NOT_FOUND' }, headOnly);
+      return;
+    }
+    sendJson(res, 200, matches[0], headOnly);
+    return;
+  }
+
+  sendJson(res, 404, { error: 'Not found', code: 'NOT_FOUND' }, headOnly);
+}

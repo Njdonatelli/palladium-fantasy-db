@@ -1,0 +1,488 @@
+{
+  "queries": [
+    {
+      "id": "sources_by_edition",
+      "type": "SELECT",
+      "table": "sources",
+      "description": "Filter 23 source books by edition (2e/1e/All) ordered by book_code",
+      "where_conditions": [
+        {
+          "column": "edition",
+          "operator": "=",
+          "selectivity": 0.4
+        }
+      ],
+      "join_conditions": [],
+      "order_by": [
+        {"column": "divider_master_page", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 2000,
+      "avg_execution_time_ms": 1.2
+    },
+    {
+      "id": "book_pages_by_book_and_src_page",
+      "type": "SELECT",
+      "table": "book_pages",
+      "description": "Lookup verbatim page by book_code and src_pdf_page or printed_page",
+      "where_conditions": [
+        {
+          "column": "book_code",
+          "operator": "=",
+          "selectivity": 0.05
+        },
+        {
+          "column": "printed_page",
+          "operator": "=",
+          "selectivity": 0.95
+        }
+      ],
+      "join_conditions": [],
+      "order_by": [
+        {"column": "master_page", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 3500,
+      "avg_execution_time_ms": 3.5
+    },
+    {
+      "id": "book_pages_megaverse_quarantine",
+      "type": "SELECT",
+      "table": "book_pages",
+      "description": "Audit all pages flagged with Megaverse/Rifts/M.D.C. leakage per book",
+      "where_conditions": [
+        {
+          "column": "megaverse_leak_flag",
+          "operator": "=",
+          "selectivity": 0.08
+        },
+        {
+          "column": "book_code",
+          "operator": "=",
+          "selectivity": 0.05
+        }
+      ],
+      "join_conditions": [],
+      "order_by": [
+        {"column": "master_page", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 400,
+      "avg_execution_time_ms": 8.0
+    },
+    {
+      "id": "toc_by_book_level",
+      "type": "SELECT",
+      "table": "toc_entries",
+      "description": "Render book table of contents filtered by level and ordered by sort_order",
+      "where_conditions": [
+        {
+          "column": "book_code",
+          "operator": "=",
+          "selectivity": 0.05
+        },
+        {
+          "column": "level",
+          "operator": "<=",
+          "selectivity": 0.5
+        }
+      ],
+      "join_conditions": [],
+      "order_by": [
+        {"column": "sort_order", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 1200,
+      "avg_execution_time_ms": 4.2
+    },
+    {
+      "id": "occs_browse_filter",
+      "type": "SELECT",
+      "table": "occs",
+      "description": "Browse O.C.C.s filtered by category, NPC flag, and Megaverse quarantine",
+      "where_conditions": [
+        {
+          "column": "category",
+          "operator": "=",
+          "selectivity": 0.2
+        },
+        {
+          "column": "is_npc_only",
+          "operator": "=",
+          "selectivity": 0.15
+        },
+        {
+          "column": "megaverse_leak_flag",
+          "operator": "=",
+          "selectivity": 0.05
+        }
+      ],
+      "join_conditions": [
+        {
+          "local_column": "master_page",
+          "foreign_table": "book_pages",
+          "foreign_column": "master_page",
+          "join_type": "INNER"
+        }
+      ],
+      "order_by": [
+        {"column": "name", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 1800,
+      "avg_execution_time_ms": 6.4
+    },
+    {
+      "id": "races_browse_filter",
+      "type": "SELECT",
+      "table": "races",
+      "description": "Browse Races/R.C.C.s filtered by race_type and Megaverse quarantine",
+      "where_conditions": [
+        {
+          "column": "race_type",
+          "operator": "=",
+          "selectivity": 0.2
+        },
+        {
+          "column": "megaverse_leak_flag",
+          "operator": "=",
+          "selectivity": 0.05
+        }
+      ],
+      "join_conditions": [
+        {
+          "local_column": "master_page",
+          "foreign_table": "book_pages",
+          "foreign_column": "master_page",
+          "join_type": "INNER"
+        }
+      ],
+      "order_by": [
+        {"column": "name", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 1400,
+      "avg_execution_time_ms": 5.1
+    },
+    {
+      "id": "creatures_bestiary_filter",
+      "type": "SELECT",
+      "table": "creatures",
+      "description": "Browse Bestiary filtered by creature_type and alignment",
+      "where_conditions": [
+        {
+          "column": "creature_type",
+          "operator": "=",
+          "selectivity": 0.12
+        },
+        {
+          "column": "megaverse_leak_flag",
+          "operator": "=",
+          "selectivity": 0.05
+        }
+      ],
+      "join_conditions": [
+        {
+          "local_column": "master_page",
+          "foreign_table": "book_pages",
+          "foreign_column": "master_page",
+          "join_type": "INNER"
+        }
+      ],
+      "order_by": [
+        {"column": "name", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 2200,
+      "avg_execution_time_ms": 9.8
+    },
+    {
+      "id": "spells_tradition_level_ppe",
+      "type": "SELECT",
+      "table": "spells",
+      "description": "Browse Spells filtered by tradition, spell_level, and max P.P.E. cost",
+      "where_conditions": [
+        {
+          "column": "tradition",
+          "operator": "=",
+          "selectivity": 0.1
+        },
+        {
+          "column": "spell_level",
+          "operator": "=",
+          "selectivity": 0.08
+        },
+        {
+          "column": "ppe_cost_min",
+          "operator": "<=",
+          "selectivity": 0.35
+        }
+      ],
+      "join_conditions": [
+        {
+          "local_column": "master_page",
+          "foreign_table": "book_pages",
+          "foreign_column": "master_page",
+          "join_type": "INNER"
+        }
+      ],
+      "order_by": [
+        {"column": "spell_level", "direction": "ASC"},
+        {"column": "name", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 3000,
+      "avg_execution_time_ms": 11.4
+    },
+    {
+      "id": "psionics_category_isp",
+      "type": "SELECT",
+      "table": "psionics",
+      "description": "Browse Psionics by category and I.S.P. cost ceiling",
+      "where_conditions": [
+        {
+          "column": "category",
+          "operator": "=",
+          "selectivity": 0.25
+        },
+        {
+          "column": "isp_cost_min",
+          "operator": "<=",
+          "selectivity": 0.4
+        }
+      ],
+      "join_conditions": [],
+      "order_by": [
+        {"column": "isp_cost_min", "direction": "ASC"},
+        {"column": "name", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 1100,
+      "avg_execution_time_ms": 4.9
+    },
+    {
+      "id": "skills_category_wp",
+      "type": "SELECT",
+      "table": "skills",
+      "description": "Browse Skills by category and weapon proficiency flag",
+      "where_conditions": [
+        {
+          "column": "category",
+          "operator": "=",
+          "selectivity": 0.1
+        },
+        {
+          "column": "is_wp",
+          "operator": "=",
+          "selectivity": 0.2
+        }
+      ],
+      "join_conditions": [],
+      "order_by": [
+        {"column": "name", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 1600,
+      "avg_execution_time_ms": 5.3
+    },
+    {
+      "id": "items_type_subtype_cost",
+      "type": "SELECT",
+      "table": "items",
+      "description": "Browse Equipment, Weapons, Armor, and Rune Weapons by item_type and cost",
+      "where_conditions": [
+        {
+          "column": "item_type",
+          "operator": "=",
+          "selectivity": 0.12
+        },
+        {
+          "column": "subtype",
+          "operator": "=",
+          "selectivity": 0.08
+        },
+        {
+          "column": "cost_gold",
+          "operator": "<=",
+          "selectivity": 0.4
+        }
+      ],
+      "join_conditions": [],
+      "order_by": [
+        {"column": "cost_gold", "direction": "ASC"},
+        {"column": "name", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 1900,
+      "avg_execution_time_ms": 8.7
+    },
+    {
+      "id": "deities_pantheon_rank",
+      "type": "SELECT",
+      "table": "deities",
+      "description": "Browse Deities, Demon/Deevil Lords, and Old Ones by pantheon and rank",
+      "where_conditions": [
+        {
+          "column": "pantheon",
+          "operator": "=",
+          "selectivity": 0.15
+        },
+        {
+          "column": "deity_rank",
+          "operator": "=",
+          "selectivity": 0.18
+        }
+      ],
+      "join_conditions": [],
+      "order_by": [
+        {"column": "name", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 950,
+      "avg_execution_time_ms": 4.4
+    },
+    {
+      "id": "locations_type_region",
+      "type": "SELECT",
+      "table": "locations",
+      "description": "Browse Gazetteer by location_type and parent_region",
+      "where_conditions": [
+        {
+          "column": "location_type",
+          "operator": "=",
+          "selectivity": 0.15
+        },
+        {
+          "column": "parent_region",
+          "operator": "=",
+          "selectivity": 0.1
+        }
+      ],
+      "join_conditions": [],
+      "order_by": [
+        {"column": "name", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 1300,
+      "avg_execution_time_ms": 6.1
+    },
+    {
+      "id": "rules_by_category",
+      "type": "SELECT",
+      "table": "rules",
+      "description": "Browse Core Rules & Mechanics tables by rule_category",
+      "where_conditions": [
+        {
+          "column": "rule_category",
+          "operator": "=",
+          "selectivity": 0.12
+        }
+      ],
+      "join_conditions": [],
+      "order_by": [
+        {"column": "name", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 1500,
+      "avg_execution_time_ms": 3.8
+    },
+    {
+      "id": "rules_issues_console_filter",
+      "type": "SELECT",
+      "table": "rules_issues",
+      "description": "Filter Rules Issues console by status, severity, and category",
+      "where_conditions": [
+        {
+          "column": "status",
+          "operator": "=",
+          "selectivity": 0.3
+        },
+        {
+          "column": "severity",
+          "operator": "=",
+          "selectivity": 0.25
+        },
+        {
+          "column": "category",
+          "operator": "=",
+          "selectivity": 0.15
+        }
+      ],
+      "join_conditions": [],
+      "order_by": [
+        {"column": "issue_code", "direction": "ASC"}
+      ],
+      "group_by": [],
+      "frequency": 1200,
+      "avg_execution_time_ms": 5.5
+    },
+    {
+      "id": "rectifications_overlay_lookup",
+      "type": "SELECT",
+      "table": "rectifications",
+      "description": "Hot RAW-vs-Rectified overlay lookup by target_table, target_slug, effective_edition, is_active",
+      "where_conditions": [
+        {
+          "column": "target_table",
+          "operator": "=",
+          "selectivity": 0.12
+        },
+        {
+          "column": "target_slug",
+          "operator": "=",
+          "selectivity": 0.95
+        },
+        {
+          "column": "is_active",
+          "operator": "=",
+          "selectivity": 0.9
+        },
+        {
+          "column": "effective_edition",
+          "operator": "IN",
+          "selectivity": 0.6
+        }
+      ],
+      "join_conditions": [
+        {
+          "local_column": "issue_id",
+          "foreign_table": "rules_issues",
+          "foreign_column": "id",
+          "join_type": "INNER"
+        }
+      ],
+      "order_by": [],
+      "group_by": [],
+      "frequency": 4500,
+      "avg_execution_time_ms": 3.2
+    },
+    {
+      "id": "crossrefs_bidirectional_lookup",
+      "type": "SELECT",
+      "table": "entity_crossrefs",
+      "description": "Fetch cross-references from or to an entity filtered by relation_type",
+      "where_conditions": [
+        {
+          "column": "from_entity_type",
+          "operator": "=",
+          "selectivity": 0.15
+        },
+        {
+          "column": "from_entity_slug",
+          "operator": "=",
+          "selectivity": 0.95
+        },
+        {
+          "column": "relation_type",
+          "operator": "=",
+          "selectivity": 0.2
+        }
+      ],
+      "join_conditions": [],
+      "order_by": [],
+      "group_by": [],
+      "frequency": 2800,
+      "avg_execution_time_ms": 4.1
+    }
+  ]
+}

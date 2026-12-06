@@ -1,0 +1,2014 @@
+{
+  "analysis_summary": {
+    "tables_analyzed": 17,
+    "query_patterns_analyzed": 17,
+    "existing_indexes": 44,
+    "total_recommendations": 51,
+    "high_priority_recommendations": 0,
+    "redundancy_issues_found": 21
+  },
+  "index_recommendations": {
+    "high_priority": [],
+    "medium_priority": [
+      {
+        "recommendation_id": "78750142",
+        "table": "book_pages",
+        "recommended_index": {
+          "name": "idx_book_pages_printed_page",
+          "table": "book_pages",
+          "columns": [
+            "printed_page"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE printed_page = queries (used 3500 times)",
+        "query_patterns_helped": [
+          "book_pages_by_book_and_src_page"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_book_pages_printed_page ON book_pages (printed_page);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.2213,
+          "estimated_reduction": "22%"
+        }
+      },
+      {
+        "recommendation_id": "56a6e6cd",
+        "table": "book_pages",
+        "recommended_index": {
+          "name": "idx_book_pages_book_code_printed_page",
+          "table": "book_pages",
+          "columns": [
+            "book_code",
+            "printed_page"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: book_code, printed_page",
+        "query_patterns_helped": [
+          "book_pages_by_book_and_src_page"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 2 columns)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_book_pages_book_code_printed_page ON book_pages (book_code, printed_page);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "book_code": 0.2213,
+            "printed_page": 0.2213
+          },
+          "combined_selectivity": 0.2213,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "b9580c72",
+        "table": "book_pages",
+        "recommended_index": {
+          "name": "idx_book_pages_covering_book_code_printed_page_master_page",
+          "table": "book_pages",
+          "columns": [
+            "book_code",
+            "printed_page",
+            "master_page"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "book_pages_by_book_and_src_page"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 3 columns)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_book_pages_covering_book_code_printed_page_master_page ON book_pages (book_code, printed_page, master_page);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.2213,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "513d12a9",
+        "table": "book_pages",
+        "recommended_index": {
+          "name": "idx_book_pages_book_code_megaverse_leak_flag",
+          "table": "book_pages",
+          "columns": [
+            "book_code",
+            "megaverse_leak_flag"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: book_code, megaverse_leak_flag",
+        "query_patterns_helped": [
+          "book_pages_megaverse_quarantine"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 2 columns)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_book_pages_book_code_megaverse_leak_flag ON book_pages (book_code, megaverse_leak_flag);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "book_code": 0.2213,
+            "megaverse_leak_flag": 0.0015
+          },
+          "combined_selectivity": 0.1114,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "7d1ec756",
+        "table": "book_pages",
+        "recommended_index": {
+          "name": "idx_book_pages_covering_5811",
+          "table": "book_pages",
+          "columns": [
+            "megaverse_leak_flag",
+            "book_code",
+            "master_page"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "book_pages_megaverse_quarantine"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 3 columns)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_book_pages_covering_5811 ON book_pages (megaverse_leak_flag, book_code, master_page);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.2213,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "acb049b7",
+        "table": "toc_entries",
+        "recommended_index": {
+          "name": "idx_toc_entries_level",
+          "table": "toc_entries",
+          "columns": [
+            "level"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE level <= queries (used 1200 times)",
+        "query_patterns_helped": [
+          "toc_by_book_level"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_toc_entries_level ON toc_entries (level);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "b37c74b7",
+        "table": "occs",
+        "recommended_index": {
+          "name": "idx_occs_is_npc_only",
+          "table": "occs",
+          "columns": [
+            "is_npc_only"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE is_npc_only = queries (used 1800 times)",
+        "query_patterns_helped": [
+          "occs_browse_filter"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_occs_is_npc_only ON occs (is_npc_only);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "10aac053",
+        "table": "occs",
+        "recommended_index": {
+          "name": "idx_occs_megaverse_leak_flag",
+          "table": "occs",
+          "columns": [
+            "megaverse_leak_flag"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE megaverse_leak_flag = queries (used 1800 times)",
+        "query_patterns_helped": [
+          "occs_browse_filter"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_occs_megaverse_leak_flag ON occs (megaverse_leak_flag);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "c7d71e34",
+        "table": "races",
+        "recommended_index": {
+          "name": "idx_races_megaverse_leak_flag",
+          "table": "races",
+          "columns": [
+            "megaverse_leak_flag"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE megaverse_leak_flag = queries (used 1400 times)",
+        "query_patterns_helped": [
+          "races_browse_filter"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_races_megaverse_leak_flag ON races (megaverse_leak_flag);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "8cae0be7",
+        "table": "creatures",
+        "recommended_index": {
+          "name": "idx_creatures_megaverse_leak_flag",
+          "table": "creatures",
+          "columns": [
+            "megaverse_leak_flag"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE megaverse_leak_flag = queries (used 2200 times)",
+        "query_patterns_helped": [
+          "creatures_bestiary_filter"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_creatures_megaverse_leak_flag ON creatures (megaverse_leak_flag);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "5c8eb513",
+        "table": "spells",
+        "recommended_index": {
+          "name": "idx_spells_spell_level",
+          "table": "spells",
+          "columns": [
+            "spell_level"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE spell_level = queries (used 3000 times)",
+        "query_patterns_helped": [
+          "spells_tradition_level_ppe"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_spells_spell_level ON spells (spell_level);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "ee77e43a",
+        "table": "spells",
+        "recommended_index": {
+          "name": "idx_spells_ppe_cost_min",
+          "table": "spells",
+          "columns": [
+            "ppe_cost_min"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE ppe_cost_min <= queries (used 3000 times)",
+        "query_patterns_helped": [
+          "spells_tradition_level_ppe"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_spells_ppe_cost_min ON spells (ppe_cost_min);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0225,
+          "estimated_reduction": "2%"
+        }
+      },
+      {
+        "recommendation_id": "d404b1bf",
+        "table": "psionics",
+        "recommended_index": {
+          "name": "idx_psionics_isp_cost_min",
+          "table": "psionics",
+          "columns": [
+            "isp_cost_min"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE isp_cost_min <= queries (used 1100 times)",
+        "query_patterns_helped": [
+          "psionics_category_isp"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_psionics_isp_cost_min ON psionics (isp_cost_min);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0045,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "f6ad0520",
+        "table": "skills",
+        "recommended_index": {
+          "name": "idx_skills_is_wp",
+          "table": "skills",
+          "columns": [
+            "is_wp"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE is_wp = queries (used 1600 times)",
+        "query_patterns_helped": [
+          "skills_category_wp"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_skills_is_wp ON skills (is_wp);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "d28f287c",
+        "table": "items",
+        "recommended_index": {
+          "name": "idx_items_subtype",
+          "table": "items",
+          "columns": [
+            "subtype"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE subtype = queries (used 1900 times)",
+        "query_patterns_helped": [
+          "items_type_subtype_cost"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_items_subtype ON items (subtype);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "1db47f84",
+        "table": "items",
+        "recommended_index": {
+          "name": "idx_items_cost_gold",
+          "table": "items",
+          "columns": [
+            "cost_gold"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE cost_gold <= queries (used 1900 times)",
+        "query_patterns_helped": [
+          "items_type_subtype_cost"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_items_cost_gold ON items (cost_gold);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.015,
+          "estimated_reduction": "1%"
+        }
+      },
+      {
+        "recommendation_id": "12d3b9a3",
+        "table": "deities",
+        "recommended_index": {
+          "name": "idx_deities_deity_rank",
+          "table": "deities",
+          "columns": [
+            "deity_rank"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE deity_rank = queries (used 950 times)",
+        "query_patterns_helped": [
+          "deities_pantheon_rank"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_deities_deity_rank ON deities (deity_rank);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "216f79d7",
+        "table": "locations",
+        "recommended_index": {
+          "name": "idx_locations_parent_region",
+          "table": "locations",
+          "columns": [
+            "parent_region"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE parent_region = queries (used 1300 times)",
+        "query_patterns_helped": [
+          "locations_type_region"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_locations_parent_region ON locations (parent_region);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0125,
+          "estimated_reduction": "1%"
+        }
+      },
+      {
+        "recommendation_id": "27ef4ade",
+        "table": "rules_issues",
+        "recommended_index": {
+          "name": "idx_rules_issues_severity",
+          "table": "rules_issues",
+          "columns": [
+            "severity"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE severity = queries (used 1200 times)",
+        "query_patterns_helped": [
+          "rules_issues_console_filter"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_rules_issues_severity ON rules_issues (severity);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "c39774fb",
+        "table": "rules_issues",
+        "recommended_index": {
+          "name": "idx_rules_issues_category",
+          "table": "rules_issues",
+          "columns": [
+            "category"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE category = queries (used 1200 times)",
+        "query_patterns_helped": [
+          "rules_issues_console_filter"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_rules_issues_category ON rules_issues (category);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "77bb49c0",
+        "table": "rectifications",
+        "recommended_index": {
+          "name": "idx_rectifications_target_slug",
+          "table": "rectifications",
+          "columns": [
+            "target_slug"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE target_slug = queries (used 4500 times)",
+        "query_patterns_helped": [
+          "rectifications_overlay_lookup"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_rectifications_target_slug ON rectifications (target_slug);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.002,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "d7af888a",
+        "table": "rectifications",
+        "recommended_index": {
+          "name": "idx_rectifications_is_active",
+          "table": "rectifications",
+          "columns": [
+            "is_active"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE is_active = queries (used 4500 times)",
+        "query_patterns_helped": [
+          "rectifications_overlay_lookup"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_rectifications_is_active ON rectifications (is_active);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "996850e0",
+        "table": "rectifications",
+        "recommended_index": {
+          "name": "idx_rectifications_effective_edition",
+          "table": "rectifications",
+          "columns": [
+            "effective_edition"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE effective_edition IN queries (used 4500 times)",
+        "query_patterns_helped": [
+          "rectifications_overlay_lookup"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_rectifications_effective_edition ON rectifications (effective_edition);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      },
+      {
+        "recommendation_id": "8f92b376",
+        "table": "entity_crossrefs",
+        "recommended_index": {
+          "name": "idx_entity_crossrefs_from_entity_slug",
+          "table": "entity_crossrefs",
+          "columns": [
+            "from_entity_slug"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE from_entity_slug = queries (used 2800 times)",
+        "query_patterns_helped": [
+          "crossrefs_bidirectional_lookup"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_entity_crossrefs_from_entity_slug ON entity_crossrefs (from_entity_slug);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.03,
+          "estimated_reduction": "3%"
+        }
+      },
+      {
+        "recommendation_id": "fa429b6a",
+        "table": "entity_crossrefs",
+        "recommended_index": {
+          "name": "idx_entity_crossrefs_relation_type",
+          "table": "entity_crossrefs",
+          "columns": [
+            "relation_type"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize WHERE relation_type = queries (used 2800 times)",
+        "query_patterns_helped": [
+          "crossrefs_bidirectional_lookup"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Low (single column)",
+        "priority": 3,
+        "sql_statement": "CREATE INDEX idx_entity_crossrefs_relation_type ON entity_crossrefs (relation_type);",
+        "selectivity_analysis": {
+          "column_selectivity": 0.0015,
+          "estimated_reduction": "0%"
+        }
+      }
+    ],
+    "low_priority": [
+      {
+        "recommendation_id": "8d0972af",
+        "table": "sources",
+        "recommended_index": {
+          "name": "idx_sources_covering_edition_divider_master_page",
+          "table": "sources",
+          "columns": [
+            "edition",
+            "divider_master_page"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "sources_by_edition"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 2 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_sources_covering_edition_divider_master_page ON sources (edition, divider_master_page);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.0015,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "03e4d913",
+        "table": "toc_entries",
+        "recommended_index": {
+          "name": "idx_toc_entries_book_code_level",
+          "table": "toc_entries",
+          "columns": [
+            "book_code",
+            "level"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: book_code, level",
+        "query_patterns_helped": [
+          "toc_by_book_level"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 2 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_toc_entries_book_code_level ON toc_entries (book_code, level);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "book_code": 0.19,
+            "level": 0.0015
+          },
+          "combined_selectivity": 0.09575,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "2c54a60b",
+        "table": "toc_entries",
+        "recommended_index": {
+          "name": "idx_toc_entries_covering_book_code_level_sort_order",
+          "table": "toc_entries",
+          "columns": [
+            "book_code",
+            "level",
+            "sort_order"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "toc_by_book_level"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 3 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_toc_entries_covering_book_code_level_sort_order ON toc_entries (book_code, level, sort_order);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.19,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "fe0c12d9",
+        "table": "occs",
+        "recommended_index": {
+          "name": "idx_occs_category_is_npc_only_megaverse_leak_flag",
+          "table": "occs",
+          "columns": [
+            "category",
+            "is_npc_only",
+            "megaverse_leak_flag"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: category, is_npc_only, megaverse_leak_flag",
+        "query_patterns_helped": [
+          "occs_browse_filter"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 3 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_occs_category_is_npc_only_megaverse_leak_flag ON occs (category, is_npc_only, megaverse_leak_flag);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "category": 0.0015,
+            "is_npc_only": 0.0015,
+            "megaverse_leak_flag": 0.0015
+          },
+          "combined_selectivity": 0.0015000000000000002,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "652ef390",
+        "table": "occs",
+        "recommended_index": {
+          "name": "idx_occs_covering_category_is_npc_only_megaverse_leak_flag",
+          "table": "occs",
+          "columns": [
+            "category",
+            "is_npc_only",
+            "megaverse_leak_flag",
+            "name"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "occs_browse_filter"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 4 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_occs_covering_category_is_npc_only_megaverse_leak_flag ON occs (category, is_npc_only, megaverse_leak_flag, name);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.0015,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "32683f68",
+        "table": "races",
+        "recommended_index": {
+          "name": "idx_races_race_type_megaverse_leak_flag",
+          "table": "races",
+          "columns": [
+            "race_type",
+            "megaverse_leak_flag"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: race_type, megaverse_leak_flag",
+        "query_patterns_helped": [
+          "races_browse_filter"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 2 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_races_race_type_megaverse_leak_flag ON races (race_type, megaverse_leak_flag);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "race_type": 0.0015,
+            "megaverse_leak_flag": 0.0015
+          },
+          "combined_selectivity": 0.0015,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "f0639dc8",
+        "table": "races",
+        "recommended_index": {
+          "name": "idx_races_covering_race_type_megaverse_leak_flag_name",
+          "table": "races",
+          "columns": [
+            "race_type",
+            "megaverse_leak_flag",
+            "name"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "races_browse_filter"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 3 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_races_covering_race_type_megaverse_leak_flag_name ON races (race_type, megaverse_leak_flag, name);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.0015,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "cec1a755",
+        "table": "creatures",
+        "recommended_index": {
+          "name": "idx_creatures_creature_type_megaverse_leak_flag",
+          "table": "creatures",
+          "columns": [
+            "creature_type",
+            "megaverse_leak_flag"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: creature_type, megaverse_leak_flag",
+        "query_patterns_helped": [
+          "creatures_bestiary_filter"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 2 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_creatures_creature_type_megaverse_leak_flag ON creatures (creature_type, megaverse_leak_flag);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "creature_type": 0.0015,
+            "megaverse_leak_flag": 0.0015
+          },
+          "combined_selectivity": 0.0015,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "b8c91d14",
+        "table": "creatures",
+        "recommended_index": {
+          "name": "idx_creatures_covering_creature_type_megaverse_leak_flag_name",
+          "table": "creatures",
+          "columns": [
+            "creature_type",
+            "megaverse_leak_flag",
+            "name"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "creatures_bestiary_filter"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 3 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_creatures_covering_creature_type_megaverse_leak_flag_name ON creatures (creature_type, megaverse_leak_flag, name);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.0015,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "95db34b6",
+        "table": "spells",
+        "recommended_index": {
+          "name": "idx_spells_ppe_cost_min_tradition_spell_level",
+          "table": "spells",
+          "columns": [
+            "ppe_cost_min",
+            "tradition",
+            "spell_level"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: ppe_cost_min, tradition, spell_level",
+        "query_patterns_helped": [
+          "spells_tradition_level_ppe"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 3 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_spells_ppe_cost_min_tradition_spell_level ON spells (ppe_cost_min, tradition, spell_level);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "ppe_cost_min": 0.0225,
+            "tradition": 0.0015,
+            "spell_level": 0.0015
+          },
+          "combined_selectivity": 0.008499999999999999,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "8ed4f8df",
+        "table": "spells",
+        "recommended_index": {
+          "name": "idx_spells_covering_tradition_spell_level_ppe_cost_min",
+          "table": "spells",
+          "columns": [
+            "tradition",
+            "spell_level",
+            "ppe_cost_min",
+            "name"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "spells_tradition_level_ppe"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 4 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_spells_covering_tradition_spell_level_ppe_cost_min ON spells (tradition, spell_level, ppe_cost_min, name);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.0015,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "915ad561",
+        "table": "psionics",
+        "recommended_index": {
+          "name": "idx_psionics_isp_cost_min_category",
+          "table": "psionics",
+          "columns": [
+            "isp_cost_min",
+            "category"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: isp_cost_min, category",
+        "query_patterns_helped": [
+          "psionics_category_isp"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 2 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_psionics_isp_cost_min_category ON psionics (isp_cost_min, category);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "isp_cost_min": 0.0045,
+            "category": 0.0015
+          },
+          "combined_selectivity": 0.003,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "b0d5de2d",
+        "table": "psionics",
+        "recommended_index": {
+          "name": "idx_psionics_covering_category_isp_cost_min_name",
+          "table": "psionics",
+          "columns": [
+            "category",
+            "isp_cost_min",
+            "name"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "psionics_category_isp"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 3 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_psionics_covering_category_isp_cost_min_name ON psionics (category, isp_cost_min, name);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.0045,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "e3a10b3e",
+        "table": "skills",
+        "recommended_index": {
+          "name": "idx_skills_category_is_wp",
+          "table": "skills",
+          "columns": [
+            "category",
+            "is_wp"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: category, is_wp",
+        "query_patterns_helped": [
+          "skills_category_wp"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 2 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_skills_category_is_wp ON skills (category, is_wp);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "category": 0.0015,
+            "is_wp": 0.0015
+          },
+          "combined_selectivity": 0.0015,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "1b2fd242",
+        "table": "skills",
+        "recommended_index": {
+          "name": "idx_skills_covering_category_is_wp_name",
+          "table": "skills",
+          "columns": [
+            "category",
+            "is_wp",
+            "name"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "skills_category_wp"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 3 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_skills_covering_category_is_wp_name ON skills (category, is_wp, name);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.0015,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "0522dd1a",
+        "table": "items",
+        "recommended_index": {
+          "name": "idx_items_cost_gold_item_type_subtype",
+          "table": "items",
+          "columns": [
+            "cost_gold",
+            "item_type",
+            "subtype"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: cost_gold, item_type, subtype",
+        "query_patterns_helped": [
+          "items_type_subtype_cost"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 3 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_items_cost_gold_item_type_subtype ON items (cost_gold, item_type, subtype);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "cost_gold": 0.015,
+            "item_type": 0.0015,
+            "subtype": 0.0015
+          },
+          "combined_selectivity": 0.005999999999999999,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "798f88da",
+        "table": "items",
+        "recommended_index": {
+          "name": "idx_items_covering_item_type_subtype_cost_gold",
+          "table": "items",
+          "columns": [
+            "item_type",
+            "subtype",
+            "cost_gold",
+            "name"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "items_type_subtype_cost"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 4 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_items_covering_item_type_subtype_cost_gold ON items (item_type, subtype, cost_gold, name);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.0015,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "11c73f85",
+        "table": "deities",
+        "recommended_index": {
+          "name": "idx_deities_pantheon_deity_rank",
+          "table": "deities",
+          "columns": [
+            "pantheon",
+            "deity_rank"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: pantheon, deity_rank",
+        "query_patterns_helped": [
+          "deities_pantheon_rank"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 2 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_deities_pantheon_deity_rank ON deities (pantheon, deity_rank);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "pantheon": 0.004,
+            "deity_rank": 0.0015
+          },
+          "combined_selectivity": 0.00275,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "b94a7b1b",
+        "table": "deities",
+        "recommended_index": {
+          "name": "idx_deities_covering_pantheon_deity_rank_name",
+          "table": "deities",
+          "columns": [
+            "pantheon",
+            "deity_rank",
+            "name"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "deities_pantheon_rank"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 3 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_deities_covering_pantheon_deity_rank_name ON deities (pantheon, deity_rank, name);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.004,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "43a0cb02",
+        "table": "locations",
+        "recommended_index": {
+          "name": "idx_locations_parent_region_location_type",
+          "table": "locations",
+          "columns": [
+            "parent_region",
+            "location_type"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: parent_region, location_type",
+        "query_patterns_helped": [
+          "locations_type_region"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 2 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_locations_parent_region_location_type ON locations (parent_region, location_type);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "parent_region": 0.0125,
+            "location_type": 0.0015
+          },
+          "combined_selectivity": 0.007,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "7d046b5e",
+        "table": "locations",
+        "recommended_index": {
+          "name": "idx_locations_covering_location_type_parent_region_name",
+          "table": "locations",
+          "columns": [
+            "location_type",
+            "parent_region",
+            "name"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "locations_type_region"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 3 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_locations_covering_location_type_parent_region_name ON locations (location_type, parent_region, name);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.0125,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "89aed787",
+        "table": "rules",
+        "recommended_index": {
+          "name": "idx_rules_covering_rule_category_name",
+          "table": "rules",
+          "columns": [
+            "rule_category",
+            "name"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "rules_by_category"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 2 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_rules_covering_rule_category_name ON rules (rule_category, name);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.0015,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "02c70815",
+        "table": "rules_issues",
+        "recommended_index": {
+          "name": "idx_rules_issues_status_severity_category",
+          "table": "rules_issues",
+          "columns": [
+            "status",
+            "severity",
+            "category"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: status, severity, category",
+        "query_patterns_helped": [
+          "rules_issues_console_filter"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 3 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_rules_issues_status_severity_category ON rules_issues (status, severity, category);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "status": 0.0015,
+            "severity": 0.0015,
+            "category": 0.0015
+          },
+          "combined_selectivity": 0.0015000000000000002,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "6d18642f",
+        "table": "rules_issues",
+        "recommended_index": {
+          "name": "idx_rules_issues_covering_status_severity_category",
+          "table": "rules_issues",
+          "columns": [
+            "status",
+            "severity",
+            "category",
+            "issue_code"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": [],
+          "size_estimate": null
+        },
+        "reason": "Covering index for WHERE + ORDER BY optimization",
+        "query_patterns_helped": [
+          "rules_issues_console_filter"
+        ],
+        "estimated_benefit": "High (eliminates table lookups for SELECT)",
+        "estimated_overhead": "High (covering index with 4 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_rules_issues_covering_status_severity_category ON rules_issues (status, severity, category, issue_code);",
+        "selectivity_analysis": {
+          "main_columns_selectivity": 0.0015,
+          "covering_benefit": "Eliminates table lookup for SELECT queries"
+        }
+      },
+      {
+        "recommendation_id": "8a408de9",
+        "table": "rectifications",
+        "recommended_index": {
+          "name": "idx_rectifications_composite_8711",
+          "table": "rectifications",
+          "columns": [
+            "target_table",
+            "target_slug",
+            "is_active",
+            "effective_edition"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: target_table, target_slug, is_active, effective_edition",
+        "query_patterns_helped": [
+          "rectifications_overlay_lookup"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 4 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_rectifications_composite_8711 ON rectifications (target_table, target_slug, is_active, effective_edition);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "target_table": 0.002,
+            "target_slug": 0.002,
+            "is_active": 0.0015,
+            "effective_edition": 0.0015
+          },
+          "combined_selectivity": 0.00175,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      },
+      {
+        "recommendation_id": "56da6838",
+        "table": "entity_crossrefs",
+        "recommended_index": {
+          "name": "idx_entity_crossrefs_composite_8769",
+          "table": "entity_crossrefs",
+          "columns": [
+            "from_entity_slug",
+            "from_entity_type",
+            "relation_type"
+          ],
+          "unique": false,
+          "index_type": "btree",
+          "partial_condition": null,
+          "include_columns": null,
+          "size_estimate": null
+        },
+        "reason": "Optimize multi-column WHERE conditions: from_entity_slug, from_entity_type, relation_type",
+        "query_patterns_helped": [
+          "crossrefs_bidirectional_lookup"
+        ],
+        "estimated_benefit": "Medium",
+        "estimated_overhead": "Medium (composite index with 3 columns)",
+        "priority": 4,
+        "sql_statement": "CREATE INDEX idx_entity_crossrefs_composite_8769 ON entity_crossrefs (from_entity_slug, from_entity_type, relation_type);",
+        "selectivity_analysis": {
+          "column_selectivities": {
+            "from_entity_slug": 0.03,
+            "from_entity_type": 0.0015,
+            "relation_type": 0.0015
+          },
+          "combined_selectivity": 0.011000000000000001,
+          "column_order_rationale": "Ordered by selectivity (most selective first)"
+        }
+      }
+    ]
+  },
+  "redundancy_analysis": [
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_creatures_master_page_end"
+      ],
+      "table": "creatures",
+      "description": "Index 'idx_creatures_master_page_end' columns ['master_page_end'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_creatures_master_page_end;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_deities_master_page_end"
+      ],
+      "table": "deities",
+      "description": "Index 'idx_deities_master_page_end' columns ['master_page_end'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_deities_master_page_end;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_deities_master_page"
+      ],
+      "table": "deities",
+      "description": "Index 'idx_deities_master_page' columns ['master_page'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_deities_master_page;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_entity_crossrefs_evidence_mp"
+      ],
+      "table": "entity_crossrefs",
+      "description": "Index 'idx_entity_crossrefs_evidence_mp' columns ['evidence_master_page'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_entity_crossrefs_evidence_mp;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_items_master_page_end"
+      ],
+      "table": "items",
+      "description": "Index 'idx_items_master_page_end' columns ['master_page_end'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_items_master_page_end;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_items_master_page"
+      ],
+      "table": "items",
+      "description": "Index 'idx_items_master_page' columns ['master_page'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_items_master_page;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_locations_master_page_end"
+      ],
+      "table": "locations",
+      "description": "Index 'idx_locations_master_page_end' columns ['master_page_end'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_locations_master_page_end;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_locations_master_page"
+      ],
+      "table": "locations",
+      "description": "Index 'idx_locations_master_page' columns ['master_page'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_locations_master_page;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_occs_master_page_end"
+      ],
+      "table": "occs",
+      "description": "Index 'idx_occs_master_page_end' columns ['master_page_end'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_occs_master_page_end;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_psionics_master_page_end"
+      ],
+      "table": "psionics",
+      "description": "Index 'idx_psionics_master_page_end' columns ['master_page_end'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_psionics_master_page_end;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_psionics_master_page"
+      ],
+      "table": "psionics",
+      "description": "Index 'idx_psionics_master_page' columns ['master_page'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_psionics_master_page;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_races_master_page_end"
+      ],
+      "table": "races",
+      "description": "Index 'idx_races_master_page_end' columns ['master_page_end'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_races_master_page_end;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_rules_master_page_end"
+      ],
+      "table": "rules",
+      "description": "Index 'idx_rules_master_page_end' columns ['master_page_end'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_rules_master_page_end;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_rules_master_page"
+      ],
+      "table": "rules",
+      "description": "Index 'idx_rules_master_page' columns ['master_page'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_rules_master_page;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_rules_issues_entity"
+      ],
+      "table": "rules_issues",
+      "description": "Index 'idx_rules_issues_entity' columns ['affected_entity_type', 'affected_entity_slug'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_rules_issues_entity;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_rules_issues_secondary_mp"
+      ],
+      "table": "rules_issues",
+      "description": "Index 'idx_rules_issues_secondary_mp' columns ['secondary_master_page'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_rules_issues_secondary_mp;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_rules_issues_primary_mp"
+      ],
+      "table": "rules_issues",
+      "description": "Index 'idx_rules_issues_primary_mp' columns ['primary_master_page'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_rules_issues_primary_mp;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_skills_master_page_end"
+      ],
+      "table": "skills",
+      "description": "Index 'idx_skills_master_page_end' columns ['master_page_end'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_skills_master_page_end;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_skills_master_page"
+      ],
+      "table": "skills",
+      "description": "Index 'idx_skills_master_page' columns ['master_page'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_skills_master_page;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_spells_master_page_end"
+      ],
+      "table": "spells",
+      "description": "Index 'idx_spells_master_page_end' columns ['master_page_end'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_spells_master_page_end;"
+      ]
+    },
+    {
+      "issue_type": "UNUSED",
+      "affected_indexes": [
+        "idx_toc_entries_master_page"
+      ],
+      "table": "toc_entries",
+      "description": "Index 'idx_toc_entries_master_page' columns ['master_page'] are not used in any query patterns",
+      "recommendation": "Consider dropping this index if it's truly unused (verify with query logs)",
+      "sql_statements": [
+        "-- Review usage before dropping\n-- DROP INDEX idx_toc_entries_master_page;"
+      ]
+    }
+  ],
+  "size_estimates": {
+    "book_pages": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 10,
+      "index_overhead_per_column_mb": 2
+    },
+    "creatures": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 15,
+      "index_overhead_per_column_mb": 2
+    },
+    "deities": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 15,
+      "index_overhead_per_column_mb": 2
+    },
+    "entity_crossrefs": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 15,
+      "index_overhead_per_column_mb": 2
+    },
+    "items": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 15,
+      "index_overhead_per_column_mb": 2
+    },
+    "locations": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 15,
+      "index_overhead_per_column_mb": 2
+    },
+    "occs": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 15,
+      "index_overhead_per_column_mb": 2
+    },
+    "psionics": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 15,
+      "index_overhead_per_column_mb": 2
+    },
+    "races": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 15,
+      "index_overhead_per_column_mb": 2
+    },
+    "rectifications": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 10,
+      "index_overhead_per_column_mb": 2
+    },
+    "rules": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 15,
+      "index_overhead_per_column_mb": 2
+    },
+    "rules_issues": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 20,
+      "index_overhead_per_column_mb": 2
+    },
+    "schema_migrations": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 0,
+      "index_overhead_per_column_mb": 2
+    },
+    "skills": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 15,
+      "index_overhead_per_column_mb": 2
+    },
+    "sources": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 5,
+      "index_overhead_per_column_mb": 2
+    },
+    "spells": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 15,
+      "index_overhead_per_column_mb": 2
+    },
+    "toc_entries": {
+      "estimated_table_rows": 10000,
+      "existing_indexes_size_mb": 10,
+      "index_overhead_per_column_mb": 2
+    }
+  },
+  "sql_statements": {
+    "create_indexes": [
+      "CREATE INDEX idx_book_pages_printed_page ON book_pages (printed_page);",
+      "CREATE INDEX idx_book_pages_book_code_printed_page ON book_pages (book_code, printed_page);",
+      "CREATE INDEX idx_book_pages_covering_book_code_printed_page_master_page ON book_pages (book_code, printed_page, master_page);",
+      "CREATE INDEX idx_book_pages_book_code_megaverse_leak_flag ON book_pages (book_code, megaverse_leak_flag);",
+      "CREATE INDEX idx_book_pages_covering_5811 ON book_pages (megaverse_leak_flag, book_code, master_page);",
+      "CREATE INDEX idx_toc_entries_level ON toc_entries (level);",
+      "CREATE INDEX idx_occs_is_npc_only ON occs (is_npc_only);",
+      "CREATE INDEX idx_occs_megaverse_leak_flag ON occs (megaverse_leak_flag);",
+      "CREATE INDEX idx_races_megaverse_leak_flag ON races (megaverse_leak_flag);",
+      "CREATE INDEX idx_creatures_megaverse_leak_flag ON creatures (megaverse_leak_flag);",
+      "CREATE INDEX idx_spells_spell_level ON spells (spell_level);",
+      "CREATE INDEX idx_spells_ppe_cost_min ON spells (ppe_cost_min);",
+      "CREATE INDEX idx_psionics_isp_cost_min ON psionics (isp_cost_min);",
+      "CREATE INDEX idx_skills_is_wp ON skills (is_wp);",
+      "CREATE INDEX idx_items_subtype ON items (subtype);",
+      "CREATE INDEX idx_items_cost_gold ON items (cost_gold);",
+      "CREATE INDEX idx_deities_deity_rank ON deities (deity_rank);",
+      "CREATE INDEX idx_locations_parent_region ON locations (parent_region);",
+      "CREATE INDEX idx_rules_issues_severity ON rules_issues (severity);",
+      "CREATE INDEX idx_rules_issues_category ON rules_issues (category);",
+      "CREATE INDEX idx_rectifications_target_slug ON rectifications (target_slug);",
+      "CREATE INDEX idx_rectifications_is_active ON rectifications (is_active);",
+      "CREATE INDEX idx_rectifications_effective_edition ON rectifications (effective_edition);",
+      "CREATE INDEX idx_entity_crossrefs_from_entity_slug ON entity_crossrefs (from_entity_slug);",
+      "CREATE INDEX idx_entity_crossrefs_relation_type ON entity_crossrefs (relation_type);",
+      "CREATE INDEX idx_sources_covering_edition_divider_master_page ON sources (edition, divider_master_page);",
+      "CREATE INDEX idx_toc_entries_book_code_level ON toc_entries (book_code, level);",
+      "CREATE INDEX idx_toc_entries_covering_book_code_level_sort_order ON toc_entries (book_code, level, sort_order);",
+      "CREATE INDEX idx_occs_category_is_npc_only_megaverse_leak_flag ON occs (category, is_npc_only, megaverse_leak_flag);",
+      "CREATE INDEX idx_occs_covering_category_is_npc_only_megaverse_leak_flag ON occs (category, is_npc_only, megaverse_leak_flag, name);",
+      "CREATE INDEX idx_races_race_type_megaverse_leak_flag ON races (race_type, megaverse_leak_flag);",
+      "CREATE INDEX idx_races_covering_race_type_megaverse_leak_flag_name ON races (race_type, megaverse_leak_flag, name);",
+      "CREATE INDEX idx_creatures_creature_type_megaverse_leak_flag ON creatures (creature_type, megaverse_leak_flag);",
+      "CREATE INDEX idx_creatures_covering_creature_type_megaverse_leak_flag_name ON creatures (creature_type, megaverse_leak_flag, name);",
+      "CREATE INDEX idx_spells_ppe_cost_min_tradition_spell_level ON spells (ppe_cost_min, tradition, spell_level);",
+      "CREATE INDEX idx_spells_covering_tradition_spell_level_ppe_cost_min ON spells (tradition, spell_level, ppe_cost_min, name);",
+      "CREATE INDEX idx_psionics_isp_cost_min_category ON psionics (isp_cost_min, category);",
+      "CREATE INDEX idx_psionics_covering_category_isp_cost_min_name ON psionics (category, isp_cost_min, name);",
+      "CREATE INDEX idx_skills_category_is_wp ON skills (category, is_wp);",
+      "CREATE INDEX idx_skills_covering_category_is_wp_name ON skills (category, is_wp, name);",
+      "CREATE INDEX idx_items_cost_gold_item_type_subtype ON items (cost_gold, item_type, subtype);",
+      "CREATE INDEX idx_items_covering_item_type_subtype_cost_gold ON items (item_type, subtype, cost_gold, name);",
+      "CREATE INDEX idx_deities_pantheon_deity_rank ON deities (pantheon, deity_rank);",
+      "CREATE INDEX idx_deities_covering_pantheon_deity_rank_name ON deities (pantheon, deity_rank, name);",
+      "CREATE INDEX idx_locations_parent_region_location_type ON locations (parent_region, location_type);",
+      "CREATE INDEX idx_locations_covering_location_type_parent_region_name ON locations (location_type, parent_region, name);",
+      "CREATE INDEX idx_rules_covering_rule_category_name ON rules (rule_category, name);",
+      "CREATE INDEX idx_rules_issues_status_severity_category ON rules_issues (status, severity, category);",
+      "CREATE INDEX idx_rules_issues_covering_status_severity_category ON rules_issues (status, severity, category, issue_code);",
+      "CREATE INDEX idx_rectifications_composite_8711 ON rectifications (target_table, target_slug, is_active, effective_edition);",
+      "CREATE INDEX idx_entity_crossrefs_composite_8769 ON entity_crossrefs (from_entity_slug, from_entity_type, relation_type);"
+    ],
+    "drop_redundant": [
+      "-- Review usage before dropping\n-- DROP INDEX idx_creatures_master_page_end;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_deities_master_page_end;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_deities_master_page;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_entity_crossrefs_evidence_mp;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_items_master_page_end;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_items_master_page;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_locations_master_page_end;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_locations_master_page;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_occs_master_page_end;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_psionics_master_page_end;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_psionics_master_page;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_races_master_page_end;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_rules_master_page_end;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_rules_master_page;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_rules_issues_entity;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_rules_issues_secondary_mp;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_rules_issues_primary_mp;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_skills_master_page_end;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_skills_master_page;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_spells_master_page_end;",
+      "-- Review usage before dropping\n-- DROP INDEX idx_toc_entries_master_page;"
+    ]
+  },
+  "performance_impact": {
+    "query_optimization": {
+      "queries_improved": 17,
+      "high_impact_queries": 15,
+      "benefit_distribution": {
+        "Medium": 36,
+        "High (eliminates table lookups for SELECT)": 15
+      }
+    },
+    "write_overhead": {
+      "total_new_indexes": 51,
+      "estimated_insert_overhead": "255%",
+      "tables_most_affected": [
+        [
+          "book_pages",
+          5
+        ],
+        [
+          "occs",
+          4
+        ],
+        [
+          "spells",
+          4
+        ]
+      ]
+    },
+    "storage_impact": {}
+  }
+}

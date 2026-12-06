@@ -1,0 +1,10 @@
+﻿node_modules/
+web/node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/palladium_fantasy.db
+data/palladium_fantasy.db-shm
+data/palladium_fantasy.db-wal
+web/dist/
+web/tsconfig.tsbuildinfo

@@ -1,0 +1,2379 @@
+{
+  "tables": {
+    "book_pages": {
+      "columns": {
+        "master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 4426
+        },
+        "master_ref": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 4426
+        },
+        "book_code": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 2213,
+          "foreign_key": "sources.book_code"
+        },
+        "src_pdf_page": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 2213
+        },
+        "printed_page": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 2213
+        },
+        "is_divider": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "char_count": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 2213,
+          "default": "0"
+        },
+        "raw_text": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 2213,
+          "default": "''"
+        },
+        "megaverse_leak_flag": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "megaverse_leak_terms": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 2213
+        }
+      },
+      "primary_key": [
+        "master_page"
+      ],
+      "unique_constraints": [
+        [
+          "book_code",
+          "src_pdf_page"
+        ],
+        [
+          "master_ref"
+        ]
+      ],
+      "check_constraints": {
+        "chk_book_pages_1": "master_page >= 1",
+        "chk_book_pages_2": "master_ref GLOB 'M-[0-9][0-9][0-9][0-9]'",
+        "chk_book_pages_3": "is_divider IN (0, 1)",
+        "chk_book_pages_4": "(is_divider = 1 AND src_pdf_page IS NULL) OR (is_divider = 0 AND src_pdf_page >= 1)",
+        "chk_book_pages_5": "printed_page IS NULL OR printed_page >= 1",
+        "chk_book_pages_6": "char_count >= 0",
+        "chk_book_pages_7": "megaverse_leak_flag IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_book_pages_leak_book_mp",
+          "columns": [
+            "megaverse_leak_flag",
+            "book_code",
+            "master_page"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_book_pages_book_printed_mp",
+          "columns": [
+            "book_code",
+            "printed_page",
+            "master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "creatures": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 350
+        },
+        "slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 350
+        },
+        "name": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "creature_type": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "alignment": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "attributes_json": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "hit_points": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "sdc": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "natural_ar": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "ppe": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "isp": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "horror_factor": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "attacks_per_melee": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "damage_summary": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "bonuses_summary": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "magic_psionics_summary": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "habitat": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "size_length": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "vulnerabilities": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "summary": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 175,
+          "foreign_key": "book_pages.master_page"
+        },
+        "master_page_end": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 175,
+          "foreign_key": "book_pages.master_page"
+        },
+        "raw_excerpt": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 175
+        },
+        "megaverse_leak_flag": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 175,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "slug"
+        ]
+      ],
+      "check_constraints": {
+        "chk_creatures_1": "creature_type IN ('monster', 'animal', 'dragon', 'demon', 'deevil', 'faerie', 'undead', 'alien_intelligence', 'elemental', 'construct', 'other')",
+        "chk_creatures_2": "master_page_end IS NULL OR master_page_end >= master_page",
+        "chk_creatures_3": "megaverse_leak_flag IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_creatures_type_leak_name",
+          "columns": [
+            "creature_type",
+            "megaverse_leak_flag",
+            "name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_creatures_master_page_end",
+          "columns": [
+            "master_page_end"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_creatures_master_page",
+          "columns": [
+            "master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "deities": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 80
+        },
+        "slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 80
+        },
+        "name": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "pantheon": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "deity_rank": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "alignment": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "domains": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "attributes_json": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "hit_points": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "sdc": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "natural_ar": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "ppe": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "isp": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "horror_factor": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "holy_symbols": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "priest_powers": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "summary": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 40,
+          "foreign_key": "book_pages.master_page"
+        },
+        "master_page_end": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 40,
+          "foreign_key": "book_pages.master_page"
+        },
+        "raw_excerpt": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 40
+        },
+        "megaverse_leak_flag": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 40,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "slug"
+        ]
+      ],
+      "check_constraints": {
+        "chk_deities_1": "deity_rank IN ('greater_god', 'lesser_god', 'demigod', 'old_one', 'demon_lord', 'deevil_lord', 'elemental_lord', 'spirit_totem', 'other')",
+        "chk_deities_2": "master_page_end IS NULL OR master_page_end >= master_page",
+        "chk_deities_3": "megaverse_leak_flag IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_deities_pantheon_rank_name",
+          "columns": [
+            "pantheon",
+            "deity_rank",
+            "name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_deities_master_page_end",
+          "columns": [
+            "master_page_end"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_deities_master_page",
+          "columns": [
+            "master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "entity_crossrefs": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 600
+        },
+        "from_entity_type": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "from_entity_slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 300
+        },
+        "to_entity_type": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "to_entity_slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 300
+        },
+        "relation_type": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "evidence_master_page": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 300,
+          "foreign_key": "book_pages.master_page"
+        },
+        "note": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 300
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "from_entity_type",
+          "from_entity_slug",
+          "to_entity_type",
+          "to_entity_slug",
+          "relation_type"
+        ]
+      ],
+      "check_constraints": {
+        "chk_entity_crossrefs_1": "from_entity_type IN ('occs', 'races', 'creatures', 'spells', 'psionics', 'skills', 'items', 'deities', 'locations', 'rules', 'rules_issues')",
+        "chk_entity_crossrefs_2": "to_entity_type IN ('occs', 'races', 'creatures', 'spells', 'psionics', 'skills', 'items', 'deities', 'locations', 'rules', 'rules_issues')",
+        "chk_entity_crossrefs_3": "relation_type IN ('edition_counterpart', 'grants_skill', 'grants_spell', 'grants_psionic', 'allowed_race', 'inhabits', 'worships', 'wields', 'references', 'contradicts', 'supersedes')"
+      },
+      "indexes": [
+        {
+          "name": "idx_entity_crossrefs_evidence_mp",
+          "columns": [
+            "evidence_master_page"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_entity_crossrefs_to_rel",
+          "columns": [
+            "to_entity_type",
+            "to_entity_slug",
+            "relation_type"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_entity_crossrefs_from_rel",
+          "columns": [
+            "from_entity_type",
+            "from_entity_slug",
+            "relation_type"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "items": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 300
+        },
+        "slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 300
+        },
+        "name": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 150
+        },
+        "item_type": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "subtype": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "damage": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 150
+        },
+        "armor_rating": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 150
+        },
+        "sdc": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 150
+        },
+        "weight": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 150
+        },
+        "item_range": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 150
+        },
+        "cost_text": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 150
+        },
+        "cost_gold": {
+          "type": "REAL",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 150
+        },
+        "alignment": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 150
+        },
+        "powers_properties": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 150
+        },
+        "description": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 150
+        },
+        "master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 150,
+          "foreign_key": "book_pages.master_page"
+        },
+        "master_page_end": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 150,
+          "foreign_key": "book_pages.master_page"
+        },
+        "raw_excerpt": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 150
+        },
+        "megaverse_leak_flag": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 150,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "slug"
+        ]
+      ],
+      "check_constraints": {
+        "chk_items_1": "item_type IN ('weapon', 'armor', 'shield', 'gear', 'herb_poison', 'crystal_item', 'rune_weapon', 'magic_item', 'potion', 'vehicle_ship', 'other')",
+        "chk_items_2": "armor_rating IS NULL OR armor_rating BETWEEN 0 AND 25",
+        "chk_items_3": "cost_gold IS NULL OR cost_gold >= 0",
+        "chk_items_4": "master_page_end IS NULL OR master_page_end >= master_page",
+        "chk_items_5": "megaverse_leak_flag IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_items_type_sub_cost_name",
+          "columns": [
+            "item_type",
+            "subtype",
+            "cost_gold",
+            "name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_items_master_page_end",
+          "columns": [
+            "master_page_end"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_items_master_page",
+          "columns": [
+            "master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "locations": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 250
+        },
+        "slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 250
+        },
+        "name": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 125
+        },
+        "location_type": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "parent_region": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 125
+        },
+        "population": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 125
+        },
+        "government_ruler": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 125
+        },
+        "alignment_tendency": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 125
+        },
+        "major_races": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 125
+        },
+        "economy_trade": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 125
+        },
+        "military_notes": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 125
+        },
+        "summary": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 125
+        },
+        "master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 125,
+          "foreign_key": "book_pages.master_page"
+        },
+        "master_page_end": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 125,
+          "foreign_key": "book_pages.master_page"
+        },
+        "raw_excerpt": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 125
+        },
+        "megaverse_leak_flag": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 125,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "slug"
+        ]
+      ],
+      "check_constraints": {
+        "chk_locations_1": "location_type IN ('continent', 'region', 'kingdom_empire', 'city', 'town_village', 'fort_castle', 'ruin_dungeon', 'island', 'landmark', 'plane_dimension', 'other')",
+        "chk_locations_2": "master_page_end IS NULL OR master_page_end >= master_page",
+        "chk_locations_3": "megaverse_leak_flag IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_locations_type_region_name",
+          "columns": [
+            "location_type",
+            "parent_region",
+            "name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_locations_master_page_end",
+          "columns": [
+            "master_page_end"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_locations_master_page",
+          "columns": [
+            "master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "occs": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 120
+        },
+        "slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 120
+        },
+        "name": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "category": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "alignment_restriction": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "attribute_requirements": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "racial_restrictions": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "base_sdc": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "base_ppe": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "base_isp": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "hand_to_hand": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "occ_skills_json": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "occ_related_skills_note": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "secondary_skills_note": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "special_abilities_json": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "starting_equipment": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "starting_money": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "xp_table_ref": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "is_npc_only": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "summary": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 60,
+          "foreign_key": "book_pages.master_page"
+        },
+        "master_page_end": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 60,
+          "foreign_key": "book_pages.master_page"
+        },
+        "raw_excerpt": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 60
+        },
+        "megaverse_leak_flag": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 60,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "slug"
+        ]
+      ],
+      "check_constraints": {
+        "chk_occs_1": "category IN ('men_of_arms', 'men_of_magic', 'clergy', 'psychic', 'optional', 'npc_villain', 'other')",
+        "chk_occs_2": "is_npc_only IN (0, 1)",
+        "chk_occs_3": "master_page_end IS NULL OR master_page_end >= master_page",
+        "chk_occs_4": "megaverse_leak_flag IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_occs_cat_npc_leak_name",
+          "columns": [
+            "category",
+            "is_npc_only",
+            "megaverse_leak_flag",
+            "name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_occs_master_page_end",
+          "columns": [
+            "master_page_end"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_occs_master_page",
+          "columns": [
+            "master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "psionics": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 90
+        },
+        "slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 90
+        },
+        "name": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 45
+        },
+        "category": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "isp_cost": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 45
+        },
+        "isp_cost_min": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 45
+        },
+        "power_range": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 45
+        },
+        "duration": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 45
+        },
+        "saving_throw": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 45
+        },
+        "length_of_trance": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 45
+        },
+        "base_chance_of_success": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 45
+        },
+        "description": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 45
+        },
+        "master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 45,
+          "foreign_key": "book_pages.master_page"
+        },
+        "master_page_end": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 45,
+          "foreign_key": "book_pages.master_page"
+        },
+        "raw_excerpt": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 45
+        },
+        "megaverse_leak_flag": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 45,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "slug"
+        ]
+      ],
+      "check_constraints": {
+        "chk_psionics_1": "category IN ('healing', 'physical', 'sensitive', 'super', 'other')",
+        "chk_psionics_2": "isp_cost_min IS NULL OR isp_cost_min >= 0",
+        "chk_psionics_3": "master_page_end IS NULL OR master_page_end >= master_page",
+        "chk_psionics_4": "megaverse_leak_flag IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_psionics_cat_isp_name",
+          "columns": [
+            "category",
+            "isp_cost_min",
+            "name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_psionics_master_page_end",
+          "columns": [
+            "master_page_end"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_psionics_master_page",
+          "columns": [
+            "master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "races": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 60
+        },
+        "slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 60
+        },
+        "name": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "race_type": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "alignment_tendency": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "attributes_json": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "hit_points_formula": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "sdc_formula": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "ppe_formula": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "isp_formula": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "natural_ar": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "horror_factor": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "size_height": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "weight": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "lifespan": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "disposition": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "natural_abilities_json": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "allowed_occs_note": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "summary": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 30,
+          "foreign_key": "book_pages.master_page"
+        },
+        "master_page_end": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30,
+          "foreign_key": "book_pages.master_page"
+        },
+        "raw_excerpt": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "megaverse_leak_flag": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 30,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "slug"
+        ]
+      ],
+      "check_constraints": {
+        "chk_races_1": "race_type IN ('core_pc', 'optional_pc', 'rcc', 'monster_race', 'fae', 'other')",
+        "chk_races_2": "natural_ar IS NULL OR natural_ar BETWEEN 0 AND 20",
+        "chk_races_3": "horror_factor IS NULL OR horror_factor BETWEEN 1 AND 30",
+        "chk_races_4": "master_page_end IS NULL OR master_page_end >= master_page",
+        "chk_races_5": "megaverse_leak_flag IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_races_type_leak_name",
+          "columns": [
+            "race_type",
+            "megaverse_leak_flag",
+            "name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_races_master_page_end",
+          "columns": [
+            "master_page_end"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_races_master_page",
+          "columns": [
+            "master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "rectifications": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 40
+        },
+        "slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 40
+        },
+        "issue_id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20,
+          "foreign_key": "rules_issues.id"
+        },
+        "target_table": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20
+        },
+        "target_slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20
+        },
+        "patch_mode": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20,
+          "default": "'merge'"
+        },
+        "rectified_patch_json": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20
+        },
+        "rationale": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20
+        },
+        "effective_edition": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "'2e'"
+        },
+        "is_active": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "1"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "slug"
+        ]
+      ],
+      "check_constraints": {
+        "chk_rectifications_1": "target_table IN ('occs', 'races', 'creatures', 'spells', 'psionics', 'skills', 'items', 'deities', 'locations', 'rules', 'book_pages')",
+        "chk_rectifications_2": "patch_mode IN ('merge', 'replace_field', 'quarantine', 'note_only')",
+        "chk_rectifications_3": "effective_edition IN ('2e', '1e', 'all')",
+        "chk_rectifications_4": "is_active IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_rectifications_target_active_ed",
+          "columns": [
+            "target_table",
+            "target_slug",
+            "is_active",
+            "effective_edition"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_rectifications_issue_id",
+          "columns": [
+            "issue_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "rules": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 60
+        },
+        "slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 60
+        },
+        "name": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "rule_category": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "summary": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "mechanics_json": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "body_text": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 30,
+          "foreign_key": "book_pages.master_page"
+        },
+        "master_page_end": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 30,
+          "foreign_key": "book_pages.master_page"
+        },
+        "raw_excerpt": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 30
+        },
+        "megaverse_leak_flag": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 30,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "slug"
+        ]
+      ],
+      "check_constraints": {
+        "chk_rules_1": "rule_category IN ('attributes', 'combat', 'armor_damage', 'saving_throws', 'magic', 'psionics', 'skills', 'experience', 'alignment', 'movement_env', 'equipment_economy', 'gm_guidance', 'other')",
+        "chk_rules_2": "master_page_end IS NULL OR master_page_end >= master_page",
+        "chk_rules_3": "megaverse_leak_flag IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_rules_category_name",
+          "columns": [
+            "rule_category",
+            "name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_rules_master_page_end",
+          "columns": [
+            "master_page_end"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_rules_master_page",
+          "columns": [
+            "master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "rules_issues": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 40
+        },
+        "issue_code": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 40
+        },
+        "title": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20
+        },
+        "category": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "severity": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "status": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "'open'"
+        },
+        "affected_entity_type": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "affected_entity_slug": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 20
+        },
+        "primary_master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20,
+          "foreign_key": "book_pages.master_page"
+        },
+        "secondary_master_page": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 20,
+          "foreign_key": "book_pages.master_page"
+        },
+        "raw_quote_primary": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20
+        },
+        "raw_quote_secondary": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 20
+        },
+        "analysis": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20
+        },
+        "recommended_ruling": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 20,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "issue_code"
+        ]
+      ],
+      "check_constraints": {
+        "chk_rules_issues_1": "issue_code GLOB 'PF-ISS-[0-9][0-9][0-9]*'",
+        "chk_rules_issues_2": "category IN ('edition_drift', 'combat_ar_action', 'magic_ppe_saves', 'skill_caps', 'race_occ_eligibility', 'megaverse_leak', 'source_anomaly', 'stat_contradiction', 'other')",
+        "chk_rules_issues_3": "severity IN ('critical', 'high', 'medium', 'low')",
+        "chk_rules_issues_4": "status IN ('open', 'rectified', 'documented_raw', 'quarantined')",
+        "chk_rules_issues_5": "affected_entity_type IS NULL OR affected_entity_type IN ('occs', 'races', 'creatures', 'spells', 'psionics', 'skills', 'items', 'deities', 'locations', 'rules', 'book_pages', 'sources')"
+      },
+      "indexes": [
+        {
+          "name": "idx_rules_issues_entity",
+          "columns": [
+            "affected_entity_type",
+            "affected_entity_slug"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_rules_issues_status_sev_cat_code",
+          "columns": [
+            "status",
+            "severity",
+            "category",
+            "issue_code"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_rules_issues_secondary_mp",
+          "columns": [
+            "secondary_master_page"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_rules_issues_primary_mp",
+          "columns": [
+            "primary_master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "schema_migrations": {
+      "columns": {
+        "version": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 10
+        },
+        "description": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 5
+        },
+        "applied_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 5,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "version"
+      ],
+      "unique_constraints": [],
+      "check_constraints": {},
+      "indexes": []
+    },
+    "skills": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 150
+        },
+        "slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 150
+        },
+        "name": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 75
+        },
+        "category": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "base_pct": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 75
+        },
+        "per_level_pct": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "max_pct_note": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 75
+        },
+        "is_wp": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "prerequisites": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 75
+        },
+        "attribute_bonuses": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 75
+        },
+        "description": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 75
+        },
+        "master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 75,
+          "foreign_key": "book_pages.master_page"
+        },
+        "master_page_end": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 75,
+          "foreign_key": "book_pages.master_page"
+        },
+        "raw_excerpt": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 75
+        },
+        "megaverse_leak_flag": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 75,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "slug"
+        ]
+      ],
+      "check_constraints": {
+        "chk_skills_1": "category IN ('communications', 'domestic', 'espionage', 'horsemanship', 'medical', 'military', 'physical', 'rogue', 'scholar_noble', 'science', 'technical', 'wilderness', 'weapon_proficiency', 'hand_to_hand', 'other')",
+        "chk_skills_2": "base_pct IS NULL OR base_pct BETWEEN 0 AND 100",
+        "chk_skills_3": "per_level_pct IS NULL OR per_level_pct BETWEEN 0 AND 50",
+        "chk_skills_4": "is_wp IN (0, 1)",
+        "chk_skills_5": "master_page_end IS NULL OR master_page_end >= master_page",
+        "chk_skills_6": "megaverse_leak_flag IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_skills_cat_wp_name",
+          "columns": [
+            "category",
+            "is_wp",
+            "name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_skills_master_page_end",
+          "columns": [
+            "master_page_end"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_skills_master_page",
+          "columns": [
+            "master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "sources": {
+      "columns": {
+        "book_code": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 23
+        },
+        "part": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 11
+        },
+        "title": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 11
+        },
+        "short_title": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 11
+        },
+        "edition": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "edition_label": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "filename": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 23
+        },
+        "notes": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 11
+        },
+        "page_count": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 11
+        },
+        "page_offset": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 11
+        },
+        "text_coverage_pct": {
+          "type": "REAL",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 11
+        },
+        "divider_master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 23
+        },
+        "content_start_master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 23
+        },
+        "end_master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 23
+        },
+        "is_core": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 11,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "book_code"
+      ],
+      "unique_constraints": [
+        [
+          "end_master_page"
+        ],
+        [
+          "content_start_master_page"
+        ],
+        [
+          "divider_master_page"
+        ],
+        [
+          "filename"
+        ]
+      ],
+      "check_constraints": {
+        "chk_sources_1": "book_code GLOB 'B[0-9][0-9]'",
+        "chk_sources_2": "edition IN ('2e', '1e', '1e_revised')",
+        "chk_sources_3": "page_count > 0",
+        "chk_sources_4": "page_offset >= 0",
+        "chk_sources_5": "text_coverage_pct >= 0.0 AND text_coverage_pct <= 100.0",
+        "chk_sources_6": "divider_master_page >= 1",
+        "chk_sources_7": "content_start_master_page > divider_master_page",
+        "chk_sources_8": "end_master_page >= content_start_master_page",
+        "chk_sources_9": "is_core IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_sources_edition_divider",
+          "columns": [
+            "edition",
+            "divider_master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "spells": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 450
+        },
+        "slug": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 450
+        },
+        "name": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 225
+        },
+        "tradition": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "spell_level": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "ppe_cost": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 225
+        },
+        "ppe_cost_min": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 225
+        },
+        "spell_range": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 225
+        },
+        "duration": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 225
+        },
+        "saving_throw": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 225
+        },
+        "casting_time": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 225
+        },
+        "damage_effect": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 225
+        },
+        "limitations": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 225
+        },
+        "description": {
+          "type": "TEXT",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 225
+        },
+        "master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 225,
+          "foreign_key": "book_pages.master_page"
+        },
+        "master_page_end": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 225,
+          "foreign_key": "book_pages.master_page"
+        },
+        "raw_excerpt": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 225
+        },
+        "megaverse_leak_flag": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15,
+          "default": "0"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 225,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "slug"
+        ]
+      ],
+      "check_constraints": {
+        "chk_spells_1": "tradition IN ('invocation', 'elemental_air', 'elemental_earth', 'elemental_fire', 'elemental_water', 'warlock', 'diabolist_ward', 'summoner_circle', 'priest', 'necromancy', 'crystal', 'blood', 'faerie', 'rune', 'witchery', 'alchemy', 'other')",
+        "chk_spells_2": "spell_level IS NULL OR spell_level BETWEEN 0 AND 20",
+        "chk_spells_3": "ppe_cost_min IS NULL OR ppe_cost_min >= 0",
+        "chk_spells_4": "master_page_end IS NULL OR master_page_end >= master_page",
+        "chk_spells_5": "megaverse_leak_flag IN (0, 1)"
+      },
+      "indexes": [
+        {
+          "name": "idx_spells_trad_lvl_ppe_name",
+          "columns": [
+            "tradition",
+            "spell_level",
+            "ppe_cost_min",
+            "name"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_spells_master_page_end",
+          "columns": [
+            "master_page_end"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_spells_master_page",
+          "columns": [
+            "master_page"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    "toc_entries": {
+      "columns": {
+        "id": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": true,
+          "cardinality_estimate": 3801
+        },
+        "book_code": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 1900,
+          "foreign_key": "sources.book_code"
+        },
+        "master_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 1900,
+          "foreign_key": "book_pages.master_page"
+        },
+        "title": {
+          "type": "TEXT",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 1900
+        },
+        "level": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 15
+        },
+        "src_pdf_page": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 1900
+        },
+        "printed_page": {
+          "type": "INTEGER",
+          "nullable": true,
+          "unique": false,
+          "cardinality_estimate": 1900
+        },
+        "sort_order": {
+          "type": "INTEGER",
+          "nullable": false,
+          "unique": false,
+          "cardinality_estimate": 1900
+        }
+      },
+      "primary_key": [
+        "id"
+      ],
+      "unique_constraints": [
+        [
+          "book_code",
+          "sort_order"
+        ]
+      ],
+      "check_constraints": {
+        "chk_toc_entries_1": "level BETWEEN 1 AND 4",
+        "chk_toc_entries_2": "src_pdf_page >= 1",
+        "chk_toc_entries_3": "printed_page IS NULL OR printed_page >= 1",
+        "chk_toc_entries_4": "sort_order >= 0"
+      },
+      "indexes": [
+        {
+          "name": "idx_toc_entries_master_page",
+          "columns": [
+            "master_page"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_toc_entries_book_level_sort",
+          "columns": [
+            "book_code",
+            "level",
+            "sort_order"
+          ],
+          "unique": false
+        }
+      ]
+    }
+  }
+}

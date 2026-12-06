@@ -1,0 +1,14 @@
+{
+  "name": "palladium-fantasy-db",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Palladium Fantasy RPG Compendium API & static server (Node built-in node:sqlite + node:http, zero external backend dependencies)",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.ts",
+    "test:api": "node --test tests/test_api.mjs"
+  }
+}
