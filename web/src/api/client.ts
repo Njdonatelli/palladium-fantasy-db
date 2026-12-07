@@ -370,4 +370,12 @@ export async function fetchWorldAtlas(signal?: AbortSignal): Promise<WorldAtlasP
   return fetchJson<WorldAtlasPayload>(`${API_BASE}/maps`, signal);
 }
 
+export function getMapImageUrl(slug: string, size: 'thumb' | 'full' = 'full'): string {
+  return `${API_BASE}/maps/${encodeURIComponent(slug)}/image?size=${size}`;
+}
+
+export function getBasemapImageUrl(basemapId: string): string {
+  return `${API_BASE}/maps/basemaps/${encodeURIComponent(basemapId)}`;
+}
+
 export const IS_STATIC_BUILD = IS_STATIC;

@@ -3304,3 +3304,218 @@ textarea {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ============================================================================
+   ACTUAL MAP PLATES, BASEMAP CONTROLS & ZOOMABLE LIGHTBOX
+   ============================================================================ */
+
+.atlas-basemap-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-folio);
+}
+
+.atlas-basemap-select {
+  height: 26px !important;
+  padding: 0 6px !important;
+  font-size: 0.76rem !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.atlas-opacity-slider {
+  width: 64px;
+  accent-color: var(--accent-prussian);
+  cursor: pointer;
+}
+
+.atlas-local-plates-note {
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--ink-secondary);
+}
+
+.atlas-map-card-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.atlas-map-card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.atlas-map-thumb-btn {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 86px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-canvas);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.atlas-map-thumb-btn:hover {
+  border-color: var(--accent-prussian);
+  box-shadow: 0 0 0 2px var(--accent-prussian-tint);
+}
+
+.atlas-map-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.atlas-detail-plate-preview {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #14191c;
+  cursor: pointer;
+  display: block;
+}
+
+.atlas-detail-plate-preview img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.atlas-detail-plate-cta {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  background: rgba(21, 94, 99, 0.92);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.map-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(12, 17, 20, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.map-lightbox-shell {
+  width: min(1320px, 98vw);
+  height: min(92vh, 960px);
+  background: var(--bg-folio);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-drawer);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.map-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--bg-rail);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.map-lightbox-title-wrap {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.map-lightbox-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.map-lightbox-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 3px;
+  font-size: 0.73rem;
+  color: var(--ink-secondary);
+}
+
+.map-lightbox-actions,
+.map-lightbox-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.map-lightbox-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #14191c;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.map-lightbox-stage:active {
+  cursor: grabbing;
+}
+
+.map-lightbox-img {
+  max-width: 94%;
+  max-height: 94%;
+  object-fit: contain;
+  transition: transform 60ms linear;
+  transform-origin: center center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.map-lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px 14px;
+  background: var(--bg-rail);
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}

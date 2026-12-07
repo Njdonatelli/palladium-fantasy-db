@@ -4,9 +4,11 @@ import {
   Compass,
   Crop,
   Crosshair,
+  Eye,
   Globe,
   Grid3X3,
   Hand,
+  Image as ImageIcon,
   Layers,
   MapPin,
   Maximize2,
@@ -18,11 +20,12 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { fetchWorldAtlas } from '../api/client';
+import { fetchWorldAtlas, getBasemapImageUrl, getMapImageUrl } from '../api/client';
 import type {
   EditionFilter,
   EntityType,
   WorldAtlasPayload,
+  WorldBasemapMeta,
   WorldMapRecord,
   WorldRegionRecord,
 } from '../types/compendium';
@@ -45,6 +48,7 @@ import {
   type RankedMapMatch,
 } from '../utils/palladiumCoords';
 import { CitationBadge } from './CitationBadge';
+import { MapPlateLightbox } from './MapPlateLightbox';
 
 interface WorldAtlasViewProps {
   edition: EditionFilter;
@@ -161,10 +165,15 @@ export function WorldAtlasView({
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>('spatial');
   const [viewBox, setViewBox] = useState<ViewBoxState>(DEFAULT_VIEWBOX);
 
-  // Layer toggles
+  // Layer toggles & actual scanned map imagery
   const [showQuadGrid, setShowQuadGrid] = useState(true);
   const [showFootprints, setShowFootprints] = useState(true);
   const [includeWorldMaps, setIncludeWorldMaps] = useState(true);
+  const [basemapId, setBasemapId] = useState<string>('vector');
+  const [basemapOpacity, setBasemapOpacity] = useState<number>(0.92);
+  const [overlaySelectedMap, setOverlaySelectedMap] = useState<boolean>(false);
+  const [overlayOpacity, setOverlayOpacity] = useState<number>(0.85);
+  const [lightboxMapSlug, setLightboxMapSlug] = useState<string | null>(null);
 
   // Spatial query state
   const [queryPoint, setQueryPoint] = useState<{ x: number; y: number } | null>(null);
@@ -207,6 +216,9 @@ export function WorldAtlasView({
     fetchWorldAtlas(ctrl.signal)
       .then((data) => {
         setAtlas(data);
+        if (data.map_images?.available && data.map_images.basemaps.length > 0) {
+          setBasemapId((cur) => (cur === 'vector' ? data.map_images!.basemaps[0].id : cur));
+        }
         setLoading(false);
       })
       .catch((err: unknown) => {
@@ -656,6 +668,24 @@ export function WorldAtlasView({
     : queryArea;
 
   const cursorTelemetry = cursorCoords ? formatCoords(cursorCoords.x, cursorCoords.y) : null;
+  const hasMapImages = Boolean(atlas.map_images?.available);
+  const availableBasemaps: WorldBasemapMeta[] = atlas.map_images?.basemaps ?? [];
+  const activeBasemap: WorldBasemapMeta | null =
+    hasMapImages && basemapId !== 'vector'
+      ? availableBasemaps.find((b) => b.id === basemapId) ?? null
+      : null;
+
+  const activeLightboxPool: WorldMapRecord[] =
+    inspectorTab === 'planar' ? planarMaps : rankedMatches.map((m) => m.map);
+  const lightboxIdx = lightboxMapSlug
+    ? activeLightboxPool.findIndex((m) => m.slug === lightboxMapSlug)
+    : -1;
+  const lightboxMap =
+    lightboxIdx >= 0
+      ? activeLightboxPool[lightboxIdx]
+      : lightboxMapSlug
+        ? atlas.maps.find((m) => m.slug === lightboxMapSlug) ?? null
+        : null;
 
   return (
     <div className="atlas-workbench">
@@ -716,6 +746,37 @@ export function WorldAtlasView({
 
           {/* Layer & Zoom Controls */}
           <div className="atlas-layer-btns">
+            {hasMapImages && availableBasemaps.length > 0 && (
+              <div className="atlas-basemap-control">
+                <ImageIcon size={13} aria-hidden="true" style={{ color: 'var(--accent-prussian)', flexShrink: 0 }} />
+                <select
+                  className="select-field atlas-basemap-select"
+                  value={basemapId}
+                  onChange={(e) => setBasemapId(e.target.value)}
+                  aria-label="World map basemap layer"
+                  title="Switch between actual scanned Palladium World maps and vector schematic"
+                >
+                  {availableBasemaps.map((bm) => (
+                    <option key={bm.id} value={bm.id}>
+                      {bm.label}
+                    </option>
+                  ))}
+                  <option value="vector">Vector Schematic</option>
+                </select>
+                {activeBasemap && (
+                  <input
+                    type="range"
+                    min={20}
+                    max={100}
+                    value={Math.round(basemapOpacity * 100)}
+                    onChange={(e) => setBasemapOpacity(Number(e.target.value) / 100)}
+                    aria-label="Basemap opacity"
+                    title={`Basemap opacity: ${Math.round(basemapOpacity * 100)}%`}
+                    className="atlas-opacity-slider"
+                  />
+                )}
+              </div>
+            )}
             <button
               type="button"
               className={`btn btn-sm${showQuadGrid ? ' btn-primary' : ''}`}
@@ -824,6 +885,20 @@ export function WorldAtlasView({
                 strokeWidth={strokeUnit * 1.4}
               />
 
+              {/* Actual Scanned World Map Basemap (registered in PCRS-1 miles) */}
+              {activeBasemap && (
+                <image
+                  href={getBasemapImageUrl(activeBasemap.id)}
+                  x={activeBasemap.bounds.min_x_mi}
+                  y={-activeBasemap.bounds.max_y_mi}
+                  width={activeBasemap.bounds.max_x_mi - activeBasemap.bounds.min_x_mi}
+                  height={activeBasemap.bounds.max_y_mi - activeBasemap.bounds.min_y_mi}
+                  preserveAspectRatio="none"
+                  opacity={basemapOpacity}
+                  pointerEvents="none"
+                />
+              )}
+
               {/* Edge of the World Polar Arc (Book 16 Bizantium p.78) */}
               <path
                 d="M -1720 -2240 Q 0 -2420 1720 -2240"
@@ -929,24 +1004,26 @@ export function WorldAtlasView({
                     <polygon
                       points={toSvgPoints(r.polygon)}
                       fill={r.color_hex}
-                      fillOpacity={selectedRegionSlug === r.slug ? 0.22 : 0.08}
+                      fillOpacity={selectedRegionSlug === r.slug ? 0.22 : activeBasemap ? 0.02 : 0.08}
                       stroke={r.color_hex}
-                      strokeOpacity={0.35}
+                      strokeOpacity={activeBasemap ? 0.22 : 0.35}
                       strokeWidth={strokeUnit * 0.7}
                       strokeDasharray={`${strokeUnit * 4} ${strokeUnit * 4}`}
                     />
-                    <text
-                      x={r.center_x_mi}
-                      y={-r.center_y_mi}
-                      textAnchor="middle"
-                      fill="#295261"
-                      fontSize={fontUnit * 0.85}
-                      fontStyle="italic"
-                      fontWeight={600}
-                      pointerEvents="none"
-                    >
-                      {r.name.replace(/,.*$/, '')}
-                    </text>
+                    {!activeBasemap && (
+                      <text
+                        x={r.center_x_mi}
+                        y={-r.center_y_mi}
+                        textAnchor="middle"
+                        fill="#295261"
+                        fontSize={fontUnit * 0.85}
+                        fontStyle="italic"
+                        fontWeight={600}
+                        pointerEvents="none"
+                      >
+                        {r.name.replace(/,.*$/, '')}
+                      </text>
+                    )}
                   </g>
                 ))}
 
@@ -959,22 +1036,34 @@ export function WorldAtlasView({
                   return (
                     <g key={r.slug} onClick={() => handleSelectRegion(r)}>
                       {/* Outer bathymetric coastal glow */}
-                      <polygon
-                        points={toSvgPoints(r.polygon)}
-                        fill="none"
-                        stroke="#9EBDC6"
-                        strokeWidth={strokeUnit * 5.2}
-                        strokeLinejoin="round"
-                        opacity="0.45"
-                        pointerEvents="none"
-                      />
+                      {!activeBasemap && (
+                        <polygon
+                          points={toSvgPoints(r.polygon)}
+                          fill="none"
+                          stroke="#9EBDC6"
+                          strokeWidth={strokeUnit * 5.2}
+                          strokeLinejoin="round"
+                          opacity="0.45"
+                          pointerEvents="none"
+                        />
+                      )}
                       {/* Primary topographic land fill */}
                       <polygon
                         points={toSvgPoints(r.polygon)}
                         fill={r.color_hex}
-                        fillOpacity={isIce ? 0.35 : isSel ? 0.56 : 0.32}
-                        stroke={isSel ? '#155E63' : '#3A4642'}
-                        strokeWidth={isSel ? strokeUnit * 2.2 : strokeUnit * 1.1}
+                        fillOpacity={
+                          isIce
+                            ? 0.35
+                            : isSel
+                              ? activeBasemap
+                                ? 0.28
+                                : 0.56
+                              : activeBasemap
+                                ? 0.03
+                                : 0.32
+                        }
+                        stroke={isSel ? '#155E63' : activeBasemap ? 'rgba(255,255,255,0.45)' : '#3A4642'}
+                        strokeWidth={isSel ? strokeUnit * 2.4 : activeBasemap ? strokeUnit * 0.7 : strokeUnit * 1.1}
                         strokeLinejoin="round"
                         style={{ cursor: tool === 'pan' ? 'pointer' : undefined }}
                       />
@@ -989,62 +1078,84 @@ export function WorldAtlasView({
                   );
                 })}
 
-              {/* Topographic Mountain Chevrons */}
-              <g pointerEvents="none" opacity="0.65">
-                {MOUNTAIN_PEAKS.map(([mx, my], idx) => {
-                  const sz = Math.max(14, strokeUnit * 7);
-                  return (
-                    <path
-                      key={idx}
-                      d={`M ${mx - sz} ${-my + sz * 0.5} L ${mx} ${-my - sz * 0.65} L ${mx + sz} ${-my + sz * 0.5}`}
-                      fill="none"
-                      stroke="#4E4237"
-                      strokeWidth={strokeUnit * 0.9}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  );
-                })}
-              </g>
-
-              {/* Region Labels */}
-              <g pointerEvents="none">
-                {visibleRegions
-                  .filter((r) => r.region_kind !== 'sea_ocean')
-                  .map((r) => {
-                    const shortLabel = formatRegionMapLabel(r.name);
+              {/* Topographic Mountain Chevrons (vector schematic mode) */}
+              {!activeBasemap && (
+                <g pointerEvents="none" opacity="0.65">
+                  {MOUNTAIN_PEAKS.map(([mx, my], idx) => {
+                    const sz = Math.max(14, strokeUnit * 7);
                     return (
-                      <g key={`lbl-${r.slug}`}>
-                        <text
-                          x={r.center_x_mi}
-                          y={-r.center_y_mi}
-                          textAnchor="middle"
-                          fill="#FFFFFF"
-                          stroke="#FFFFFF"
-                          strokeWidth={strokeUnit * 2.8}
-                          strokeLinejoin="round"
-                          fontSize={fontUnit * 0.95}
-                          fontWeight={700}
-                          fontFamily="var(--font-display)"
-                          opacity="0.75"
-                        >
-                          {shortLabel}
-                        </text>
-                        <text
-                          x={r.center_x_mi}
-                          y={-r.center_y_mi}
-                          textAnchor="middle"
-                          fill="#1A201E"
-                          fontSize={fontUnit * 0.95}
-                          fontWeight={700}
-                          fontFamily="var(--font-display)"
-                        >
-                          {shortLabel}
-                        </text>
-                      </g>
+                      <path
+                        key={idx}
+                        d={`M ${mx - sz} ${-my + sz * 0.5} L ${mx} ${-my - sz * 0.65} L ${mx + sz} ${-my + sz * 0.5}`}
+                        fill="none"
+                        stroke="#4E4237"
+                        strokeWidth={strokeUnit * 0.9}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     );
                   })}
-              </g>
+                </g>
+              )}
+
+              {/* Region Labels (hidden on labeled Color Atlas basemap, visible on Vector & Unlabeled Relief) */}
+              {(!activeBasemap || activeBasemap.id === 'b26-relief') && (
+                <g pointerEvents="none">
+                  {visibleRegions
+                    .filter((r) => r.region_kind !== 'sea_ocean')
+                    .map((r) => {
+                      const shortLabel = formatRegionMapLabel(r.name);
+                      return (
+                        <g key={`lbl-${r.slug}`}>
+                          <text
+                            x={r.center_x_mi}
+                            y={-r.center_y_mi}
+                            textAnchor="middle"
+                            fill="#FFFFFF"
+                            stroke="#FFFFFF"
+                            strokeWidth={strokeUnit * 2.8}
+                            strokeLinejoin="round"
+                            fontSize={fontUnit * 0.95}
+                            fontWeight={700}
+                            fontFamily="var(--font-display)"
+                            opacity="0.82"
+                          >
+                            {shortLabel}
+                          </text>
+                          <text
+                            x={r.center_x_mi}
+                            y={-r.center_y_mi}
+                            textAnchor="middle"
+                            fill="#1A201E"
+                            fontSize={fontUnit * 0.95}
+                            fontWeight={700}
+                            fontFamily="var(--font-display)"
+                          >
+                            {shortLabel}
+                          </text>
+                        </g>
+                      );
+                    })}
+                </g>
+              )}
+
+              {/* Selected Map Plate Georeferenced Overlay on World Footprint */}
+              {hasMapImages &&
+                overlaySelectedMap &&
+                selectedMap &&
+                selectedMap.scale_tier !== 'extradimensional' && (
+                  <g pointerEvents="none">
+                    <image
+                      href={getMapImageUrl(selectedMap.slug, 'full')}
+                      x={selectedMap.min_x_mi}
+                      y={-selectedMap.max_y_mi}
+                      width={Math.max(40, selectedMap.max_x_mi - selectedMap.min_x_mi)}
+                      height={Math.max(40, selectedMap.max_y_mi - selectedMap.min_y_mi)}
+                      preserveAspectRatio="xMidYMid meet"
+                      opacity={overlayOpacity}
+                    />
+                  </g>
+                )}
 
               {/* USGS-Style Map Footprint Overlays */}
               {showFootprints && (
@@ -1361,6 +1472,12 @@ export function WorldAtlasView({
 
               {/* Filter Strip */}
               <div className="atlas-filters">
+                {!hasMapImages && (
+                  <div className="atlas-local-plates-note">
+                    Scanned book map plates (292 maps) are served on the local app server for copyright protection;
+                    static mode shows interactive PCRS-1 footprints and citations.
+                  </div>
+                )}
                 <div className="search-input-wrap">
                   <Search size={14} className="search-input-icon" aria-hidden="true" />
                   <input
@@ -1451,47 +1568,71 @@ export function WorldAtlasView({
                         onMouseEnter={() => setHoveredMapSlug(map.slug)}
                         onMouseLeave={() => setHoveredMapSlug((cur) => (cur === map.slug ? null : cur))}
                       >
-                        <div className="atlas-map-card-top">
-                          <button
-                            type="button"
-                            className="atlas-map-title-btn"
-                            onClick={() => {
-                              setSelectedMapSlug(map.slug);
-                              onSelectSlug(map.slug, { label: map.title });
-                              focusBox(map);
-                            }}
-                          >
-                            {map.title}
-                          </button>
-                          <span
-                            className="atlas-tier-pill"
-                            style={{ borderColor: meta.color, color: meta.color }}
-                          >
-                            {meta.short}
-                          </span>
-                        </div>
-
-                        <div className="atlas-map-meta">
-                          <span className="mono">{map.book_code}</span>
-                          <span>{map.book_short_title}</span>
-                          <span className="mono">PDF p.{map.src_pdf_page}</span>
-                          {map.printed_page !== null && <span className="mono">Pr. p.{map.printed_page}</span>}
-                          <CitationBadge
-                            masterId={map.master_ref}
-                            masterPage={map.master_page}
-                            bookCode={map.book_code}
-                            printedPage={map.printed_page}
-                            onOpenPage={onOpenPage}
-                          />
-                        </div>
-
-                        <div className="atlas-map-coords">
-                          <span className="badge mono">{map.quad_code}</span>
-                          <span className="mono">{coords.dms}</span>
-                          {(queryPoint || queryArea) && (
-                            <span className="badge badge-prussian">{RELATION_LABELS[relation]}</span>
+                        <div className="atlas-map-card-row">
+                          {hasMapImages && (
+                            <button
+                              type="button"
+                              className="atlas-map-thumb-btn"
+                              onClick={() => {
+                                setSelectedMapSlug(map.slug);
+                                onSelectSlug(map.slug, { label: map.title });
+                                setLightboxMapSlug(map.slug);
+                              }}
+                              title={`Inspect full map plate: ${map.title}`}
+                            >
+                              <img
+                                src={getMapImageUrl(map.slug, 'thumb')}
+                                alt={map.title}
+                                className="atlas-map-thumb-img"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </button>
                           )}
-                          {map.is_color && <span className="badge badge-verified">Color</span>}
+                          <div className="atlas-map-card-main">
+                            <div className="atlas-map-card-top">
+                              <button
+                                type="button"
+                                className="atlas-map-title-btn"
+                                onClick={() => {
+                                  setSelectedMapSlug(map.slug);
+                                  onSelectSlug(map.slug, { label: map.title });
+                                  focusBox(map);
+                                }}
+                              >
+                                {map.title}
+                              </button>
+                              <span
+                                className="atlas-tier-pill"
+                                style={{ borderColor: meta.color, color: meta.color }}
+                              >
+                                {meta.short}
+                              </span>
+                            </div>
+
+                            <div className="atlas-map-meta">
+                              <span className="mono">{map.book_code}</span>
+                              <span>{map.book_short_title}</span>
+                              <span className="mono">PDF p.{map.src_pdf_page}</span>
+                              {map.printed_page !== null && <span className="mono">Pr. p.{map.printed_page}</span>}
+                              <CitationBadge
+                                masterId={map.master_ref}
+                                masterPage={map.master_page}
+                                bookCode={map.book_code}
+                                printedPage={map.printed_page}
+                                onOpenPage={onOpenPage}
+                              />
+                            </div>
+
+                            <div className="atlas-map-coords">
+                              <span className="badge mono">{map.quad_code}</span>
+                              <span className="mono">{coords.dms}</span>
+                              {(queryPoint || queryArea) && (
+                                <span className="badge badge-prussian">{RELATION_LABELS[relation]}</span>
+                              )}
+                              {map.is_color && <span className="badge badge-verified">Color</span>}
+                            </div>
+                          </div>
                         </div>
 
                         {map.printed_scale_text && (
@@ -1516,6 +1657,24 @@ export function WorldAtlasView({
 
                         {isSel && (
                           <div className="atlas-map-detail-box">
+                            {hasMapImages && (
+                              <button
+                                type="button"
+                                className="atlas-detail-plate-preview"
+                                onClick={() => setLightboxMapSlug(map.slug)}
+                                title="Click to open zoomable full-resolution map plate"
+                              >
+                                <img
+                                  src={getMapImageUrl(map.slug, 'thumb')}
+                                  alt={`Preview of ${map.title}`}
+                                  loading="lazy"
+                                  decoding="async"
+                                />
+                                <span className="atlas-detail-plate-cta">
+                                  <Eye size={13} /> Inspect Full Map Plate
+                                </span>
+                              </button>
+                            )}
                             <div className="atlas-detail-kv mono">
                               <span>
                                 Bounds: {formatDMS(map.min_y_mi, 'lat')}..{formatDMS(map.max_y_mi, 'lat')} ·{' '}
@@ -1525,10 +1684,44 @@ export function WorldAtlasView({
                               <span>Anchor: {map.coord_confidence.replace(/_/g, ' ')}</span>
                             </div>
                             <p className="atlas-excerpt">{map.raw_excerpt}</p>
-                            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                              {hasMapImages && (
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-primary"
+                                  onClick={() => setLightboxMapSlug(map.slug)}
+                                >
+                                  <Eye size={13} /> View Full Map
+                                </button>
+                              )}
+                              {hasMapImages && map.scale_tier !== 'extradimensional' && (
+                                <button
+                                  type="button"
+                                  className={`btn btn-sm${overlaySelectedMap ? ' btn-primary' : ''}`}
+                                  onClick={() => {
+                                    setOverlaySelectedMap((v) => !v);
+                                    focusBox(map);
+                                  }}
+                                  title="Project this map plate directly onto its footprint on the 2D world map"
+                                >
+                                  <Layers size={13} /> {overlaySelectedMap ? 'Hide Overlay' : 'Overlay on World'}
+                                </button>
+                              )}
+                              {hasMapImages && overlaySelectedMap && (
+                                <input
+                                  type="range"
+                                  min={20}
+                                  max={100}
+                                  value={Math.round(overlayOpacity * 100)}
+                                  onChange={(e) => setOverlayOpacity(Number(e.target.value) / 100)}
+                                  aria-label="Map overlay opacity"
+                                  title={`Overlay opacity: ${Math.round(overlayOpacity * 100)}%`}
+                                  className="atlas-opacity-slider"
+                                />
+                              )}
                               <button
                                 type="button"
-                                className="btn btn-sm btn-primary"
+                                className="btn btn-sm"
                                 onClick={() => focusBox(map)}
                               >
                                 Zoom to Footprint
@@ -1538,7 +1731,7 @@ export function WorldAtlasView({
                                 className="btn btn-sm"
                                 onClick={() => onOpenPage(map.master_ref)}
                               >
-                                Open Source Page {map.master_ref}
+                                Source Text {map.master_ref}
                               </button>
                             </div>
                           </div>
@@ -1559,25 +1752,49 @@ export function WorldAtlasView({
               </p>
               {planarMaps.map((map) => (
                 <article key={map.slug} className="atlas-map-card">
-                  <div className="atlas-map-card-top">
-                    <span className="atlas-map-title-btn" style={{ cursor: 'default' }}>
-                      {map.title}
-                    </span>
-                    <span className="atlas-tier-pill" style={{ borderColor: '#6E4A8C', color: '#6E4A8C' }}>
-                      Planar
-                    </span>
-                  </div>
-                  <div className="atlas-map-meta">
-                    <span className="mono">{map.book_code}</span>
-                    <span>{map.book_short_title}</span>
-                    <span className="mono">PDF p.{map.src_pdf_page}</span>
-                    <CitationBadge
-                      masterId={map.master_ref}
-                      masterPage={map.master_page}
-                      bookCode={map.book_code}
-                      printedPage={map.printed_page}
-                      onOpenPage={onOpenPage}
-                    />
+                  <div className="atlas-map-card-row">
+                    {hasMapImages && (
+                      <button
+                        type="button"
+                        className="atlas-map-thumb-btn"
+                        onClick={() => setLightboxMapSlug(map.slug)}
+                        title={`Inspect full map plate: ${map.title}`}
+                      >
+                        <img
+                          src={getMapImageUrl(map.slug, 'thumb')}
+                          alt={map.title}
+                          className="atlas-map-thumb-img"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </button>
+                    )}
+                    <div className="atlas-map-card-main">
+                      <div className="atlas-map-card-top">
+                        <button
+                          type="button"
+                          className="atlas-map-title-btn"
+                          onClick={() => hasMapImages && setLightboxMapSlug(map.slug)}
+                        >
+                          {map.title}
+                        </button>
+                        <span className="atlas-tier-pill" style={{ borderColor: '#6E4A8C', color: '#6E4A8C' }}>
+                          Planar
+                        </span>
+                      </div>
+                      <div className="atlas-map-meta">
+                        <span className="mono">{map.book_code}</span>
+                        <span>{map.book_short_title}</span>
+                        <span className="mono">PDF p.{map.src_pdf_page}</span>
+                        <CitationBadge
+                          masterId={map.master_ref}
+                          masterPage={map.master_page}
+                          bookCode={map.book_code}
+                          printedPage={map.printed_page}
+                          onOpenPage={onOpenPage}
+                        />
+                      </div>
+                    </div>
                   </div>
                   <p className="atlas-excerpt">{map.raw_excerpt}</p>
                 </article>
@@ -1616,6 +1833,34 @@ export function WorldAtlasView({
           )}
         </aside>
       </div>
+
+      {lightboxMap && hasMapImages && (
+        <MapPlateLightbox
+          map={lightboxMap}
+          index={lightboxIdx >= 0 ? lightboxIdx : 0}
+          total={lightboxIdx >= 0 ? activeLightboxPool.length : 1}
+          onClose={() => setLightboxMapSlug(null)}
+          onPrev={
+            lightboxIdx > 0
+              ? () => {
+                  const prevMap = activeLightboxPool[lightboxIdx - 1];
+                  setLightboxMapSlug(prevMap.slug);
+                  setSelectedMapSlug(prevMap.slug);
+                }
+              : undefined
+          }
+          onNext={
+            lightboxIdx >= 0 && lightboxIdx < activeLightboxPool.length - 1
+              ? () => {
+                  const nextMap = activeLightboxPool[lightboxIdx + 1];
+                  setLightboxMapSlug(nextMap.slug);
+                  setSelectedMapSlug(nextMap.slug);
+                }
+              : undefined
+          }
+          onOpenPage={onOpenPage}
+        />
+      )}
     </div>
   );
 }

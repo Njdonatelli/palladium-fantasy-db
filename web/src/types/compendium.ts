@@ -398,6 +398,22 @@ export interface WorldMapRecord {
   locations: WorldMapLocationLink[];
 }
 
+export interface WorldBasemapMeta {
+  id: string;
+  label: string;
+  book_code: string;
+  src_pdf_page: number;
+  width: number;
+  height: number;
+  bounds: {
+    min_x_mi: number;
+    max_x_mi: number;
+    min_y_mi: number;
+    max_y_mi: number;
+  };
+  attribution: string;
+}
+
 export interface WorldAtlasPayload {
   datum: {
     code: string;
@@ -418,6 +434,11 @@ export interface WorldAtlasPayload {
   };
   regions: WorldRegionRecord[];
   maps: WorldMapRecord[];
+  map_images?: {
+    available: boolean;
+    count: number;
+    basemaps: WorldBasemapMeta[];
+  };
 }
 
 export interface DashboardStats {

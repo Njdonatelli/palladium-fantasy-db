@@ -6,11 +6,14 @@ import { CompendiumStore, StoreError } from './compendium_store.ts';
 
 const SERVER_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_VISUAL_PAGES_PATH = path.resolve(SERVER_DIR, '..', 'data', 'staging', 'visual_pages.json');
+const DEFAULT_MAP_IMAGES_DIR = path.resolve(SERVER_DIR, '..', 'data', 'map_images');
+const SAFE_IMAGE_ID_RE = /^[a-z0-9-]+$/;
 
 export interface CompendiumServerOptions {
   store: CompendiumStore;
   webDistDir?: string;
   visualPagesPath?: string;
+  mapImagesDir?: string;
   logger?: (message: string, err?: unknown) => void;
 }
 
@@ -176,7 +179,13 @@ function resolveStaticFile(webDistDir: string, pathname: string): string | null 
 }
 
 export function createCompendiumServer(options: CompendiumServerOptions): http.Server {
-  const { store, webDistDir, visualPagesPath = DEFAULT_VISUAL_PAGES_PATH, logger } = options;
+  const {
+    store,
+    webDistDir,
+    visualPagesPath = DEFAULT_VISUAL_PAGES_PATH,
+    mapImagesDir = DEFAULT_MAP_IMAGES_DIR,
+    logger,
+  } = options;
 
   const server = http.createServer((req, res) => {
     const method = (req.method ?? 'GET').toUpperCase();
@@ -206,7 +215,7 @@ export function createCompendiumServer(options: CompendiumServerOptions): http.S
       const qp = parsedUrl.searchParams;
 
       if (pathname.startsWith('/api/')) {
-        handleApiRoute(pathname, qp, store, res, headOnly, visualPagesPath);
+        handleApiRoute(pathname, qp, store, res, headOnly, visualPagesPath, mapImagesDir);
         return;
       }
 
@@ -249,6 +258,70 @@ export function createCompendiumServer(options: CompendiumServerOptions): http.S
   return server;
 }
 
+function readMapImagesMetadata(mapImagesDir: string): {
+  available: boolean;
+  count: number;
+  basemaps: unknown[];
+} {
+  const manifestPath = path.join(mapImagesDir, 'manifest.json');
+  if (!fs.existsSync(manifestPath)) {
+    return { available: false, count: 0, basemaps: [] };
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(manifestPath, 'utf-8')) as {
+      rendered_images?: number;
+      basemaps?: unknown[];
+    };
+    const count = typeof parsed.rendered_images === 'number' ? parsed.rendered_images : 0;
+    const basemaps = Array.isArray(parsed.basemaps) ? parsed.basemaps : [];
+    return { available: count > 0 || basemaps.length > 0, count, basemaps };
+  } catch {
+    return { available: false, count: 0, basemaps: [] };
+  }
+}
+
+function sendMapWebpFile(
+  res: http.ServerResponse,
+  mapImagesDir: string,
+  subdir: 'thumbs' | 'full' | 'basemaps',
+  id: string,
+  headOnly: boolean,
+): void {
+  if (!SAFE_IMAGE_ID_RE.test(id)) {
+    throw new StoreError(400, 'INVALID_IMAGE_ID', 'Map image identifier must contain lowercase letters, digits, or hyphens.');
+  }
+  const rootResolved = path.resolve(mapImagesDir);
+  if (!fs.existsSync(rootResolved)) {
+    sendJson(res, 404, { error: 'Map images not rendered locally yet', code: 'NOT_FOUND' }, headOnly);
+    return;
+  }
+  const rootReal = fs.realpathSync(rootResolved);
+  const target = path.resolve(rootReal, subdir, `${id}.webp`);
+  if (!target.startsWith(rootReal + path.sep)) {
+    throw new StoreError(403, 'FORBIDDEN_PATH', 'Path traversal is not permitted.');
+  }
+  if (!fs.existsSync(target)) {
+    sendJson(res, 404, { error: 'Map image not found', code: 'NOT_FOUND' }, headOnly);
+    return;
+  }
+  const realTarget = fs.realpathSync(target);
+  if (!realTarget.startsWith(rootReal + path.sep)) {
+    throw new StoreError(403, 'FORBIDDEN_PATH', 'Path traversal is not permitted.');
+  }
+  const stat = fs.statSync(realTarget);
+  if (!stat.isFile() || stat.size > MAX_STATIC_FILE_BYTES) {
+    sendJson(res, 404, { error: 'Map image unavailable', code: 'NOT_FOUND' }, headOnly);
+    return;
+  }
+  const buf = fs.readFileSync(realTarget);
+  applySecurityHeaders(res);
+  res.setHeader('Content-Type', 'image/webp');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.setHeader('Content-Length', buf.byteLength);
+  res.writeHead(200);
+  res.end(headOnly ? undefined : buf);
+}
+
 function handleApiRoute(
   pathname: string,
   qp: URLSearchParams,
@@ -256,6 +329,7 @@ function handleApiRoute(
   res: http.ServerResponse,
   headOnly: boolean,
   visualPagesPath: string,
+  mapImagesDir: string,
 ): void {
   const trimmed = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
   const parts = trimmed.split('/').filter(Boolean);
@@ -385,7 +459,31 @@ function handleApiRoute(
       edition: qp.get('edition') ?? undefined,
       q: qp.get('q') ?? undefined,
     });
-    sendJson(res, 200, atlas, headOnly);
+    sendJson(
+      res,
+      200,
+      {
+        ...atlas,
+        map_images: readMapImagesMetadata(mapImagesDir),
+      },
+      headOnly,
+    );
+    return;
+  }
+
+  if (resource === 'maps' && parts.length === 5 && parts[3] === 'basemaps') {
+    const basemapId = decodeSegment(parts[4]);
+    sendMapWebpFile(res, mapImagesDir, 'basemaps', basemapId, headOnly);
+    return;
+  }
+
+  if (resource === 'maps' && parts.length === 5 && parts[4] === 'image') {
+    const slug = decodeSegment(parts[3]);
+    const rawSize = (qp.get('size') ?? 'full').trim().toLowerCase();
+    if (rawSize !== 'thumb' && rawSize !== 'full') {
+      throw new StoreError(400, 'INVALID_IMAGE_SIZE', 'size must be "thumb" or "full".');
+    }
+    sendMapWebpFile(res, mapImagesDir, rawSize === 'thumb' ? 'thumbs' : 'full', slug, headOnly);
     return;
   }
 

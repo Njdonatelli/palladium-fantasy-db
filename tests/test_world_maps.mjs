@@ -225,6 +225,24 @@ test('Live HTTP API /api/v1/maps: spatial point, area bbox, detail, validation, 
     assert.equal((await fetch(`${baseUrl}/api/v1/maps?x=10`)).status, 400);
     assert.equal((await fetch(`${baseUrl}/api/v1/maps?min_x=0&max_x=100`)).status, 400);
     assert.equal((await fetch(`${baseUrl}/api/v1/maps?scale_tier=invalid_tier`)).status, 400);
+    assert.equal((await fetch(`${baseUrl}/api/v1/maps/${encodeURIComponent(firstSlug)}/image?size=huge`)).status, 400);
+    assert.equal((await fetch(`${baseUrl}/api/v1/maps/BAD_SLUG!/image?size=thumb`)).status, 400);
+    assert.equal((await fetch(`${baseUrl}/api/v1/maps/basemaps/BAD_ID!`)).status, 400);
+
+    // Local rendered map image endpoints (when data/map_images/manifest.json exists locally)
+    assert.ok(full.map_images && typeof full.map_images.available === 'boolean');
+    if (full.map_images.available) {
+      assert.ok(full.map_images.basemaps.length >= 3, 'Expected 3 official world basemaps');
+      const bmRes = await fetch(`${baseUrl}/api/v1/maps/basemaps/${full.map_images.basemaps[0].id}`);
+      assert.equal(bmRes.status, 200);
+      assert.equal(bmRes.headers.get('content-type'), 'image/webp');
+      const thumbRes = await fetch(`${baseUrl}/api/v1/maps/${encodeURIComponent(firstSlug)}/image?size=thumb`);
+      assert.equal(thumbRes.status, 200);
+      assert.equal(thumbRes.headers.get('content-type'), 'image/webp');
+      const fullImgRes = await fetch(`${baseUrl}/api/v1/maps/${encodeURIComponent(firstSlug)}/image?size=full`);
+      assert.equal(fullImgRes.status, 200);
+      assert.equal(fullImgRes.headers.get('content-type'), 'image/webp');
+    }
 
     // Static bundle world_maps.json parity
     const pubJson = JSON.parse(fs.readFileSync(path.join(PUBLIC_DATA_DIR, 'world_maps.json'), 'utf8'));
