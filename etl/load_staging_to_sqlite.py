@@ -754,6 +754,9 @@ def load_all(
             crossrefs_added = build_edition_crossrefs(conn)
             fts_count = rebuild_entities_fts(conn)
 
+        from wiki_network_engine import sync_wiki_network  # noqa: E402
+        wiki_summary = sync_wiki_network(conn, force=True)
+
         fk_errors = conn.execute("PRAGMA foreign_key_check;").fetchall()
         if fk_errors:
             raise RuntimeError(f"Foreign key violations after load: {fk_errors[:5]}")
@@ -764,6 +767,7 @@ def load_all(
             "missing_staging_files": missing_files,
             "edition_crossrefs_created": crossrefs_added,
             "entities_fts_rows": fts_count,
+            "wiki_network": wiki_summary,
         }
     finally:
         conn.close()

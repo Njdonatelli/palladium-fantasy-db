@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, ArrowRight, BookOpen, Calculator, Dices, Image as ImageIcon, Scale } from 'lucide-react';
+import { AlertTriangle, ArrowRight, BookOpen, Calculator, Dices, Image as ImageIcon, Network, Scale } from 'lucide-react';
 import { CODEX_VIEW_CONFIGS, humanizeCode } from '../config/views';
 import type {
   AppViewId,
@@ -91,7 +91,11 @@ export function DashboardView({
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button type="button" className="btn btn-primary" onClick={() => onOpenTool('roller')}>
+          <button type="button" className="btn btn-primary" onClick={() => onSelectView('network')}>
+            <Network size={15} strokeWidth={1.75} />
+            Wiki Network Map
+          </button>
+          <button type="button" className="btn" onClick={() => onOpenTool('roller')}>
             <Dices size={15} strokeWidth={1.75} />
             3D6 Attribute Roller
           </button>
@@ -128,6 +132,10 @@ export function DashboardView({
         <div className="ledger-cell">
           <span className="ledger-key">Codex Entities</span>
           <span className="ledger-val accent">{loading ? '—' : totalEntities.toLocaleString()}</span>
+        </div>
+        <div className="ledger-cell" style={{ cursor: 'pointer' }} onClick={() => onSelectView('network')}>
+          <span className="ledger-key">Wiki Links</span>
+          <span className="ledger-val accent">{loading ? '—' : (stats?.wiki_links ?? 0).toLocaleString()}</span>
         </div>
         <div className="ledger-cell">
           <span className="ledger-key">Rules Issues</span>

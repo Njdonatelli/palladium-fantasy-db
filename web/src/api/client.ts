@@ -10,6 +10,9 @@ import type {
   SearchHit,
   SourceBook,
   VisualPagesCatalog,
+  WikiInconsistency,
+  WikiNetworkPayload,
+  WikiNetworkStatus,
 } from '../types/compendium';
 
 import {
@@ -22,6 +25,9 @@ import {
   staticFetchSources,
   staticFetchStats,
   staticFetchVisualPages,
+  staticFetchWikiInconsistencies,
+  staticFetchWikiNetwork,
+  staticFetchWikiStatus,
 } from './staticClient';
 
 const API_BASE = '/api/v1';
@@ -84,6 +90,9 @@ export async function fetchStats(signal?: AbortSignal): Promise<DashboardStats> 
     megaverse_leaks: getNum(raw, 'megaverse_leaks', 'quarantined_pages', 'leak_count'),
     rules_issues: getNum(raw, 'rules_issues', 'issues', 'issue_count'),
     rectifications: getNum(raw, 'rectifications', 'rectification_count'),
+    wiki_links: typeof raw.wiki_links === 'number' ? raw.wiki_links : undefined,
+    wiki_inconsistencies: typeof raw.wiki_inconsistencies === 'number' ? raw.wiki_inconsistencies : undefined,
+    wiki_version: typeof raw.wiki_version === 'string' ? raw.wiki_version : undefined,
     counts: {
       occs: getNum(countsObj, 'occs'),
       races: getNum(countsObj, 'races'),
@@ -320,3 +329,37 @@ export async function fetchVisualPages(signal?: AbortSignal): Promise<VisualPage
     return null;
   }
 }
+
+export async function fetchWikiStatus(signal?: AbortSignal): Promise<WikiNetworkStatus | null> {
+  if (IS_STATIC) return staticFetchWikiStatus(signal);
+  try {
+    return await fetchJson<WikiNetworkStatus>(`${API_BASE}/wiki/status`, signal);
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchWikiNetwork(signal?: AbortSignal): Promise<WikiNetworkPayload> {
+  if (IS_STATIC) return staticFetchWikiNetwork(signal);
+  return fetchJson<WikiNetworkPayload>(`${API_BASE}/wiki/network`, signal);
+}
+
+export async function fetchWikiInconsistencies(
+  params: { severity?: string; kind?: string; status?: string; q?: string } = {},
+  signal?: AbortSignal,
+): Promise<WikiInconsistency[]> {
+  if (IS_STATIC) return staticFetchWikiInconsistencies(params, signal);
+  const qs = buildQuery({
+    severity: params.severity || undefined,
+    kind: params.kind || undefined,
+    status: params.status || undefined,
+    q: params.q?.trim() || undefined,
+  });
+  const raw = await fetchJson<{ items?: WikiInconsistency[] } | WikiInconsistency[]>(
+    `${API_BASE}/wiki/inconsistencies${qs}`,
+    signal,
+  );
+  return Array.isArray(raw) ? raw : raw.items ?? [];
+}
+
+export const IS_STATIC_BUILD = IS_STATIC;

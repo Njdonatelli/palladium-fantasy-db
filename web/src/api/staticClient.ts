@@ -5,11 +5,18 @@ import type {
   EditionFilter,
   EngineMode,
   EntityType,
+  EntityWikiGroupTag,
   PaginatedResponse,
   RulesIssue,
   SearchHit,
   SourceBook,
   VisualPagesCatalog,
+  WikiFirstLinkInfo,
+  WikiFirstLinkStep,
+  WikiGraphNode,
+  WikiInconsistency,
+  WikiNetworkPayload,
+  WikiNetworkStatus,
 } from '../types/compendium';
 
 type RectificationRecord = NonNullable<CompendiumEntity['rectifications']>[number];
@@ -72,6 +79,7 @@ const FORBIDDEN_PATCH_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 let manifestPromise: Promise<StaticManifest> | null = null;
 let searchIndexPromise: Promise<StaticSearchEntry[]> | null = null;
 let visualPagesPromise: Promise<VisualPagesCatalog> | null = null;
+let wikiNetworkPromise: Promise<WikiNetworkPayload> | null = null;
 const entityCache = new Map<EntityType, Promise<CompendiumEntity[]>>();
 
 async function loadJson<T>(path: string): Promise<T> {
@@ -320,16 +328,75 @@ export async function staticFetchEntities(
   };
 }
 
+function getWikiNetwork(_signal?: AbortSignal): Promise<WikiNetworkPayload> {
+  if (!wikiNetworkPromise) {
+    wikiNetworkPromise = loadJson<WikiNetworkPayload>('wiki_network.json').catch((err) => {
+      wikiNetworkPromise = null;
+      throw err;
+    });
+  }
+  return wikiNetworkPromise;
+}
+
+function traceFirstLinkFromGraph(
+  startId: string,
+  nodeMap: Map<string, WikiGraphNode>,
+  edgeRelMap: Map<string, string>,
+  hubIds: Set<string>,
+): WikiFirstLinkInfo | null {
+  const start = nodeMap.get(startId);
+  if (!start) return null;
+  const path: WikiFirstLinkStep[] = [
+    { type: start.entity_type, slug: start.slug, name: start.name, group: start.group },
+  ];
+  const visited = new Set<string>([startId]);
+  let cur = start;
+  let cycle = false;
+  for (let step = 0; step < 18; step++) {
+    if (!cur.first_link) break;
+    const nxt = nodeMap.get(cur.first_link);
+    if (!nxt) break;
+    const rel = edgeRelMap.get(`${cur.id}->${nxt.id}`) ?? 'references';
+    path.push({
+      type: nxt.entity_type,
+      slug: nxt.slug,
+      name: nxt.name,
+      group: nxt.group,
+      relation: rel,
+    });
+    if (visited.has(nxt.id)) {
+      cycle = true;
+      break;
+    }
+    visited.add(nxt.id);
+    cur = nxt;
+    if (hubIds.has(nxt.id)) break;
+  }
+  const firstStep = path[1];
+  const term = path[path.length - 1];
+  return {
+    target_type: firstStep ? String(firstStep.type) : null,
+    target_slug: firstStep ? firstStep.slug : null,
+    relation: firstStep?.relation ?? null,
+    path,
+    path_length: Math.max(0, path.length - 1),
+    terminal_type: path.length > 1 ? String(term.type) : null,
+    terminal_slug: path.length > 1 ? term.slug : null,
+    cycle_detected: cycle,
+  };
+}
+
 export async function staticFetchEntityDetail(
   type: EntityType,
   slug: string,
   mode: EngineMode,
   signal?: AbortSignal,
 ): Promise<CompendiumEntity> {
-  const [rows, manifest, searchIdx] = await Promise.all([
+  const [rows, manifest, searchIdx, wikiNet] = await Promise.all([
     getEntityList(type, signal),
     getManifest(signal),
     getSearchIndex(signal).catch(() => [] as StaticSearchEntry[]),
+    getWikiNetwork(signal).catch(() => null),
   ]);
   const found = rows.find((r) => r.slug === slug);
   if (!found) {
@@ -354,35 +421,123 @@ export async function staticFetchEntityDetail(
   const nameByKey = new Map<string, string>(
     searchIdx.map((entry) => [`${entry.entity_type}:${entry.slug}`, entry.name]),
   );
+  for (const iss of manifest.issues) {
+    nameByKey.set(`rules_issues:${iss.issue_code}`, `${iss.issue_code}: ${iss.title}`);
+  }
 
-  const crossrefs: CrossrefLink[] = manifest.crossrefs
-    .filter((c) => {
-      const ft = c.from_entity_type ?? c.from_type;
-      const fs = c.from_entity_slug ?? c.from_slug;
-      const tt = c.to_entity_type ?? c.to_type;
-      const ts = c.to_entity_slug ?? c.to_slug;
-      return (ft === type && fs === slug) || (tt === type && ts === slug);
-    })
-    .map((c) => {
-      const ft = c.from_entity_type ?? c.from_type ?? '';
-      const fs = c.from_entity_slug ?? c.from_slug ?? '';
-      const tt = c.to_entity_type ?? c.to_type ?? '';
-      const ts = c.to_entity_slug ?? c.to_slug ?? '';
+  const crossrefs: CrossrefLink[] = [];
+  const seenCr = new Set<string>();
+  const pushCr = (cr: CrossrefLink) => {
+    const key = `${cr.direction ?? ''}:${cr.target_type}:${cr.target_slug}:${cr.relation ?? ''}`;
+    if (seenCr.has(key)) return;
+    seenCr.add(key);
+    crossrefs.push(cr);
+  };
+
+  // Curated rules_issues crossrefs from manifest
+  for (const c of manifest.crossrefs) {
+    const ft = c.from_entity_type ?? c.from_type ?? '';
+    const fs = c.from_entity_slug ?? c.from_slug ?? '';
+    const tt = c.to_entity_type ?? c.to_type ?? '';
+    const ts = c.to_entity_slug ?? c.to_slug ?? '';
+    if ((ft === type && fs === slug) || (tt === type && ts === slug)) {
       const isOutgoing = ft === type && fs === slug;
-      const targetType = (isOutgoing ? tt : ft) as CrossrefLink['target_type'];
+      const targetType = isOutgoing ? tt : ft;
       const targetSlug = isOutgoing ? ts : fs;
-      return {
+      pushCr({
+        source_type: type,
+        source_slug: slug,
         target_type: targetType,
         target_slug: targetSlug,
         target_name: nameByKey.get(`${targetType}:${targetSlug}`) ?? targetSlug,
         relation: c.relation_type ?? c.relation ?? 'related',
-      };
-    });
+        direction: isOutgoing ? 'outgoing' : 'incoming',
+        note: c.note ?? c.notes ?? null,
+      });
+    }
+  }
+
+  let wikiGroups: EntityWikiGroupTag[] = [];
+  let firstLink: WikiFirstLinkInfo | null = null;
+  let wikiInconsistencies: WikiInconsistency[] = [];
+
+  if (wikiNet) {
+    const selfId = `${type}:${slug}`;
+    const nodeMap = new Map<string, WikiGraphNode>(wikiNet.nodes.map((n) => [n.id, n]));
+    const groupMap = new Map(wikiNet.subject_groups.map((g) => [g.slug, g]));
+    const hubIds = new Set<string>(
+      wikiNet.subject_groups
+        .filter((g) => g.hub_entity_type && g.hub_entity_slug)
+        .map((g) => `${g.hub_entity_type}:${g.hub_entity_slug}`),
+    );
+    const edgeRelMap = new Map<string, string>();
+
+    for (const e of wikiNet.edges) {
+      const ek = `${e.source}->${e.target}`;
+      if (e.is_first_link || !edgeRelMap.has(ek)) {
+        edgeRelMap.set(ek, e.relation);
+      }
+      if (e.source === selfId || e.target === selfId) {
+        const isOutgoing = e.source === selfId;
+        const otherId = isOutgoing ? e.target : e.source;
+        const sep = otherId.indexOf(':');
+        const targetType = sep > 0 ? otherId.slice(0, sep) : '';
+        const targetSlug = sep > 0 ? otherId.slice(sep + 1) : otherId;
+        const otherNode = nodeMap.get(otherId);
+        pushCr({
+          source_type: type,
+          source_slug: slug,
+          target_type: targetType,
+          target_slug: targetSlug,
+          target_name: otherNode?.name ?? nameByKey.get(otherId) ?? targetSlug,
+          relation: e.relation,
+          direction: isOutgoing ? 'outgoing' : 'incoming',
+          is_first_link: isOutgoing && e.is_first_link,
+          evidence_master_page: e.evidence_master_page ?? null,
+        });
+      }
+    }
+
+    const selfNode = nodeMap.get(selfId);
+    if (selfNode) {
+      const pGrp = groupMap.get(selfNode.group);
+      if (pGrp) {
+        wikiGroups.push({
+          slug: pGrp.slug,
+          name: pGrp.name,
+          color_hex: pGrp.color_hex,
+          is_primary: true,
+          subcluster: selfNode.subcluster,
+        });
+      }
+      for (const secSlug of selfNode.secondary_groups) {
+        const sGrp = groupMap.get(secSlug);
+        if (sGrp) {
+          wikiGroups.push({
+            slug: sGrp.slug,
+            name: sGrp.name,
+            color_hex: sGrp.color_hex,
+            is_primary: false,
+          });
+        }
+      }
+      firstLink = traceFirstLinkFromGraph(selfId, nodeMap, edgeRelMap, hubIds);
+    }
+
+    wikiInconsistencies = wikiNet.inconsistencies.filter(
+      (inc) =>
+        (inc.entity_a_type === type && inc.entity_a_slug === slug) ||
+        (inc.entity_b_type === type && inc.entity_b_slug === slug),
+    );
+  }
 
   const applied = applyRectificationsToEntity(found, enrichedRects, mode);
   return {
     ...applied,
     crossrefs,
+    wiki_groups: wikiGroups,
+    first_link: firstLink,
+    wiki_inconsistencies: wikiInconsistencies,
   };
 }
 
@@ -553,4 +708,35 @@ export async function staticFetchVisualPages(_signal?: AbortSignal): Promise<Vis
     visualPagesPromise = null;
     return null;
   }
+}
+
+export async function staticFetchWikiNetwork(signal?: AbortSignal): Promise<WikiNetworkPayload> {
+  return getWikiNetwork(signal);
+}
+
+export async function staticFetchWikiStatus(signal?: AbortSignal): Promise<WikiNetworkStatus | null> {
+  try {
+    const net = await getWikiNetwork(signal);
+    return net.meta;
+  } catch {
+    return null;
+  }
+}
+
+export async function staticFetchWikiInconsistencies(
+  params: { severity?: string; kind?: string; status?: string; q?: string } = {},
+  signal?: AbortSignal,
+): Promise<WikiInconsistency[]> {
+  const net = await getWikiNetwork(signal);
+  const q = params.q?.trim().toLowerCase() || '';
+  return net.inconsistencies.filter((inc) => {
+    if (params.severity && inc.severity !== params.severity) return false;
+    if (params.kind && inc.kind !== params.kind) return false;
+    if (params.status && inc.status !== params.status) return false;
+    if (q) {
+      const hay = `${inc.inconsistency_code} ${inc.title} ${inc.summary} ${inc.entity_a_slug} ${inc.entity_b_slug ?? ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
 }

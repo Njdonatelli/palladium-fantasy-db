@@ -23,8 +23,8 @@ class TestMigrationsAndConstraints(unittest.TestCase):
     def test_up_down_up_matches_schema_sql(self) -> None:
         ups = sorted(MIGRATIONS_DIR.glob("*.up.sql"))
         downs = sorted(MIGRATIONS_DIR.glob("*.down.sql"), reverse=True)
-        self.assertEqual(len(ups), 4)
-        self.assertEqual(len(downs), 4)
+        self.assertEqual(len(ups), 5)
+        self.assertEqual(len(downs), 5)
 
         conn = sqlite3.connect(":memory:")
         try:
@@ -37,7 +37,7 @@ class TestMigrationsAndConstraints(unittest.TestCase):
                     "AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '%_fts_%'"
                 )
             )
-            self.assertEqual(len(tables_up1), 19)
+            self.assertEqual(len(tables_up1), 25)
 
             for down in downs:
                 conn.executescript(down.read_text(encoding="utf-8"))

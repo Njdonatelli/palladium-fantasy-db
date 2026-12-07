@@ -37,6 +37,7 @@ interface CoreRulesViewProps {
   onNavigateEntity: (type: EntityType, slug: string, label?: string) => void;
   onOpenPage: (masterRef: string | number) => void;
   onJumpToIssue: (issueCode: string) => void;
+  onOpenNetworkFocus?: (focusSlug: string | null, label?: string) => void;
   onActiveLabelChange?: (label: string) => void;
 }
 
@@ -59,6 +60,7 @@ export function CoreRulesView({
   onNavigateEntity,
   onOpenPage,
   onJumpToIssue,
+  onOpenNetworkFocus,
   onActiveLabelChange,
 }: CoreRulesViewProps) {
   // Attribute Roller state
@@ -219,6 +221,7 @@ export function CoreRulesView({
           onNavigateEntity={onNavigateEntity}
           onOpenPage={onOpenPage}
           onJumpToIssue={onJumpToIssue}
+          onOpenNetworkFocus={onOpenNetworkFocus}
           onActiveLabelChange={onActiveLabelChange}
         />
       )}

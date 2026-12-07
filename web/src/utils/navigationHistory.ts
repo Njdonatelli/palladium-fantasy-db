@@ -44,6 +44,7 @@ export const VIEW_LABELS: Record<AppViewId, string> = {
   locations: 'Gazetteer',
   rules: 'Core Rules',
   issues: 'Rules Issues',
+  network: 'Wiki Network',
 };
 
 const VALID_VIEWS = new Set<AppViewId>(Object.keys(VIEW_LABELS) as AppViewId[]);

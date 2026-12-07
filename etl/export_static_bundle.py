@@ -89,7 +89,12 @@ def main() -> None:
         """,
     )
     rectifications = query_dicts(con, "SELECT * FROM rectifications ORDER BY id ASC")
-    crossrefs = query_dicts(con, "SELECT * FROM entity_crossrefs ORDER BY id ASC")
+    # Keep manifest.json lightweight (~150 KB): curated rules_issues crossrefs live in manifest;
+    # full 5,500+ entity-to-entity wiki graph edges live in wiki_network.json (loaded lazily & cached).
+    crossrefs = query_dicts(
+        con,
+        "SELECT * FROM entity_crossrefs WHERE from_entity_type = 'rules_issues' OR to_entity_type = 'rules_issues' ORDER BY id ASC",
+    )
 
     rects_by_issue: dict[int, list[dict[str, Any]]] = {}
     for r in rectifications:
@@ -179,6 +184,23 @@ def main() -> None:
             encoding="utf-8",
         )
 
+    # Export Wiki Network graph, subject-groups, first-link paths, and inconsistency queue
+    import sys
+    sys.path.insert(0, str(PROJECT_ROOT / "etl"))
+    from wiki_network_engine import build_wiki_network_payload  # noqa: E402
+
+    wiki_meta = {"node_count": 0, "edge_count": 0, "inconsistency_count": 0, "version_hash": ""}
+    has_wiki = con.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='wiki_subject_groups'"
+    ).fetchone()
+    if has_wiki:
+        wiki_payload = build_wiki_network_payload(con)
+        wiki_meta = wiki_payload["meta"]
+        (OUT_DIR / "wiki_network.json").write_text(
+            json.dumps(wiki_payload, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+
     manifest = {
         "stats": {
             "sources": len(sources),
@@ -188,6 +210,9 @@ def main() -> None:
             "rules_issues": len(issues),
             "rectifications": len(rectifications),
             "visual_pages": visual_pages_total,
+            "wiki_links": wiki_meta["edge_count"],
+            "wiki_inconsistencies": wiki_meta["inconsistency_count"],
+            "wiki_version": wiki_meta["version_hash"],
             "counts": counts,
         },
         "sources": sources,

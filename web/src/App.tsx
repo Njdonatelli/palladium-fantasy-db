@@ -7,6 +7,7 @@ import { EntityCodexView } from './components/EntityCodexView';
 import { OmnibarModal } from './components/OmnibarModal';
 import { PageDrawer } from './components/PageDrawer';
 import { RulesIssuesView } from './components/RulesIssuesView';
+import { WikiNetworkView } from './components/WikiNetworkView';
 import type {
   AppViewId,
   CompendiumEntity,
@@ -245,6 +246,13 @@ export function App() {
     [commitNavigation],
   );
 
+  const handleOpenNetworkFocus = useCallback(
+    (focusSlug: string | null, label?: string) => {
+      commitNavigation(makeLocation('network', focusSlug, 'codex', label ?? 'Wiki Network'));
+    },
+    [commitNavigation],
+  );
+
   const handleOpenTool = useCallback(
     (tool: 'roller' | 'skill-calc') => {
       commitNavigation(makeLocation('rules', null, tool));
@@ -312,6 +320,7 @@ export function App() {
             onNavigateEntity={handleNavigateEntity}
             onOpenPage={setPageDrawerTarget}
             onJumpToIssue={handleJumpToIssue}
+            onOpenNetworkFocus={handleOpenNetworkFocus}
             onActiveLabelChange={handleActiveLabelChange}
           />
         )}
@@ -329,7 +338,22 @@ export function App() {
           />
         )}
 
-        {activeView !== 'dashboard' && activeView !== 'rules' && activeView !== 'issues' && (
+        {activeView === 'network' && (
+          <WikiNetworkView
+            edition={edition}
+            hideLeaks={hideLeaks}
+            initialFocusSlug={selectedSlug}
+            onNavigateEntity={handleNavigateEntity}
+            onOpenPage={setPageDrawerTarget}
+            onJumpToIssue={handleJumpToIssue}
+            onActiveLabelChange={handleActiveLabelChange}
+          />
+        )}
+
+        {activeView !== 'dashboard' &&
+          activeView !== 'rules' &&
+          activeView !== 'issues' &&
+          activeView !== 'network' && (
           <EntityCodexView
             key={activeView}
             entityType={activeView}
@@ -343,6 +367,7 @@ export function App() {
             onOpenPage={setPageDrawerTarget}
             onTestSkillInCalculator={activeView === 'skills' ? handleTestSkillInCalculator : undefined}
             onJumpToIssue={handleJumpToIssue}
+            onOpenNetworkFocus={handleOpenNetworkFocus}
             onActiveLabelChange={handleActiveLabelChange}
           />
         )}

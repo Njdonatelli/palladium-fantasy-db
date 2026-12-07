@@ -78,6 +78,9 @@ def apply_publishing_sweep_to_staging_and_db(
         from load_staging_to_sqlite import rebuild_entities_fts  # noqa: E402
         fts_rows = rebuild_entities_fts(con)
 
+    from wiki_network_engine import sync_wiki_network  # noqa: E402
+    wiki_summary = sync_wiki_network(con, force=False)
+
     after = compute_dqs_audit(con)
     con.close()
 
@@ -87,6 +90,7 @@ def apply_publishing_sweep_to_staging_and_db(
         "staging_changes": staging_changes,
         "db_changes": db_changes,
         "entities_fts_rows": fts_rows,
+        "wiki_network": wiki_summary,
     }
 
 

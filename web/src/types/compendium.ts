@@ -16,7 +16,8 @@ export type EntityType =
 export type AppViewId =
   | 'dashboard'
   | EntityType
-  | 'issues';
+  | 'issues'
+  | 'network';
 
 export interface SourceBook {
   id?: number;
@@ -70,6 +71,120 @@ export interface CrossReference {
   target_slug: string;
   target_name?: string;
   relation?: string;
+  direction?: 'outgoing' | 'incoming';
+  is_first_link?: boolean;
+  evidence_master_page?: number | null;
+  note?: string | null;
+}
+
+export interface WikiSubjectGroup {
+  slug: string;
+  name: string;
+  description: string;
+  color_hex: string;
+  hub_entity_type: string | null;
+  hub_entity_slug: string | null;
+  sort_order: number;
+}
+
+export interface EntityWikiGroupTag {
+  slug: string;
+  name: string;
+  color_hex: string;
+  is_primary: boolean;
+  subcluster?: string | null;
+}
+
+export interface WikiFirstLinkStep {
+  type: EntityType | string;
+  slug: string;
+  name: string;
+  group: string;
+  relation?: string;
+}
+
+export interface WikiFirstLinkInfo {
+  target_type: string | null;
+  target_slug: string | null;
+  relation: string | null;
+  matched_field?: string | null;
+  matched_term?: string | null;
+  path: WikiFirstLinkStep[];
+  path_length: number;
+  terminal_type: string | null;
+  terminal_slug: string | null;
+  cycle_detected: boolean;
+}
+
+export interface WikiInconsistency {
+  inconsistency_code: string;
+  kind: string;
+  severity: 'critical' | 'high' | 'medium' | 'low' | string;
+  status: string;
+  title: string;
+  entity_a_type: string;
+  entity_a_slug: string;
+  entity_b_type: string | null;
+  entity_b_slug: string | null;
+  evidence_a_master_page: number | null;
+  evidence_a_master_ref: string | null;
+  evidence_a_book_code: string | null;
+  evidence_b_master_page: number | null;
+  evidence_b_master_ref: string | null;
+  evidence_b_book_code: string | null;
+  verbatim_a: string | null;
+  verbatim_b: string | null;
+  summary: string;
+  review_note: string;
+  related_issue_code: string | null;
+}
+
+export interface WikiNetworkStatus {
+  version_hash: string;
+  node_count: number;
+  edge_count: number;
+  inconsistency_count: number;
+  pending_changes: number;
+  last_rebuilt_at: string;
+}
+
+export interface WikiGraphNode {
+  id: string;
+  entity_type: EntityType;
+  slug: string;
+  name: string;
+  category: string;
+  book_code: string;
+  edition: string;
+  master_page: number;
+  master_ref: string;
+  megaverse_leak_flag: number;
+  group: string;
+  secondary_groups: string[];
+  subcluster: string | null;
+  degree: number;
+  in_degree: number;
+  out_degree: number;
+  inconsistency_count: number;
+  first_link: string | null;
+  first_link_path_len: number;
+  first_link_cycle: boolean;
+}
+
+export interface WikiGraphEdge {
+  source: string;
+  target: string;
+  relation: string;
+  is_first_link: boolean;
+  evidence_master_page?: number | null;
+}
+
+export interface WikiNetworkPayload {
+  meta: WikiNetworkStatus;
+  subject_groups: WikiSubjectGroup[];
+  nodes: WikiGraphNode[];
+  edges: WikiGraphEdge[];
+  inconsistencies: WikiInconsistency[];
 }
 
 export interface CompendiumEntity {
@@ -140,6 +255,9 @@ export interface CompendiumEntity {
   rectifications?: RectificationDiff[];
   raw_snapshot?: Record<string, unknown>;
   crossrefs?: CrossReference[];
+  wiki_groups?: EntityWikiGroupTag[];
+  first_link?: WikiFirstLinkInfo | null;
+  wiki_inconsistencies?: WikiInconsistency[];
   [key: string]: unknown;
 }
 
@@ -229,6 +347,9 @@ export interface DashboardStats {
   rules_issues: number;
   rectifications: number;
   visual_pages?: number;
+  wiki_links?: number;
+  wiki_inconsistencies?: number;
+  wiki_version?: string;
   counts: Record<EntityType, number>;
 }
 

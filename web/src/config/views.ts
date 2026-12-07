@@ -88,6 +88,22 @@ export function humanizeCode(val: string | null | undefined): string {
     source_anomaly: 'Source Anomaly',
     stat_contradiction: 'Stat Contradiction',
     documented_raw: 'Documented RAW',
+    duplicate_entity: 'Duplicate / OCR Split',
+    cross_type_collision: 'Cross-Domain Collision',
+    dangling_reference: 'Unresolved Reference',
+    alignment_conflict: 'Alignment Conflict',
+    orphan_entity: 'Orphan Entry',
+    edition_counterpart: '1e / 2e Counterpart',
+    grants_skill: 'Grants Skill',
+    grants_spell: 'Grants Spell',
+    grants_psionic: 'Grants Psionic',
+    allowed_race: 'Allowed Race / O.C.C.',
+    inhabits: 'Inhabits',
+    worships: 'Worships',
+    wields: 'Wields / Gear',
+    references: 'References',
+    contradicts: 'Contradicts',
+    supersedes: 'Supersedes',
   };
   if (special[trimmed]) return special[trimmed];
   return trimmed
@@ -544,7 +560,7 @@ export interface NavGroup {
   items: Array<{
     id: AppViewId;
     label: string;
-    countKey?: EntityType | 'issues';
+    countKey?: EntityType | 'issues' | 'wiki_links';
   }>;
 }
 
@@ -553,6 +569,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Workbench',
     items: [
       { id: 'dashboard', label: 'Dashboard' },
+      { id: 'network', label: 'Wiki Network', countKey: 'wiki_links' },
       { id: 'rules', label: 'Core Rules & Tools', countKey: 'rules' },
       { id: 'issues', label: 'Rules & Rectifications', countKey: 'issues' },
     ],

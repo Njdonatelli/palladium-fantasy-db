@@ -13,6 +13,8 @@
     "@fontsource/bitter": "^5.2.5",
     "@fontsource/jetbrains-mono": "^5.2.5",
     "@fontsource/source-sans-3": "^5.2.5",
+    "@types/d3-force": "^3.0.10",
+    "d3-force": "^3.0.1",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"

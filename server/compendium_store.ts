@@ -37,7 +37,119 @@ export interface DashboardStats {
   megaverse_leaks: number;
   rules_issues: number;
   rectifications: number;
+  wiki_links?: number;
+  wiki_inconsistencies?: number;
+  wiki_version?: string;
   counts: Record<EntityType, number>;
+}
+
+export interface WikiSubjectGroupRecord {
+  slug: string;
+  name: string;
+  description: string;
+  color_hex: string;
+  hub_entity_type: string | null;
+  hub_entity_slug: string | null;
+  sort_order: number;
+}
+
+export interface WikiFirstLinkStep {
+  type: string;
+  slug: string;
+  name: string;
+  group: string;
+  relation?: string;
+}
+
+export interface WikiFirstLinkRecord {
+  target_type: string | null;
+  target_slug: string | null;
+  relation: string | null;
+  matched_field: string | null;
+  matched_term: string | null;
+  path: WikiFirstLinkStep[];
+  path_length: number;
+  terminal_type: string | null;
+  terminal_slug: string | null;
+  cycle_detected: boolean;
+}
+
+export interface WikiInconsistencyRecord {
+  inconsistency_code: string;
+  kind: string;
+  severity: string;
+  status: string;
+  title: string;
+  entity_a_type: string;
+  entity_a_slug: string;
+  entity_b_type: string | null;
+  entity_b_slug: string | null;
+  evidence_a_master_page: number | null;
+  evidence_a_master_ref: string | null;
+  evidence_a_book_code: string | null;
+  evidence_b_master_page: number | null;
+  evidence_b_master_ref: string | null;
+  evidence_b_book_code: string | null;
+  verbatim_a: string | null;
+  verbatim_b: string | null;
+  summary: string;
+  review_note: string;
+  related_issue_code: string | null;
+}
+
+export interface WikiNetworkStatus {
+  version_hash: string;
+  node_count: number;
+  edge_count: number;
+  inconsistency_count: number;
+  pending_changes: number;
+  last_rebuilt_at: string;
+}
+
+export interface WikiGraphNodeRecord {
+  id: string;
+  entity_type: EntityType;
+  slug: string;
+  name: string;
+  category: string;
+  book_code: string;
+  edition: string;
+  master_page: number;
+  master_ref: string;
+  megaverse_leak_flag: number;
+  group: string;
+  secondary_groups: string[];
+  subcluster: string | null;
+  degree: number;
+  in_degree: number;
+  out_degree: number;
+  inconsistency_count: number;
+  first_link: string | null;
+  first_link_path_len: number;
+  first_link_cycle: boolean;
+}
+
+export interface WikiGraphEdgeRecord {
+  source: string;
+  target: string;
+  relation: string;
+  is_first_link: boolean;
+  evidence_master_page: number | null;
+}
+
+export interface WikiNetworkPayload {
+  meta: WikiNetworkStatus;
+  subject_groups: WikiSubjectGroupRecord[];
+  nodes: WikiGraphNodeRecord[];
+  edges: WikiGraphEdgeRecord[];
+  inconsistencies: WikiInconsistencyRecord[];
+}
+
+export interface WikiInconsistenciesQuery {
+  severity?: string;
+  kind?: string;
+  status?: string;
+  q?: string;
 }
 
 export interface SourceBookRecord {
@@ -78,10 +190,20 @@ export interface CrossReferenceRecord {
   source_slug: string;
   target_type: string;
   target_slug: string;
+  target_name?: string;
   relation: string;
   direction: 'outgoing' | 'incoming';
+  is_first_link?: boolean;
   evidence_master_page: number | null;
   note: string | null;
+}
+
+export interface EntityWikiGroupTag {
+  slug: string;
+  name: string;
+  color_hex: string;
+  is_primary: boolean;
+  subcluster: string | null;
 }
 
 export interface CompendiumEntityRecord {
@@ -103,6 +225,9 @@ export interface CompendiumEntityRecord {
   rectifications?: RectificationDiff[];
   raw_snapshot?: Record<string, unknown>;
   crossrefs?: CrossReferenceRecord[];
+  wiki_groups?: EntityWikiGroupTag[];
+  first_link?: WikiFirstLinkRecord | null;
+  wiki_inconsistencies?: WikiInconsistencyRecord[];
   [key: string]: unknown;
 }
 
@@ -647,6 +772,7 @@ export class CompendiumStore {
       counts[type] = scalar(`SELECT COUNT(*) AS c FROM ${ENTITY_CONFIGS[type].table}`);
     }
 
+    const wikiStatus = this.getWikiStatus();
     return {
       sources: scalar('SELECT COUNT(*) AS c FROM sources'),
       book_pages: scalar('SELECT COUNT(*) AS c FROM book_pages'),
@@ -654,6 +780,9 @@ export class CompendiumStore {
       megaverse_leaks: scalar('SELECT COUNT(*) AS c FROM book_pages WHERE megaverse_leak_flag = 1'),
       rules_issues: scalar('SELECT COUNT(*) AS c FROM rules_issues'),
       rectifications: scalar('SELECT COUNT(*) AS c FROM rectifications WHERE is_active = 1'),
+      wiki_links: wikiStatus.edge_count,
+      wiki_inconsistencies: wikiStatus.inconsistency_count,
+      wiki_version: wikiStatus.version_hash,
       counts,
     };
   }
@@ -827,7 +956,11 @@ export class CompendiumStore {
 
     const baseEntity = normalizeEntityRow(cfg.table, row);
     const entity = this.applyRectifications(cfg.table, baseEntity, mode === 'rectified');
-    entity.crossrefs = this.getEntityCrossrefs(cfg.table, cleanSlug);
+    const firstLink = this.getEntityFirstLink(cfg.table, cleanSlug);
+    entity.crossrefs = this.getEntityCrossrefs(cfg.table, cleanSlug, firstLink);
+    entity.wiki_groups = this.getEntityWikiGroups(cfg.table, cleanSlug);
+    entity.first_link = firstLink;
+    entity.wiki_inconsistencies = this.getEntityWikiInconsistencies(cfg.table, cleanSlug);
     return entity;
   }
 
@@ -1378,7 +1511,429 @@ export class CompendiumStore {
     return finalEntity;
   }
 
-  private getEntityCrossrefs(type: EntityType, slug: string): CrossReferenceRecord[] {
+  /** 8. Fast wiki network sync status (for live Obsidian-style graph polling). */
+  getWikiStatus(): WikiNetworkStatus {
+    if (!this.hasWikiTables()) {
+      return {
+        version_hash: '',
+        node_count: 0,
+        edge_count: 0,
+        inconsistency_count: 0,
+        pending_changes: 0,
+        last_rebuilt_at: '',
+      };
+    }
+    const snap = this.db
+      .prepare(
+        `SELECT version_hash, node_count, edge_count, inconsistency_count, last_rebuilt_at
+         FROM wiki_graph_snapshots WHERE meta_key = 'current'`,
+      )
+      .get() as Record<string, unknown> | undefined;
+    const pendingRow = this.db
+      .prepare('SELECT COUNT(*) AS c FROM wiki_change_logs WHERE processed = 0')
+      .get() as { c?: number } | undefined;
+    return {
+      version_hash: snap?.version_hash ? String(snap.version_hash) : '',
+      node_count: Number(snap?.node_count ?? 0),
+      edge_count: Number(snap?.edge_count ?? 0),
+      inconsistency_count: Number(snap?.inconsistency_count ?? 0),
+      pending_changes: Number(pendingRow?.c ?? 0),
+      last_rebuilt_at: snap?.last_rebuilt_at ? String(snap.last_rebuilt_at) : '',
+    };
+  }
+
+  /** 9. Query flagged wiki lore/data inconsistencies (for review queue). */
+  getWikiInconsistencies(filters: WikiInconsistenciesQuery = {}): WikiInconsistencyRecord[] {
+    if (!this.hasWikiTables()) return [];
+    const whereParts: string[] = [];
+    const params: string[] = [];
+
+    const allowedKinds = new Set([
+      'stat_contradiction',
+      'duplicate_entity',
+      'cross_type_collision',
+      'dangling_reference',
+      'alignment_conflict',
+      'edition_drift',
+      'megaverse_leak',
+      'orphan_entity',
+    ]);
+    const allowedIncStatuses = new Set(['needs_review', 'confirmed_raw', 'linked_issue', 'resolved']);
+
+    if (filters.severity && filters.severity.trim()) {
+      const sev = filters.severity.trim().toLowerCase();
+      if (!ALLOWED_ISSUE_SEVERITIES.has(sev)) {
+        throw new StoreError(400, 'INVALID_SEVERITY', `Unsupported severity: ${sev}`);
+      }
+      whereParts.push('wi.severity = ?');
+      params.push(sev);
+    }
+    if (filters.kind && filters.kind.trim()) {
+      const k = filters.kind.trim().toLowerCase();
+      if (!allowedKinds.has(k)) {
+        throw new StoreError(400, 'INVALID_KIND', `Unsupported inconsistency kind: ${k}`);
+      }
+      whereParts.push('wi.kind = ?');
+      params.push(k);
+    }
+    if (filters.status && filters.status.trim()) {
+      const st = filters.status.trim().toLowerCase();
+      if (!allowedIncStatuses.has(st)) {
+        throw new StoreError(400, 'INVALID_STATUS', `Unsupported inconsistency status: ${st}`);
+      }
+      whereParts.push('wi.status = ?');
+      params.push(st);
+    }
+    if (filters.q && filters.q.trim()) {
+      const like = `%${filters.q.trim().slice(0, 120).replace(/[%_\\]/g, '\\$&')}%`;
+      whereParts.push(
+        "(wi.inconsistency_code LIKE ? ESCAPE '\\' OR wi.title LIKE ? ESCAPE '\\' OR wi.summary LIKE ? ESCAPE '\\' OR wi.entity_a_slug LIKE ? ESCAPE '\\')",
+      );
+      params.push(like, like, like, like);
+    }
+
+    const whereSql = whereParts.length > 0 ? `WHERE ${whereParts.join(' AND ')}` : '';
+    const rows = this.db
+      .prepare(
+        `SELECT wi.inconsistency_code, wi.kind, wi.severity, wi.status, wi.title,
+                wi.entity_a_type, wi.entity_a_slug, wi.entity_b_type, wi.entity_b_slug,
+                wi.evidence_a_master_page, bp1.master_ref AS ev_a_ref, bp1.book_code AS ev_a_book,
+                wi.evidence_b_master_page, bp2.master_ref AS ev_b_ref, bp2.book_code AS ev_b_book,
+                wi.verbatim_a, wi.verbatim_b, wi.summary, wi.review_note, wi.related_issue_code
+         FROM wiki_inconsistencies wi
+         LEFT JOIN book_pages bp1 ON bp1.master_page = wi.evidence_a_master_page
+         LEFT JOIN book_pages bp2 ON bp2.master_page = wi.evidence_b_master_page
+         ${whereSql}
+         ORDER BY wi.id ASC`,
+      )
+      .all(...params) as Array<Record<string, unknown>>;
+
+    return rows.map((r) => ({
+      inconsistency_code: String(r.inconsistency_code),
+      kind: String(r.kind),
+      severity: String(r.severity),
+      status: String(r.status),
+      title: String(r.title),
+      entity_a_type: String(r.entity_a_type),
+      entity_a_slug: String(r.entity_a_slug),
+      entity_b_type: r.entity_b_type === null ? null : String(r.entity_b_type),
+      entity_b_slug: r.entity_b_slug === null ? null : String(r.entity_b_slug),
+      evidence_a_master_page: r.evidence_a_master_page === null ? null : Number(r.evidence_a_master_page),
+      evidence_a_master_ref: r.ev_a_ref === null ? null : String(r.ev_a_ref),
+      evidence_a_book_code: r.ev_a_book === null ? null : String(r.ev_a_book),
+      evidence_b_master_page: r.evidence_b_master_page === null ? null : Number(r.evidence_b_master_page),
+      evidence_b_master_ref: r.ev_b_ref === null ? null : String(r.ev_b_ref),
+      evidence_b_book_code: r.ev_b_book === null ? null : String(r.ev_b_book),
+      verbatim_a: r.verbatim_a === null ? null : String(r.verbatim_a),
+      verbatim_b: r.verbatim_b === null ? null : String(r.verbatim_b),
+      summary: String(r.summary),
+      review_note: String(r.review_note),
+      related_issue_code: r.related_issue_code === null ? null : String(r.related_issue_code),
+    }));
+  }
+
+  /** 10. Full Wiki Network graph payload (nodes, edges, subject-groups, inconsistencies, status). */
+  getWikiNetwork(): WikiNetworkPayload {
+    const meta = this.getWikiStatus();
+    if (!this.hasWikiTables()) {
+      return { meta, subject_groups: [], nodes: [], edges: [], inconsistencies: [] };
+    }
+
+    const groupRows = this.db
+      .prepare(
+        `SELECT slug, name, description, color_hex, hub_entity_type, hub_entity_slug, sort_order
+         FROM wiki_subject_groups ORDER BY sort_order ASC`,
+      )
+      .all() as Array<Record<string, unknown>>;
+    const subject_groups: WikiSubjectGroupRecord[] = groupRows.map((r) => ({
+      slug: String(r.slug),
+      name: String(r.name),
+      description: String(r.description),
+      color_hex: String(r.color_hex),
+      hub_entity_type: r.hub_entity_type === null ? null : String(r.hub_entity_type),
+      hub_entity_slug: r.hub_entity_slug === null ? null : String(r.hub_entity_slug),
+      sort_order: Number(r.sort_order ?? 0),
+    }));
+
+    const primaryGroup = new Map<string, { group: string; subcluster: string | null }>();
+    const secondaryGroups = new Map<string, string[]>();
+    const memRows = this.db
+      .prepare('SELECT entity_type, entity_slug, group_slug, is_primary, subcluster FROM wiki_entity_groups')
+      .all() as Array<Record<string, unknown>>;
+    for (const r of memRows) {
+      const k = `${String(r.entity_type)}:${String(r.entity_slug)}`;
+      const gs = String(r.group_slug);
+      if (Number(r.is_primary) === 1) {
+        primaryGroup.set(k, { group: gs, subcluster: r.subcluster === null ? null : String(r.subcluster) });
+      } else {
+        const list = secondaryGroups.get(k) ?? [];
+        list.push(gs);
+        secondaryGroups.set(k, list);
+      }
+    }
+
+    const firstLinkByNode = new Map<string, { target: string | null; relation: string | null; len: number; cycle: boolean }>();
+    const flRows = this.db
+      .prepare(
+        'SELECT entity_type, entity_slug, first_target_type, first_target_slug, first_relation, path_length, cycle_detected FROM wiki_first_links',
+      )
+      .all() as Array<Record<string, unknown>>;
+    for (const r of flRows) {
+      const k = `${String(r.entity_type)}:${String(r.entity_slug)}`;
+      const tgt =
+        r.first_target_type && r.first_target_slug
+          ? `${String(r.first_target_type)}:${String(r.first_target_slug)}`
+          : null;
+      firstLinkByNode.set(k, {
+        target: tgt,
+        relation: r.first_relation === null || r.first_relation === undefined ? null : String(r.first_relation),
+        len: Number(r.path_length ?? 0),
+        cycle: Number(r.cycle_detected ?? 0) === 1,
+      });
+    }
+
+    const inconsistencies = this.getWikiInconsistencies();
+    const incCount = new Map<string, number>();
+    for (const inc of inconsistencies) {
+      const ka = `${inc.entity_a_type}:${inc.entity_a_slug}`;
+      incCount.set(ka, (incCount.get(ka) ?? 0) + 1);
+      if (inc.entity_b_type && inc.entity_b_slug) {
+        const kb = `${inc.entity_b_type}:${inc.entity_b_slug}`;
+        incCount.set(kb, (incCount.get(kb) ?? 0) + 1);
+      }
+    }
+
+    const nodeSet = new Set<string>();
+    const rawNodes: Array<Omit<WikiGraphNodeRecord, 'degree' | 'in_degree' | 'out_degree'>> = [];
+    for (const type of ENTITY_TYPES) {
+      const cfg = ENTITY_CONFIGS[type];
+      const rows = this.db
+        .prepare(
+          `SELECT e.slug, e.name, e.${cfg.categoryColumn} AS cat, e.master_page, e.megaverse_leak_flag,
+                  bp.book_code, bp.master_ref, s.edition
+           FROM ${cfg.table} e
+           JOIN book_pages bp ON bp.master_page = e.master_page
+           JOIN sources s ON s.book_code = bp.book_code
+           ORDER BY e.id ASC`,
+        )
+        .all() as Array<Record<string, unknown>>;
+      for (const r of rows) {
+        const slug = String(r.slug);
+        const id = `${type}:${slug}`;
+        nodeSet.add(id);
+        const pg = primaryGroup.get(id);
+        const fl = firstLinkByNode.get(id);
+        rawNodes.push({
+          id,
+          entity_type: type,
+          slug,
+          name: String(r.name),
+          category: String(r.cat ?? 'other'),
+          book_code: String(r.book_code),
+          edition: String(r.edition),
+          master_page: Number(r.master_page),
+          master_ref: formatMasterId(Number(r.master_page), typeof r.master_ref === 'string' ? r.master_ref : null),
+          megaverse_leak_flag: Number(r.megaverse_leak_flag ?? 0),
+          group: pg?.group ?? 'core-mechanics',
+          secondary_groups: secondaryGroups.get(id) ?? [],
+          subcluster: pg?.subcluster ?? null,
+          inconsistency_count: incCount.get(id) ?? 0,
+          first_link: fl?.target ?? null,
+          first_link_path_len: fl?.len ?? 0,
+          first_link_cycle: fl?.cycle ?? false,
+        });
+      }
+    }
+
+    const edgeRows = this.db
+      .prepare(
+        `SELECT from_entity_type, from_entity_slug, to_entity_type, to_entity_slug,
+                relation_type, evidence_master_page
+         FROM entity_crossrefs
+         WHERE from_entity_type != 'rules_issues' AND to_entity_type != 'rules_issues'
+         ORDER BY id ASC`,
+      )
+      .all() as Array<Record<string, unknown>>;
+
+    const inDeg = new Map<string, number>();
+    const outDeg = new Map<string, number>();
+    const edges: WikiGraphEdgeRecord[] = [];
+    for (const r of edgeRows) {
+      const source = `${String(r.from_entity_type)}:${String(r.from_entity_slug)}`;
+      const target = `${String(r.to_entity_type)}:${String(r.to_entity_slug)}`;
+      if (!nodeSet.has(source) || !nodeSet.has(target)) continue;
+      const fl = firstLinkByNode.get(source);
+      const rel = String(r.relation_type);
+      edges.push({
+        source,
+        target,
+        relation: rel,
+        is_first_link: Boolean(fl && fl.target === target && (!fl.relation || fl.relation === rel)),
+        evidence_master_page: r.evidence_master_page === null ? null : Number(r.evidence_master_page),
+      });
+      outDeg.set(source, (outDeg.get(source) ?? 0) + 1);
+      inDeg.set(target, (inDeg.get(target) ?? 0) + 1);
+    }
+
+    const nodes: WikiGraphNodeRecord[] = rawNodes.map((n) => {
+      const ind = inDeg.get(n.id) ?? 0;
+      const outd = outDeg.get(n.id) ?? 0;
+      return { ...n, degree: ind + outd, in_degree: ind, out_degree: outd };
+    });
+
+    return {
+      meta: {
+        ...meta,
+        node_count: nodes.length,
+        edge_count: edges.length,
+        inconsistency_count: inconsistencies.length,
+      },
+      subject_groups,
+      nodes,
+      edges,
+      inconsistencies,
+    };
+  }
+
+  private hasWikiTables(): boolean {
+    const row = this.db
+      .prepare("SELECT 1 AS ok FROM sqlite_master WHERE type = 'table' AND name = 'wiki_subject_groups'")
+      .get() as { ok?: number } | undefined;
+    return row?.ok === 1;
+  }
+
+  private getEntityWikiGroups(type: EntityType, slug: string): EntityWikiGroupTag[] {
+    if (!this.hasWikiTables()) return [];
+    const rows = this.db
+      .prepare(
+        `SELECT g.slug, g.name, g.color_hex, eg.is_primary, eg.subcluster
+         FROM wiki_entity_groups eg
+         JOIN wiki_subject_groups g ON g.slug = eg.group_slug
+         WHERE eg.entity_type = ? AND eg.entity_slug = ?
+         ORDER BY eg.is_primary DESC, g.sort_order ASC`,
+      )
+      .all(type, slug) as Array<Record<string, unknown>>;
+    return rows.map((r) => ({
+      slug: String(r.slug),
+      name: String(r.name),
+      color_hex: String(r.color_hex),
+      is_primary: Number(r.is_primary) === 1,
+      subcluster: r.subcluster === null ? null : String(r.subcluster),
+    }));
+  }
+
+  private getEntityFirstLink(type: EntityType, slug: string): WikiFirstLinkRecord | null {
+    if (!this.hasWikiTables()) return null;
+    const row = this.db
+      .prepare(
+        `SELECT first_target_type, first_target_slug, first_relation, matched_field, matched_term,
+                path_json, path_length, terminal_type, terminal_slug, cycle_detected
+         FROM wiki_first_links
+         WHERE entity_type = ? AND entity_slug = ?`,
+      )
+      .get(type, slug) as Record<string, unknown> | undefined;
+    if (!row) return null;
+    let parsedPath: WikiFirstLinkStep[] = [];
+    if (typeof row.path_json === 'string' && row.path_json.trim()) {
+      try {
+        const arr = JSON.parse(row.path_json);
+        if (Array.isArray(arr)) parsedPath = arr as WikiFirstLinkStep[];
+      } catch {
+        parsedPath = [];
+      }
+    }
+    return {
+      target_type: row.first_target_type === null ? null : String(row.first_target_type),
+      target_slug: row.first_target_slug === null ? null : String(row.first_target_slug),
+      relation: row.first_relation === null ? null : String(row.first_relation),
+      matched_field: row.matched_field === null ? null : String(row.matched_field),
+      matched_term: row.matched_term === null ? null : String(row.matched_term),
+      path: parsedPath,
+      path_length: Number(row.path_length ?? 0),
+      terminal_type: row.terminal_type === null ? null : String(row.terminal_type),
+      terminal_slug: row.terminal_slug === null ? null : String(row.terminal_slug),
+      cycle_detected: Number(row.cycle_detected ?? 0) === 1,
+    };
+  }
+
+  private getEntityWikiInconsistencies(type: EntityType, slug: string): WikiInconsistencyRecord[] {
+    if (!this.hasWikiTables()) return [];
+    const rows = this.db
+      .prepare(
+        `SELECT wi.inconsistency_code, wi.kind, wi.severity, wi.status, wi.title,
+                wi.entity_a_type, wi.entity_a_slug, wi.entity_b_type, wi.entity_b_slug,
+                wi.evidence_a_master_page, bp1.master_ref AS ev_a_ref, bp1.book_code AS ev_a_book,
+                wi.evidence_b_master_page, bp2.master_ref AS ev_b_ref, bp2.book_code AS ev_b_book,
+                wi.verbatim_a, wi.verbatim_b, wi.summary, wi.review_note, wi.related_issue_code
+         FROM wiki_inconsistencies wi
+         LEFT JOIN book_pages bp1 ON bp1.master_page = wi.evidence_a_master_page
+         LEFT JOIN book_pages bp2 ON bp2.master_page = wi.evidence_b_master_page
+         WHERE (wi.entity_a_type = ? AND wi.entity_a_slug = ?)
+            OR (wi.entity_b_type = ? AND wi.entity_b_slug = ?)
+         ORDER BY wi.id ASC`,
+      )
+      .all(type, slug, type, slug) as Array<Record<string, unknown>>;
+    return rows.map((r) => ({
+      inconsistency_code: String(r.inconsistency_code),
+      kind: String(r.kind),
+      severity: String(r.severity),
+      status: String(r.status),
+      title: String(r.title),
+      entity_a_type: String(r.entity_a_type),
+      entity_a_slug: String(r.entity_a_slug),
+      entity_b_type: r.entity_b_type === null ? null : String(r.entity_b_type),
+      entity_b_slug: r.entity_b_slug === null ? null : String(r.entity_b_slug),
+      evidence_a_master_page: r.evidence_a_master_page === null ? null : Number(r.evidence_a_master_page),
+      evidence_a_master_ref: r.ev_a_ref === null ? null : String(r.ev_a_ref),
+      evidence_a_book_code: r.ev_a_book === null ? null : String(r.ev_a_book),
+      evidence_b_master_page: r.evidence_b_master_page === null ? null : Number(r.evidence_b_master_page),
+      evidence_b_master_ref: r.ev_b_ref === null ? null : String(r.ev_b_ref),
+      evidence_b_book_code: r.ev_b_book === null ? null : String(r.ev_b_book),
+      verbatim_a: r.verbatim_a === null ? null : String(r.verbatim_a),
+      verbatim_b: r.verbatim_b === null ? null : String(r.verbatim_b),
+      summary: String(r.summary),
+      review_note: String(r.review_note),
+      related_issue_code: r.related_issue_code === null ? null : String(r.related_issue_code),
+    }));
+  }
+
+  private resolveTargetNames(targets: Array<{ type: string; slug: string }>): Map<string, string> {
+    const map = new Map<string, string>();
+    const byType = new Map<string, string[]>();
+    for (const t of targets) {
+      const list = byType.get(t.type) ?? [];
+      list.push(t.slug);
+      byType.set(t.type, list);
+    }
+    for (const [t, slugs] of byType.entries()) {
+      const uniq = Array.from(new Set(slugs));
+      if (uniq.length === 0) continue;
+      const ph = uniq.map(() => '?').join(', ');
+      if (t === 'rules_issues') {
+        const rows = this.db
+          .prepare(`SELECT issue_code, title FROM rules_issues WHERE issue_code IN (${ph})`)
+          .all(...uniq) as Array<{ issue_code?: string; title?: string }>;
+        for (const r of rows) {
+          if (r.issue_code) map.set(`rules_issues:${r.issue_code}`, `${r.issue_code}: ${r.title ?? ''}`.trim());
+        }
+      } else if (Object.prototype.hasOwnProperty.call(ENTITY_CONFIGS, t)) {
+        const cfg = ENTITY_CONFIGS[t as EntityType];
+        const rows = this.db
+          .prepare(`SELECT slug, name FROM ${cfg.table} WHERE slug IN (${ph})`)
+          .all(...uniq) as Array<{ slug?: string; name?: string }>;
+        for (const r of rows) {
+          if (r.slug && r.name) map.set(`${t}:${r.slug}`, r.name);
+        }
+      }
+    }
+    return map;
+  }
+
+  private getEntityCrossrefs(
+    type: EntityType,
+    slug: string,
+    firstLink?: WikiFirstLinkRecord | null,
+  ): CrossReferenceRecord[] {
     const outRows = this.db
       .prepare(
         `SELECT from_entity_type, from_entity_slug, to_entity_type, to_entity_slug,
@@ -1399,27 +1954,47 @@ export class CompendiumStore {
       )
       .all(type, slug) as Array<Record<string, unknown>>;
 
+    const targetPairs: Array<{ type: string; slug: string }> = [
+      ...outRows.map((r) => ({ type: String(r.to_entity_type), slug: String(r.to_entity_slug) })),
+      ...inRows.map((r) => ({ type: String(r.from_entity_type), slug: String(r.from_entity_slug) })),
+    ];
+    const nameMap = this.resolveTargetNames(targetPairs);
+
     const refs: CrossReferenceRecord[] = [];
     for (const r of outRows) {
+      const tt = String(r.to_entity_type);
+      const ts = String(r.to_entity_slug);
+      const rel = String(r.relation_type);
       refs.push({
         source_type: String(r.from_entity_type),
         source_slug: String(r.from_entity_slug),
-        target_type: String(r.to_entity_type),
-        target_slug: String(r.to_entity_slug),
-        relation: String(r.relation_type),
+        target_type: tt,
+        target_slug: ts,
+        target_name: nameMap.get(`${tt}:${ts}`) ?? ts,
+        relation: rel,
         direction: 'outgoing',
+        is_first_link: Boolean(
+          firstLink &&
+            firstLink.target_type === tt &&
+            firstLink.target_slug === ts &&
+            (!firstLink.relation || firstLink.relation === rel),
+        ),
         evidence_master_page: r.evidence_master_page === null ? null : Number(r.evidence_master_page),
         note: r.note === null ? null : String(r.note),
       });
     }
     for (const r of inRows) {
+      const tt = String(r.from_entity_type);
+      const ts = String(r.from_entity_slug);
       refs.push({
         source_type: String(r.to_entity_type),
         source_slug: String(r.to_entity_slug),
-        target_type: String(r.from_entity_type),
-        target_slug: String(r.from_entity_slug),
+        target_type: tt,
+        target_slug: ts,
+        target_name: nameMap.get(`${tt}:${ts}`) ?? ts,
         relation: String(r.relation_type),
         direction: 'incoming',
+        is_first_link: false,
         evidence_master_page: r.evidence_master_page === null ? null : Number(r.evidence_master_page),
         note: r.note === null ? null : String(r.note),
       });

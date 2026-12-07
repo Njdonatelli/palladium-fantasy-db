@@ -358,5 +358,27 @@ function handleApiRoute(
     return;
   }
 
+  if (resource === 'wiki' && parts.length === 4) {
+    const sub = parts[3];
+    if (sub === 'status') {
+      sendJson(res, 200, store.getWikiStatus(), headOnly);
+      return;
+    }
+    if (sub === 'network') {
+      sendJson(res, 200, store.getWikiNetwork(), headOnly);
+      return;
+    }
+    if (sub === 'inconsistencies') {
+      const items = store.getWikiInconsistencies({
+        severity: qp.get('severity') ?? undefined,
+        kind: qp.get('kind') ?? undefined,
+        status: qp.get('status') ?? undefined,
+        q: qp.get('q') ?? undefined,
+      });
+      sendJson(res, 200, { items }, headOnly);
+      return;
+    }
+  }
+
   sendJson(res, 404, { error: 'Not found', code: 'NOT_FOUND' }, headOnly);
 }

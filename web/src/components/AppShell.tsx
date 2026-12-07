@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   Map,
   Menu,
+  Network,
   Scale,
   Search,
   Shield,
@@ -71,6 +72,8 @@ function NavIcon({ id }: { id: AppViewId }) {
       return <BookMarked {...props} />;
     case 'issues':
       return <Scale {...props} />;
+    case 'network':
+      return <Network {...props} />;
   }
 }
 
@@ -96,6 +99,7 @@ export function AppShell({
   const getCount = (key?: string): number | null => {
     if (!stats || !key) return null;
     if (key === 'issues') return stats.rules_issues;
+    if (key === 'wiki_links') return typeof stats.wiki_links === 'number' ? stats.wiki_links : null;
     return stats.counts[key as keyof DashboardStats['counts']] ?? null;
   };
 
