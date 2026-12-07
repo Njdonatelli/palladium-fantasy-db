@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { fetchPage } from '../api/client';
 import type { BookPage } from '../types/compendium';
+import { reflowArchivalText } from '../utils/textReflow';
 
 interface PageDrawerProps {
   masterRef: string | number | null;
@@ -57,7 +58,7 @@ export function PageDrawer({ masterRef, onClose, onNavigatePage }: PageDrawerPro
   }, [masterRef, onClose]);
 
   const highlightedNodes = useMemo(() => {
-    const content = page?.text_content ?? '';
+    const content = reflowArchivalText(page?.text_content ?? '');
     const q = findTerm.trim();
     if (!q) return content;
     const re = new RegExp(`(${escapeRegExp(q)})`, 'gi');

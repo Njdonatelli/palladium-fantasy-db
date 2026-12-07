@@ -1,4 +1,5 @@
 import type { AppViewId, CompendiumEntity, EntityType } from '../types/compendium';
+import { reflowArchivalText } from '../utils/textReflow';
 
 export interface ColumnDef {
   key: string;
@@ -104,10 +105,10 @@ export function fmtJsonOrText(raw: unknown): string | null {
       try {
         return fmtJsonOrText(JSON.parse(trimmed));
       } catch {
-        return trimmed;
+        return reflowArchivalText(trimmed);
       }
     }
-    return trimmed;
+    return reflowArchivalText(trimmed);
   }
   if (Array.isArray(raw)) {
     const parts = raw

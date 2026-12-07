@@ -21,6 +21,8 @@ import {
 } from 'lucide-react';
 import type { AppViewId, DashboardStats, EditionFilter, EngineMode } from '../types/compendium';
 import { NAV_GROUPS } from '../config/views';
+import type { NavHistoryState } from '../utils/navigationHistory';
+import { PathHistoryBar } from './PathHistoryBar';
 
 interface AppShellProps {
   activeView: AppViewId;
@@ -29,6 +31,10 @@ interface AppShellProps {
   hideLeaks: boolean;
   stats: DashboardStats | null;
   mobileNavOpen: boolean;
+  history: NavHistoryState;
+  onHistoryBack: () => void;
+  onHistoryForward: () => void;
+  onHistoryJump: (index: number) => void;
   onToggleMobileNav: (open: boolean) => void;
   onSelectView: (view: AppViewId) => void;
   onChangeEdition: (ed: EditionFilter) => void;
@@ -75,6 +81,10 @@ export function AppShell({
   hideLeaks,
   stats,
   mobileNavOpen,
+  history,
+  onHistoryBack,
+  onHistoryForward,
+  onHistoryJump,
   onToggleMobileNav,
   onSelectView,
   onChangeEdition,
@@ -249,6 +259,13 @@ export function AppShell({
           </button>
         </div>
       </header>
+
+      <PathHistoryBar
+        history={history}
+        onBack={onHistoryBack}
+        onForward={onHistoryForward}
+        onJump={onHistoryJump}
+      />
 
       <main className="app-main">{children}</main>
     </div>

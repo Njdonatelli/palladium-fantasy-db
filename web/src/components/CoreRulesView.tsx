@@ -33,10 +33,11 @@ interface CoreRulesViewProps {
   activeTab: RulesSubTab;
   prefilledSkill?: CompendiumEntity | null;
   onChangeTab: (tab: RulesSubTab) => void;
-  onSelectSlug: (slug: string | null) => void;
-  onNavigateEntity: (type: EntityType, slug: string) => void;
+  onSelectSlug: (slug: string | null, opts?: { replace?: boolean; label?: string }) => void;
+  onNavigateEntity: (type: EntityType, slug: string, label?: string) => void;
   onOpenPage: (masterRef: string | number) => void;
   onJumpToIssue: (issueCode: string) => void;
+  onActiveLabelChange?: (label: string) => void;
 }
 
 function parseLeadingNumber(val: unknown, fallback: number): number {
@@ -58,6 +59,7 @@ export function CoreRulesView({
   onNavigateEntity,
   onOpenPage,
   onJumpToIssue,
+  onActiveLabelChange,
 }: CoreRulesViewProps) {
   // Attribute Roller state
   const [raceId, setRaceId] = useState('human');
@@ -217,6 +219,7 @@ export function CoreRulesView({
           onNavigateEntity={onNavigateEntity}
           onOpenPage={onOpenPage}
           onJumpToIssue={onJumpToIssue}
+          onActiveLabelChange={onActiveLabelChange}
         />
       )}
 

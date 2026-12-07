@@ -4,15 +4,17 @@ import { fetchIssueDetail, fetchIssues } from '../api/client';
 import { fmtVal, humanizeCode } from '../config/views';
 import type { EngineMode, EntityType, RulesIssue } from '../types/compendium';
 import { CitationBadge } from './CitationBadge';
+import { reflowArchivalText } from '../utils/textReflow';
 
 interface RulesIssuesViewProps {
   mode: EngineMode;
   initialIssues?: RulesIssue[];
   selectedIssueCode: string | null;
-  onSelectIssueCode: (code: string | null) => void;
+  onSelectIssueCode: (code: string | null, opts?: { replace?: boolean; label?: string }) => void;
   onChangeMode: (mode: EngineMode) => void;
   onOpenPage: (masterRef: string | number) => void;
-  onNavigateEntity: (type: EntityType, slug: string) => void;
+  onNavigateEntity: (type: EntityType, slug: string, label?: string) => void;
+  onActiveLabelChange?: (label: string) => void;
 }
 
 function parsePatchObject(raw: unknown): Record<string, unknown> | null {
@@ -41,6 +43,7 @@ export function RulesIssuesView({
   onChangeMode,
   onOpenPage,
   onNavigateEntity,
+  onActiveLabelChange,
 }: RulesIssuesViewProps) {
   const [issues, setIssues] = useState<RulesIssue[]>(initialIssues ?? []);
   const [loading, setLoading] = useState(!initialIssues || initialIssues.length === 0);
@@ -94,7 +97,7 @@ export function RulesIssuesView({
 
   useEffect(() => {
     if (!selectedIssueCode && filtered.length > 0 && window.innerWidth > 1024) {
-      onSelectIssueCode(filtered[0].issue_code);
+      onSelectIssueCode(filtered[0].issue_code, { replace: true, label: filtered[0].issue_code });
     }
   }, [selectedIssueCode, filtered, onSelectIssueCode]);
 
@@ -109,14 +112,16 @@ export function RulesIssuesView({
       .then((data) => {
         setDetail(data);
         setDetailLoading(false);
+        if (data?.issue_code) onActiveLabelChange?.(data.issue_code);
       })
       .catch(() => {
         const local = issues.find((i) => i.issue_code === selectedIssueCode) ?? null;
         setDetail(local);
         setDetailLoading(false);
+        if (local?.issue_code) onActiveLabelChange?.(local.issue_code);
       });
     return () => ctrl.abort();
-  }, [selectedIssueCode, issues]);
+  }, [selectedIssueCode, issues, onActiveLabelChange]);
 
   const parsedPatch = useMemo(() => parsePatchObject(detail?.rectified_patch_json), [detail]);
   const hasFilters = Boolean(searchText || severityFilter || categoryFilter);
@@ -340,7 +345,7 @@ export function RulesIssuesView({
             {analysisText && (
               <div className="prose-section" style={{ marginTop: 0 }}>
                 <h3 className="prose-heading">Contradiction Analysis</h3>
-                <p className="prose-body">{analysisText}</p>
+                <p className="prose-body">{reflowArchivalText(analysisText)}</p>
               </div>
             )}
 
@@ -363,7 +368,7 @@ export function RulesIssuesView({
                           />
                         )}
                       </div>
-                      <pre className="verbatim-text">{quoteA}</pre>
+                      <pre className="verbatim-text">{reflowArchivalText(quoteA)}</pre>
                     </div>
                   )}
 
@@ -382,7 +387,7 @@ export function RulesIssuesView({
                           />
                         )}
                       </div>
-                      <pre className="verbatim-text">{quoteB}</pre>
+                      <pre className="verbatim-text">{reflowArchivalText(quoteB)}</pre>
                     </div>
                   )}
                 </div>
@@ -392,7 +397,7 @@ export function RulesIssuesView({
             {rulingText && (
               <div className="prose-section">
                 <h3 className="prose-heading">Recommended Ruling &amp; Rectification Rationale</h3>
-                <p className="prose-body">{rulingText}</p>
+                <p className="prose-body">{reflowArchivalText(rulingText)}</p>
               </div>
             )}
 

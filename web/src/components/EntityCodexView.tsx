@@ -20,6 +20,7 @@ import type {
   SourceBook,
 } from '../types/compendium';
 import { CitationBadge } from './CitationBadge';
+import { reflowArchivalText } from '../utils/textReflow';
 
 interface EntityCodexViewProps {
   entityType: EntityType;
@@ -28,11 +29,12 @@ interface EntityCodexViewProps {
   hideLeaks: boolean;
   sources: SourceBook[];
   selectedSlug: string | null;
-  onSelectSlug: (slug: string | null) => void;
-  onNavigateEntity: (type: EntityType, slug: string) => void;
+  onSelectSlug: (slug: string | null, opts?: { replace?: boolean; label?: string }) => void;
+  onNavigateEntity: (type: EntityType, slug: string, label?: string) => void;
   onOpenPage: (masterRef: string | number) => void;
   onTestSkillInCalculator?: (skill: CompendiumEntity) => void;
   onJumpToIssue?: (issueCode: string) => void;
+  onActiveLabelChange?: (label: string) => void;
 }
 
 const PAGE_SIZE = 50;
@@ -49,6 +51,7 @@ export function EntityCodexView({
   onOpenPage,
   onTestSkillInCalculator,
   onJumpToIssue,
+  onActiveLabelChange,
 }: EntityCodexViewProps) {
   const config = CODEX_VIEW_CONFIGS[entityType];
   const [searchText, setSearchText] = useState('');
@@ -159,7 +162,7 @@ export function EntityCodexView({
       (!items[0].entity_type || items[0].entity_type === entityType) &&
       window.innerWidth > 1024
     ) {
-      onSelectSlug(items[0].slug);
+      onSelectSlug(items[0].slug, { replace: true, label: items[0].name });
     }
   }, [listLoading, selectedSlug, items, entityType, onSelectSlug]);
 
@@ -176,6 +179,7 @@ export function EntityCodexView({
       .then((data) => {
         setDetail(data);
         setDetailLoading(false);
+        if (data?.name) onActiveLabelChange?.(data.name);
       })
       .catch((err: unknown) => {
         if ((err as { name?: string })?.name === 'AbortError') return;
@@ -183,13 +187,14 @@ export function EntityCodexView({
         if (fallback) {
           setDetail(fallback);
           setDetailLoading(false);
+          if (fallback.name) onActiveLabelChange?.(fallback.name);
         } else {
           setDetailError(err instanceof Error ? err.message : 'Unable to load specimen details.');
           setDetailLoading(false);
         }
       });
     return () => ctrl.abort();
-  }, [entityType, selectedSlug, mode, items]);
+  }, [entityType, selectedSlug, mode, items, onActiveLabelChange]);
 
   const patchedFields = useMemo(() => {
     const map = new Map<string, { raw: unknown; rectified: unknown; issueCode: string }>();
@@ -366,11 +371,11 @@ export function EntityCodexView({
                       key={item.slug}
                       className={isSel ? 'selected' : undefined}
                       tabIndex={0}
-                      onClick={() => onSelectSlug(item.slug)}
+                      onClick={() => onSelectSlug(item.slug, { label: item.name })}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          onSelectSlug(item.slug);
+                          onSelectSlug(item.slug, { label: item.name });
                         }
                       }}
                     >
@@ -581,10 +586,12 @@ export function EntityCodexView({
             {config.proseFields.map((pf) => {
               const val = pf.getValue(detail);
               if (!val) return null;
+              const formatted = reflowArchivalText(val);
+              if (!formatted) return null;
               return (
                 <div key={pf.key} className="prose-section">
                   <h3 className="prose-heading">{pf.label}</h3>
-                  <p className="prose-body">{val}</p>
+                  <p className="prose-body">{formatted}</p>
                 </div>
               );
             })}
@@ -641,7 +648,7 @@ export function EntityCodexView({
                     onOpenPage={onOpenPage}
                   />
                 </div>
-                <pre className="verbatim-text">{detail.raw_excerpt}</pre>
+                <pre className="verbatim-text">{reflowArchivalText(detail.raw_excerpt)}</pre>
               </div>
             )}
           </article>
