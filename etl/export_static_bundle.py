@@ -41,9 +41,9 @@ def category_for(entity_type: str, row: dict[str, Any]) -> str:
     if entity_type == "occs":
         return str(row.get("category") or "Other")
     if entity_type == "races":
-        return str(row.get("race_group") or "Other")
+        return str(row.get("race_type") or row.get("race_group") or "Other")
     if entity_type == "creatures":
-        return str(row.get("taxonomy") or "Other")
+        return str(row.get("creature_type") or row.get("taxonomy") or "Other")
     if entity_type == "spells":
         return str(row.get("tradition") or "Other")
     if entity_type in ("psionics", "skills"):
@@ -55,7 +55,7 @@ def category_for(entity_type: str, row: dict[str, Any]) -> str:
     if entity_type == "locations":
         return str(row.get("location_type") or "Other")
     if entity_type == "rules":
-        return str(row.get("subsystem") or "Other")
+        return str(row.get("rule_category") or row.get("subsystem") or "Other")
     return "Other"
 
 
@@ -74,7 +74,20 @@ def main() -> None:
         s["edition"] = ed
         s["edition_code"] = ed
 
-    issues = query_dicts(con, "SELECT * FROM rules_issues ORDER BY issue_code ASC")
+    issues = query_dicts(
+        con,
+        """
+        SELECT i.*,
+               bp1.master_ref AS quote_a_master_id,
+               bp1.book_code AS quote_a_book_code,
+               bp2.master_ref AS quote_b_master_id,
+               bp2.book_code AS quote_b_book_code
+        FROM rules_issues i
+        LEFT JOIN book_pages bp1 ON bp1.master_page = i.primary_master_page
+        LEFT JOIN book_pages bp2 ON bp2.master_page = i.secondary_master_page
+        ORDER BY i.issue_code ASC
+        """,
+    )
     rectifications = query_dicts(con, "SELECT * FROM rectifications ORDER BY id ASC")
     crossrefs = query_dicts(con, "SELECT * FROM entity_crossrefs ORDER BY id ASC")
 
@@ -82,15 +95,46 @@ def main() -> None:
     for r in rectifications:
         rects_by_issue.setdefault(int(r["issue_id"]), []).append(r)
     for iss in issues:
-        iss["rectifications"] = rects_by_issue.get(int(iss["id"]), [])
+        attached = rects_by_issue.get(int(iss["id"]), [])
+        iss["rectifications"] = attached
+        iss["verbatim_quote_a"] = iss.get("raw_quote_primary")
+        iss["verbatim_quote_b"] = iss.get("raw_quote_secondary")
+        iss["summary"] = iss.get("analysis")
+        iss["rectification_rationale"] = iss.get("recommended_ruling")
+        if not iss.get("quote_a_master_id") and iss.get("primary_master_page") is not None:
+            iss["quote_a_master_id"] = f"M-{int(iss['primary_master_page']):04d}"
+        if not iss.get("quote_b_master_id") and iss.get("secondary_master_page") is not None:
+            iss["quote_b_master_id"] = f"M-{int(iss['secondary_master_page']):04d}"
+        if attached:
+            first_patch = attached[0].get("rectified_patch_json")
+            if isinstance(first_patch, str):
+                try:
+                    iss["rectified_patch_json"] = json.loads(first_patch)
+                except json.JSONDecodeError:
+                    iss["rectified_patch_json"] = None
+            else:
+                iss["rectified_patch_json"] = first_patch
+        else:
+            iss["rectified_patch_json"] = None
 
     counts: dict[str, int] = {}
     search_index: list[dict[str, Any]] = []
 
     for etype in ENTITY_TABLES:
-        rows = query_dicts(con, f"SELECT * FROM {etype} ORDER BY name ASC, id ASC")
+        rows = query_dicts(
+            con,
+            f"""
+            SELECT e.*, bp.book_code, bp.master_ref, bp.src_pdf_page, bp.printed_page,
+                   s.edition, s.short_title AS book_short_title, s.title AS book_title
+            FROM {etype} e
+            JOIN book_pages bp ON bp.master_page = e.master_page
+            JOIN sources s ON s.book_code = bp.book_code
+            ORDER BY e.name ASC, e.id ASC
+            """,
+        )
         counts[etype] = len(rows)
         for row in rows:
+            row["entity_type"] = etype
             mp = row.get("master_page")
             if mp is not None and not row.get("master_ref"):
                 row["master_ref"] = f"M-{int(mp):04d}"
@@ -102,7 +146,7 @@ def main() -> None:
 
             name = str(row.get("name") or row.get("title") or "")
             cat = category_for(etype, row)
-            excerpt = str(row.get("raw_excerpt") or row.get("summary_text") or "")[:180]
+            excerpt = str(row.get("summary") or row.get("description") or row.get("raw_excerpt") or "")[:180]
             search_index.append({
                 "entity_type": etype,
                 "slug": row["slug"],
@@ -125,6 +169,16 @@ def main() -> None:
     toc_count = con.execute("SELECT COUNT(*) FROM toc_entries").fetchone()[0]
     leaks_count = con.execute("SELECT COUNT(*) FROM book_pages WHERE megaverse_leak_flag = 1").fetchone()[0]
 
+    visual_pages_total = 0
+    visual_src = PROJECT_ROOT / "data" / "staging" / "visual_pages.json"
+    if visual_src.exists():
+        visual_payload = json.loads(visual_src.read_text(encoding="utf-8"))
+        visual_pages_total = int(visual_payload.get("visual_pages_total") or len(visual_payload.get("pages") or []))
+        (OUT_DIR / "visual_pages.json").write_text(
+            json.dumps(visual_payload, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+
     manifest = {
         "stats": {
             "sources": len(sources),
@@ -133,6 +187,7 @@ def main() -> None:
             "megaverse_leaks": leaks_count,
             "rules_issues": len(issues),
             "rectifications": len(rectifications),
+            "visual_pages": visual_pages_total,
             "counts": counts,
         },
         "sources": sources,

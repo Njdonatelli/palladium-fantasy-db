@@ -20,6 +20,8 @@ import type {
   SourceBook,
 } from '../types/compendium';
 import { CitationBadge } from './CitationBadge';
+import { StructuredProse } from './StructuredProse';
+import { parseAttributesStrip } from '../utils/structuredText';
 import { reflowArchivalText } from '../utils/textReflow';
 
 interface EntityCodexViewProps {
@@ -69,6 +71,8 @@ export function EntityCodexView({
   const [detail, setDetail] = useState<CompendiumEntity | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState<string | null>(null);
+  const [showEmptyStats, setShowEmptyStats] = useState(false);
+  const [showVerbatim, setShowVerbatim] = useState(false);
 
   // Reset local filters when switching entity type
   useEffect(() => {
@@ -168,6 +172,8 @@ export function EntityCodexView({
 
   // Fetch selected entity detail
   useEffect(() => {
+    setShowEmptyStats(false);
+    setShowVerbatim(false);
     if (!selectedSlug) {
       setDetail(null);
       return;
@@ -212,6 +218,48 @@ export function EntityCodexView({
     }
     return map;
   }, [detail]);
+
+  const populatedStats = useMemo(() => {
+    if (!detail) return { populated: [] as typeof config.statFields, emptyCount: 0 };
+    const populated: typeof config.statFields = [];
+    let emptyCount = 0;
+    for (const sf of config.statFields) {
+      const val = sf.getValue(detail);
+      const isEmpty =
+        val === null ||
+        val === undefined ||
+        String(val).trim() === '' ||
+        String(val).trim() === '—';
+      if (isEmpty && !patchedFields.has(sf.key)) {
+        emptyCount += 1;
+      } else {
+        populated.push(sf);
+      }
+    }
+    return { populated, emptyCount };
+  }, [detail, config.statFields, patchedFields]);
+
+  const attrStrip = useMemo(() => {
+    if (!detail) return [];
+    return parseAttributesStrip(detail.attributes_json ?? detail.attributes);
+  }, [detail]);
+
+  const activeProseSections = useMemo(() => {
+    if (!detail) return [];
+    return config.proseFields
+      .filter((pf) => !(pf.key === 'attributes_json' && attrStrip.length > 0))
+      .map((pf) => ({ key: pf.key, label: pf.label, value: pf.getValue(detail) }))
+      .filter((pf): pf is { key: string; label: string; value: string } => Boolean(pf.value && pf.value.trim()));
+  }, [detail, config.proseFields, attrStrip.length]);
+
+  const visibleStats = showEmptyStats ? config.statFields : populatedStats.populated;
+
+  const scrollToFolioSection = (elementId: string) => {
+    const el = document.getElementById(elementId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const hasActiveFilters = Boolean(searchText || bookFilter || categoryFilter);
   const startIdx = total === 0 ? 0 : offset + 1;
@@ -570,31 +618,100 @@ export function EntityCodexView({
               </div>
             )}
 
-            <div className="stat-grid">
-              {config.statFields.map((sf) => {
-                const rawVal = sf.getValue(detail);
-                const isPatched = mode === 'rectified' && patchedFields.has(sf.key);
-                return (
-                  <div key={sf.key} className={`stat-cell${isPatched ? ' patched' : ''}`}>
-                    <div className="stat-cell-label">{sf.label}</div>
-                    <div className={`stat-cell-value${sf.mono ? ' mono' : ''}`}>{fmtVal(rawVal)}</div>
-                  </div>
-                );
-              })}
-            </div>
+            {(activeProseSections.length >= 2 || attrStrip.length > 0) && (
+              <nav className="section-jump-bar" aria-label="Quick-jump entry sections">
+                <span className="section-jump-label">Jump:</span>
+                {visibleStats.length > 0 && (
+                  <button
+                    type="button"
+                    className="section-jump-chip"
+                    onClick={() => scrollToFolioSection('folio-stats')}
+                  >
+                    Stats
+                  </button>
+                )}
+                {attrStrip.length > 0 && (
+                  <button
+                    type="button"
+                    className="section-jump-chip"
+                    onClick={() => scrollToFolioSection('folio-attrs')}
+                  >
+                    Attributes
+                  </button>
+                )}
+                {activeProseSections.map((sec) => (
+                  <button
+                    key={sec.key}
+                    type="button"
+                    className="section-jump-chip"
+                    onClick={() => scrollToFolioSection(`folio-sec-${sec.key}`)}
+                  >
+                    {sec.label}
+                  </button>
+                ))}
+                {detail.raw_excerpt && (
+                  <button
+                    type="button"
+                    className="section-jump-chip"
+                    onClick={() => {
+                      setShowVerbatim(true);
+                      window.requestAnimationFrame(() => scrollToFolioSection('folio-verbatim'));
+                    }}
+                  >
+                    Verbatim
+                  </button>
+                )}
+              </nav>
+            )}
 
-            {config.proseFields.map((pf) => {
-              const val = pf.getValue(detail);
-              if (!val) return null;
-              const formatted = reflowArchivalText(val);
-              if (!formatted) return null;
-              return (
-                <div key={pf.key} className="prose-section">
-                  <h3 className="prose-heading">{pf.label}</h3>
-                  <p className="prose-body">{formatted}</p>
+            {visibleStats.length > 0 && (
+              <div id="folio-stats" className="stat-grid-wrap">
+                <div className="stat-grid">
+                  {visibleStats.map((sf) => {
+                    const rawVal = sf.getValue(detail);
+                    const isPatched = mode === 'rectified' && patchedFields.has(sf.key);
+                    return (
+                      <div key={sf.key} className={`stat-cell${isPatched ? ' patched' : ''}`}>
+                        <div className="stat-cell-label">{sf.label}</div>
+                        <div className={`stat-cell-value${sf.mono ? ' mono' : ''}`}>{fmtVal(rawVal)}</div>
+                      </div>
+                    );
+                  })}
                 </div>
-              );
-            })}
+                {populatedStats.emptyCount > 0 && (
+                  <button
+                    type="button"
+                    className="stat-toggle-link"
+                    onClick={() => setShowEmptyStats((prev) => !prev)}
+                  >
+                    {showEmptyStats
+                      ? `Hide ${populatedStats.emptyCount} unspecified stat field${populatedStats.emptyCount === 1 ? '' : 's'}`
+                      : `Show ${populatedStats.emptyCount} unspecified stat field${populatedStats.emptyCount === 1 ? '' : 's'}`}
+                  </button>
+                )}
+              </div>
+            )}
+
+            {attrStrip.length > 0 && (
+              <div id="folio-attrs" className="prose-section">
+                <h3 className="prose-heading">Attributes</h3>
+                <div className="attr-strip" role="list" aria-label="Character attributes">
+                  {attrStrip.map((pill) => (
+                    <div key={pill.key} className="attr-pill" role="listitem">
+                      <span className="attr-pill-key">{pill.key}</span>
+                      <span className="attr-pill-val mono">{pill.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeProseSections.map((sec) => (
+              <div key={sec.key} id={`folio-sec-${sec.key}`} className="prose-section">
+                <h3 className="prose-heading">{sec.label}</h3>
+                <StructuredProse text={sec.value} />
+              </div>
+            ))}
 
             {detail.crossrefs && detail.crossrefs.length > 0 && (
               <div className="prose-section">
@@ -635,11 +752,17 @@ export function EntityCodexView({
             )}
 
             {detail.raw_excerpt && (
-              <div className="verbatim-box">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--ink-secondary)' }}>
-                    Verbatim Source Excerpt
-                  </span>
+              <div id="folio-verbatim" className="verbatim-box">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="stat-toggle-link"
+                    style={{ margin: 0, fontWeight: 700, color: 'var(--ink-secondary)' }}
+                    onClick={() => setShowVerbatim((prev) => !prev)}
+                    aria-expanded={showVerbatim}
+                  >
+                    {showVerbatim ? '▾ Hide Verbatim Source Excerpt' : '▸ Show Verbatim Source Excerpt'}
+                  </button>
                   <CitationBadge
                     masterId={formatMasterId(detail)}
                     masterPage={detail.master_page}
@@ -648,7 +771,9 @@ export function EntityCodexView({
                     onOpenPage={onOpenPage}
                   />
                 </div>
-                <pre className="verbatim-text">{reflowArchivalText(detail.raw_excerpt)}</pre>
+                {showVerbatim && (
+                  <pre className="verbatim-text">{reflowArchivalText(detail.raw_excerpt)}</pre>
+                )}
               </div>
             )}
           </article>

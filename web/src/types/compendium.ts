@@ -186,6 +186,41 @@ export interface SearchHit {
   megaverse_leak_flag?: number | boolean;
 }
 
+export interface VisualPageRecord {
+  master_page: number;
+  master_ref: string;
+  book_code: string;
+  book_title: string;
+  edition: string;
+  src_pdf_page: number;
+  printed_page: number | null;
+  visual_type: string;
+  caption: string;
+  is_color: boolean;
+  is_landscape: boolean;
+  ink_ratio: number;
+  color_ratio: number;
+  heavy_art_blocks: number;
+  word_count: number;
+  char_count: number;
+}
+
+export interface VisualPagesCatalog {
+  scanned_books: number;
+  scanned_pages: number;
+  visual_pages_total: number;
+  by_type: Record<string, number>;
+  per_book: Array<{
+    book_code: string;
+    short_title: string;
+    edition: string;
+    page_count: number;
+    visual_total: number;
+    by_type: Record<string, number>;
+  }>;
+  pages: VisualPageRecord[];
+}
+
 export interface DashboardStats {
   sources: number;
   book_pages: number;
@@ -193,6 +228,7 @@ export interface DashboardStats {
   megaverse_leaks: number;
   rules_issues: number;
   rectifications: number;
+  visual_pages?: number;
   counts: Record<EntityType, number>;
 }
 

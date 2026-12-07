@@ -27,7 +27,7 @@ COMPOUND_HYPHEN_PREFIXES = frozenset({
     "all", "anti", "bio", "co", "cross", "cyber", "double", "eight", "ex", "extra",
     "first", "five", "four", "full", "half", "hand", "high", "inter", "long", "low",
     "mega", "mid", "mini", "multi", "nine", "non", "off", "one", "out", "over",
-    "post", "pre", "pseudo", "re", "second", "self", "semi", "seven", "short", "six",
+    "post", "pre", "pseudo", "second", "self", "semi", "seven", "short", "six",
     "sub", "super", "ten", "third", "three", "tri", "triple", "two", "ultra", "under",
     "well", "wolf", "man", "god", "fire", "ice", "iron", "stone", "silver", "gold",
     "blood", "shadow", "soul", "mind", "spell", "magic", "rune", "battle", "war",
@@ -167,6 +167,159 @@ VERIFIED_OCR_FIXES: dict[str, str] = {
     "equivalSpeed": "equivalent Speed",
     "lIle": "the",
     "nalions": "nations",
+    # Wave-3 exhaustive lexical audit verified OCR & typo remediations
+    "AIgor": "Algor",
+    "expenence": "experience",
+    "recoveryfrom": "recovery from",
+    "horrorfactor": "horror factor",
+    "airoverhead": "air overhead",
+    "HitPoints": "Hit Points",
+    "mediumto": "medium to",
+    "positionsare": "positions are",
+    "threador": "thread or",
+    "ignhefire": "ignite fire",
+    "humaniod": "humanoid",
+    "nonexistant": "nonexistent",
+    "necromatic": "necromantic",
+    "trellace": "trellis",
+    "gutteral": "guttural",
+    "in-tuitively": "intuitively",
+    "commaraderie": "camaraderie",
+    "includfes": "includes",
+    "beastiary": "bestiary",
+    "venemous": "venomous",
+    "crocodillian": "crocodilian",
+    "vinyards": "vineyards",
+    "absemminded": "absentminded",
+    "commitmenl": "commitment",
+    "imponant": "important",
+    "freeboolm": "freebooters",
+    "prcplanncd": "preplanned",
+    "infmite": "infinite",
+    "infonnation": "information",
+    "fishennen": "fishermen",
+    "cenain": "certain",
+    "refonn": "reform",
+    "tonure": "torture",
+    "tenns": "terms",
+    "fanners": "farmers",
+    "mosl": "most",
+    "stonns": "storms",
+    "fmal": "final",
+    "transfonned": "transformed",
+    "fonnal": "formal",
+    "bener": "better",
+    "repon": "report",
+    "nonh": "north",
+    "effon": "effort",
+    "lhen": "then",
+    "innuence": "influence",
+    "inlluence": "influence",
+    "pennanent": "permanent",
+    "lheir": "their",
+    "banle": "battle",
+    "linle": "little",
+    "anned": "armed",
+    "fronl": "front",
+    "seclion": "section",
+    "calapulls": "catapults",
+    "founeen": "fourteen",
+    "alenness": "alertness",
+    "panicipating": "participating",
+    "nelll": "next",
+    "KoboIds": "Kobolds",
+    "KoOOlds": "Kobolds",
+    "QWllbocks": "Quillbacks",
+    "FortValoris": "Fort Valoris",
+    "FreeCityofTroker": "Free City of Troker",
+    "IsleofY-Oda": "Isle of Y-Oda",
+    "ThinkingBig": "Thinking Big",
+    "RegionalOverview": "Regional Overview",
+    "SunderBlackrock": "Sunder Blackrock",
+    "TheSect": "The Sect",
+    "TerrorTree": "Terror Tree",
+    "CookbBook": "Cookbook",
+    "BurrowofGazad": "Burrow of Gazad",
+    "ofTroker": "of Troker",
+    "ofElemental": "of Elemental",
+    "ofOzoerod": "of Ozoerod",
+    "ofMagic": "of Magic",
+    "ofIce": "of Ice",
+    "ofMercy": "of Mercy",
+    "ofUtu": "of Utu",
+    "oftraveJ": "of travel",
+    "oftbe": "of the",
+    "ofllle": "of the",
+    "ofGianlS": "of Giants",
+    "ofBarbariaas": "of Barbarians",
+    "Angcl-Demon": "Angel-Demon",
+    "ImpactlPunch": "Impact/Punch",
+    "VagabondlPeasant": "Vagabond/Peasant",
+    "GhoulslNasu": "Ghouls/Nasu",
+    "ShamblerlUndead": "Shambler/Undead",
+    "ShamanlPriest": "Shaman/Priest",
+    "TrapperlWoodsman": "Trapper/Woodsman",
+    "SlaverlEnforcerlBounty": "Slaver/Enforcer/Bounty",
+    "MountainsIFrontline": "Mountains/Frontline",
+    "GolemlJon": "Golem / Jon",
+    "Bloodlfnes": "Bloodlines",
+    "werer": "wearer",
+    "wildemess": "wilderness",
+    "southem": "southern",
+    "VDKorD": "Unicorn",
+    "Unicom": "Unicorn",
+    "stln": "stirs",
+    # Wave-4 adversarial Title-Case / ALL-CAPS / TOC / subtle OCR remediations
+    "Wilhout": "Without",
+    "Ihree": "Three",
+    "Venon": "Venom",
+    "Moumains": "Mountains",
+    "Cataeombs": "Catacombs",
+    "Fortlronclaw": "Fort Ironclaw",
+    "Northnn": "Northern",
+    "Damge": "Damage",
+    "Channs": "Charms",
+    "Vallcy": "Valley",
+    "Intcrrogation": "Interrogation",
+    "Liltle": "Little",
+    "Highligts": "Highlights",
+    "Primative": "Primitive",
+    "Seconday": "Secondary",
+    "Mountians": "Mountains",
+    "Stonn": "Storm",
+    "Ptople": "People",
+    "Tbree": "Three",
+    "Placn": "Places",
+    "Wllsteland": "Wasteland",
+    "Stonc": "Stone",
+    "Tllirteea": "Thirteen",
+    "Coloaies": "Colonies",
+    "Winlers": "Winters",
+    "Slales": "States",
+    "Advenlure": "Adventure",
+    "Prequent": "Frequent",
+    "Canle": "Cattle",
+    # Round-2 exhaustive WinRT/NULL + full-corpus capitalized & context OCR fixes
+    "Anarchisl": "Anarchist",
+    "Forclaw": "Foreclaw",
+    "Westem": "Western",
+    "northem": "northern",
+    "eastem": "eastern",
+    "supematural": "supernatural",
+    "govemment": "government",
+    "joumey": "journey",
+    "concemed": "concerned",
+    "temble": "terrible",
+    "nomal": "normal",
+    "tumed": "turned",
+    "retum": "return",
+    "retumed": "returned",
+    "leamed": "learned",
+    "eamed": "earned",
+    "Ihe": "the",
+    "Gosia": "Gosai",
+    "Havea": "Haven",
+    "101h": "10th",
 }
 
 OCR_FIX_RE = re.compile(
@@ -217,9 +370,11 @@ SAFE_PAL_ABBR_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bP\.b\.(?=\s*\d|\s*:|\s|[,;\)]|$)"), "P.B."),
 ]
 
-HYPHEN_SPACE_RE = re.compile(r"\b([A-Za-z]{2,})-\s+([a-z]{2,})\b")
+HYPHEN_SPACE_RE = re.compile(r"\b([A-Za-z]{2,})[-·]\s+([a-z]{2,})\b")
+PAGE_NUM_HYPHEN_RE = re.compile(r"\b([A-Za-z]{2,})-\s+\d{1,3}\s+([a-z]{2,})\b")
+COPYRIGHT_SPLICE_RE = re.compile(r"©\s*19\d{2}\s*KEVIN\s*SIEMBIEDA\s*", re.IGNORECASE)
 SOFT_HYPHEN_WRAP_RE = re.compile(r"([A-Za-z])\u00ad\s*\n?\s*([a-z])")
-HARD_HYPHEN_WRAP_RE = re.compile(r"([A-Za-z]{2,})-\s*\r?\n\s*([a-z]{2,})")
+HARD_HYPHEN_WRAP_RE = re.compile(r"([A-Za-z]{2,})[-·]\s*\r?\n\s*([a-z]{2,})")
 
 TRAILING_DANGLING_WORDS = frozenset({
     "a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "by",
@@ -237,6 +392,44 @@ VERIFIED_NAME_FIXES: dict[str, str] = {
     "lyancine City D i s t r i c t s": "Iyancine City Districts",
     "lyancine City": "Iyancine City",
     'Conditions at Sea "': "Conditions at Sea",
+    "WtsterD Empire Coloma": "Western Empire Colonies",
+    "Algor Mountain Collective (KoboIds)": "Algor Mountain Collective (Kobolds)",
+    "The Diamond Point Horde (Cayles)": "The Diamond Point Horde (Coyles)",
+    "Gnome Cenlal State": "Gnome Central State",
+    "Membt States": "Member States",
+    "FortValoris": "Fort Valoris",
+    "FreeCityofTroker": "Free City of Troker",
+    "Gromek: MountainsIFrontline": "Gromek: Mountains/Frontline",
+    "Gurthasi Tor. City ofGianlS": "Gurthasi Tor, City of Giants",
+    "IsleofY-Oda": "Isle of Y-Oda",
+    "Rystrom K.hejas: On Desert Adventuring": "Rystrom Khejas: On Desert Adventuring",
+    "The Valley: Mad GolemlJon Hanlon": "The Valley: Mad Golem / Jon Hanlon",
+    "QWllbocks of the Rocky Desert": "Quillbacks of the Rocky Desert",
+    "Noces for Desert Adventuring": "Notes for Desert Adventuring",
+    "Soulh Bay Island": "South Bay Island",
+    "Troker. City of": "Troker, City of",
+    "Gwthasi Tor City Key": "Gurthasi Tor, City Key",
+    "Gwthasi Tor. City Key": "Gurthasi Tor, City Key",
+    "Fortlronclaw": "Fort Ironclaw",
+    "The Creat Northnn Wilderness": "The Great Northern Wilderness",
+    "Old Kingdom Moumains": "Old Kingdom Mountains",
+    "The Ruins of the Tital": "The Ruins of the Titans",
+    "Minotaur Cataeombs of the Rocky Desert": "Minotaur Catacombs of the Rocky Desert",
+    "Bulgor Mountains (complete range)": "Baalgor Mountains (complete range)",
+    "Mimio Kingdom": "Nimro Kingdom",
+    "NISI": "Nisi",
+    "CHAIN MAIL": "Chain Mail",
+    "Assisted by Randi Carrier & Randy McCall": "Gems of the Palladium World (Rules & Pricing)",
+    "Quarian Oneiromancer R.C.C.": "Quorian Oneiromancer R.C.C.",
+    "Adtaodan Minotaur R.C.C.": "Adraodan Minotaur R.C.C.",
+    "Minotaur Mutant; Kbirojan R.C.C.": "Minotaur Mutant: Kkairojan R.C.C.",
+    "Sandwynn (dragon sub-species)": "Sandwyrm (dragon sub-species)",
+    "Island of Ruins: Malcontems": "Island of Ruins: Malcontents",
+    "Forbidden (sle (Lemaria)": "Forbidden Isle (Lemaria)",
+    "The Way (0 (he Valley": "The Way to the Valley",
+    "Sandy. Desert": "Sandy Desert",
+    "Sulanok ( city)": "Sulanok (City)",
+    "Titan Ruins 141": "Titan Ruins",
 }
 
 SPACED_DISPLAY_WORD_RE = re.compile(r"\b(?:[A-Za-z]\s+){3,}[A-Za-z]\b")
@@ -299,8 +492,10 @@ def normalize_publishing_text(text: str, *, field_kind: str = "prose") -> str:
         if stripped in VERIFIED_NAME_FIXES:
             return VERIFIED_NAME_FIXES[stripped]
 
-    # 2. Remove soft hyphens and rejoin line-wrapped hyphenated words
+    # 2. Remove copyright watermarks, soft hyphens, page-num-in-hyphen splits, and rejoin hyphen/middot wraps
+    s = COPYRIGHT_SPLICE_RE.sub("", s)
     s = SOFT_HYPHEN_WRAP_RE.sub(r"\1\2", s).replace("\u00ad", "")
+    s = PAGE_NUM_HYPHEN_RE.sub(_rejoin_hyphen_pair, s)
     s = HARD_HYPHEN_WRAP_RE.sub(_rejoin_hyphen_pair, s)
     s = HYPHEN_SPACE_RE.sub(_rejoin_hyphen_pair, s)
 
@@ -310,26 +505,120 @@ def normalize_publishing_text(text: str, *, field_kind: str = "prose") -> str:
     # Clean stray double punctuation from stripped glyphs
     s = re.sub(r"\s+([,;:.!?])", r"\1", s)
 
-    # 4. Fix verified unambiguous OCR misspellings & multi-token legacy B08 glitches
+    # 4. Fix verified unambiguous OCR misspellings & multi-token legacy glitches
     s = s.replace("100 xP.S.", "100 x P.S.")
     s = s.replace("vivK!. lucK!", "vivid, lucid")
     s = s.replace('intenK"t', "interact")
     s = s.replace("Wh0- ever. or whalevU.", "Whoever, or whatever,")
     s = s.replace('Cpr the aycr chanK"len', "for the player characters")
+    s = s.replace("I>ookseller", "bookseller")
+    s = s.replace("to'possessing", "to possessing")
+    s = s.replace("lIlO'Vessel", "the vessel")
+    s = s.replace("Westem'Empire", "Western Empire")
+    s = s.replace('e"\'tremcly', "extremely")
+    s = s.replace("ch: mgeling", "changeling")
+    s = s.replace("PoisonIToliin", "Poison/Toxin")
+    s = s.replace("PurifK:ation", "Purification")
+    s = s.replace("RemoveCune", "Remove Curse")
+    s = s.replace("ThundeT aap", "Thunder Clap")
+    s = s.replace("Mystic Ponal", "Mystic Portal")
+    s = s.replace("Tum Dead", "Turn Dead")
+    s = s.replace("save vs magk:", "save vs magic")
+    s = s.replace("+110 save", "+1 to save")
+    s = s.replace("+2 10 save", "+2 to save")
+    s = s.replace("20411.10 damage", "2D4x10 damage")
+    s = s.replace("30611.10 at half", "3D6x10 at half")
+    s = s.replace("Succor-Bemoth (jealo ", "Succor-Bemoth (jealousy) ")
+    s = s.replace("THE ENTRY TOWER THE DOCKSIDE DISTRICT THE FREE CITY OF TROKER 102 dition,", "THE ENTRY TOWER · THE DOCKSIDE DISTRICT. In addition,")
+    s = s.replace("THE ENIn addition,", "THE ENTRY TOWER. In addition,")
+    s = s.replace("+20%ifWolfen", "+20% if Wolfen")
+    s = s.replace("1bc: time required", "The time required")
+    s = s.replace("Selr. or Olher", "Self, or Other")
+    s = s.replace("Waler to Wine", "Water to Wine")
+    s = s.replace("Summon &: Control", "Summon & Control")
+    s = s.replace("I D4x 1 000+6D6x l O", "1D4x1000+6D6x10")
+    s = s.replace("I D6x 1000 (add 1 000 i f", "1D6x1000 (add 1000 if")
+    s = s.replace("Range: 1 00 feet", "Range: 100 feet")
+    s = s.replace("Damage: SD6", "Damage: 5D6")
+    s = s.replace("3D6x100plus", "3D6x100 plus")
+    s = s.replace("0feet", "0 feet")
+    s = s.replace("One off choice", "One of choice")
+    # Round-2 verified multi-token & context-broken OCR fixes
+    s = s.replace("Em- Pire", "Empire")
+    s = s.replace("posses- Sion", "possession")
+    s = s.replace("O,C.C.", "O.C.C.")
+    s = s.replace("Lel'el:", "Level:")
+    s = s.replace("Le\\'el:", "Level:")
+    s = s.replace("draw art entire", "draw an entire")
+    s = s.replace("metamorphosis: 151 animal", "metamorphosis: animal")
+    s = s.replace("510 for most Major Elementals", "5-10 for most Major Elementals")
+    s = s.replace("8- 12 feet", "8-12 feet")
+    s = s.replace("she can she in all conditions", "she can see in all conditions")
+    s = s.replace("ancien!", "ancient")
+    s = s.replace("MonSTers", "Monsters")
+    s = s.replace("creatures thai resemble", "creatures that resemble")
+    s = s.replace("for more dala,", "for more data,")
+    s = s.replace("104+ I Rock Crawlers", "1D4+1 Rock Crawlers")
+    s = s.replace("104+ I Harpies", "1D4+1 Harpies")
+    s = s.replace("11)4+1 Rock Crawlers", "1D4+1 Rock Crawlers")
+    s = s.replace("1 D4+l Harpies", "1D4+1 Harpies")
+    s = s.replace("11)4 Ogres", "1D4 Ogres")
+    s = s.replace("(306 H.P.)", "(3D6 H.P.)")
+    s = s.replace("can!x: played", "can be played")
+    s = s.replace("by the a.M.", "by the G.M.")
+    s = s.replace("proper folic But", "proper folk. But")
+    s = s.replace("pirates arc the", "pirates are the")
+    s = s.replace("knowledge that Jed to", "knowledge that led to")
+    s = s.replace("consists •of", "consists of")
+    s = s.replace("reduces his LQ.", "reduces his I.Q.")
+    s = s.replace("in.the purest", "in the purest")
+    s = s.replace(". ne very nature", ". The very nature")
+    s = s.replace("located al River City", "located at River City")
+    s = s.replace("preplanned city With what", "preplanned city with what")
+    s = s.replace("[I is famous", "It is famous")
+    s = s.replace("very tew Kobolds", "very few Kobolds")
+    s = s.replace("(about 10-10)", "(about 10%)")
+    s = s.replace("Itttris Quatoria", "Iteeris Quatoria")
+    s = s.replace("or 10 interrupt", "or to interrupt")
+    s = s.replace("refers 10 his position", "refers to his position")
+    s = s.replace("(nol his last name)", "(not his last name)")
+    s = s.replace("rituals., 4.", "rituals. 4.")
+    s = s.replace("55.000 Humans", "55,000 Humans")
+    s = s.replace("Wolfen Imperia. 24", "Wolfen Imperia.")
+    s = s.replace("Magic: None MELECH 118", "Magic: None")
+    s = s.replace("Magic and magic and holy weapons", "Magic and holy weapons")
+    s = s.replace("IS. The Crime or False Witness.", "15. The Crime of False Witness.")
+    s = s.replace("Sninx Throw:", "Saving Throw:")
+    s = s.replace("+I on initiative", "+1 on initiative")
+    s = s.replace("1bc: dream", "The dream")
+    s = s.replace("art imaginary", "an imaginary")
+    s = s.replace("such IS the:", "such as the")
+    s = s.replace("shamans usc chants 10 focus", "shamans use chants to focus")
+    s = s.replace("remember it all dearly.", "remember it all clearly.")
+    s = s.replace("able: to interact", "able to interact")
+    s = s.replace("disease: of all kinds", "disease of all kinds")
+    s = s.replace("none: for the shaman", "none for the shaman")
+    s = s.replace("or I mythical castle:", "or a mythical castle")
+    s = s.replace("confer the blessing 00", "confer the blessing on")
+    s = s.replace("10 the character", "to the character")
+    s = s.replace("10 those who want", "to those who want")
+    # Rejoin inter-word middots like "Wink·Out" or "Elf·Dwarf" into hyphens
+    s = re.sub(r"([A-Za-z])·([A-Za-z])", r"\1-\2", s)
     s = OCR_FIX_RE.sub(_preserve_case_replace, s)
 
     # 5. Canonical Palladium RPG abbreviations
     for pat, repl in SAFE_PAL_ABBR_PATTERNS:
         s = pat.sub(repl, s)
 
-    # 6. Canonical dice notation (ID6 / lD6 / 1 D 6 / 1 06 / 1d6 -> 1D6)
-    s = re.sub(r"\b[Il]D(4|6|8|10|12|20|100)\b", r"1D\1", s)
+    # 6. Canonical dice notation (ID6 / lD6 / I D6 / 1 D 6 / 1 06 / 1d6 -> 1D6)
+    s = re.sub(r"\b[Il]\s*D(4|6|8|10|12|20|100)\b", r"1D\1", s)
     s = re.sub(r"\b([1-9]\d?)\s*[Dd]\s*(4|6|8|10|12|20|100)\b", r"\1D\2", s)
     s = re.sub(r"\b([1-9])\s+0(4|6|8)\b", r"\1D\2", s)
     s = re.sub(r"\b(\d+D\d+)\s*[xX×\*]\s*(\d+)\b", r"\1x\2", s)
     s = re.sub(r"\b(\d+D\d+)\s*\+\s*(\d+)\s+(\d)\b", r"\1+\2\3", s)
-    # Fix split comma-thousands ("1 0,000" -> "10,000")
+    # Fix split comma-thousands ("1 0,000" -> "10,000") and split hundreds/thousands ("1 000" -> "1000", "3D6x1 00" -> "3D6x100")
     s = re.sub(r"\b(\d)\s+(\d,\d{3})\b", r"\1\2", s)
+    s = re.sub(r"(?<!\d)([1-9])\s+(000|00)\b", r"\1\2", s)
     if field_kind == "stat":
         # In compact stat fields, rejoin isolated split two-digit numbers ("1 6" -> "16")
         # without touching fractions like "2 1/2"
@@ -404,7 +693,7 @@ PROVENANCE_LOCKED_COLS = frozenset({
 ENUM_LOCKED_COLS = frozenset({
     "category", "race_type", "creature_type", "tradition", "item_type",
     "deity_rank", "location_type", "rule_category", "is_npc_only", "is_wp",
-    "spell_level", "ppe_cost_min", "isp_cost_min", "natural_ar", "horror_factor",
+    "spell_level", "ppe_cost_min", "isp_cost_min",
     "base_pct", "per_level_pct", "armor_rating", "cost_gold",
 })
 
@@ -413,8 +702,21 @@ PROSE_COLS = frozenset({
     "occ_related_skills_note", "secondary_skills_note", "starting_equipment",
     "starting_money", "racial_restrictions", "attribute_requirements",
     "magic_psionics_summary", "damage_summary", "natural_abilities", "notes",
-    "government", "economy", "military", "history", "notable_npcs",
+    "government", "economy", "military", "history", "notable_npcs", "priest_powers",
 })
+
+
+def _normalize_python_json(obj: Any) -> Any:
+    if isinstance(obj, str):
+        return normalize_publishing_text(obj, field_kind="stat")
+    if isinstance(obj, list):
+        return [_normalize_python_json(x) for x in obj if not (isinstance(x, str) and not x.strip())]
+    if isinstance(obj, dict):
+        return {
+            normalize_publishing_text(str(k), field_kind="stat"): _normalize_python_json(v)
+            for k, v in obj.items()
+        }
+    return obj
 
 
 def normalize_entity_row(table: str, row: dict[str, Any]) -> tuple[dict[str, Any], int]:
@@ -423,6 +725,12 @@ def normalize_entity_row(table: str, row: dict[str, Any]) -> tuple[dict[str, Any
     changed = 0
     for col, val in row.items():
         if col in PROVENANCE_LOCKED_COLS or col in ENUM_LOCKED_COLS:
+            continue
+        if isinstance(val, (list, dict)):
+            new_val = _normalize_python_json(val)
+            if new_val != val:
+                out[col] = new_val
+                changed += 1
             continue
         if not isinstance(val, str) or not val.strip():
             continue
@@ -446,15 +754,24 @@ ENTITY_TABLES = (
 )
 
 AUDIT_DEFECT_PATTERNS: dict[str, re.Pattern[str]] = {
-    "hyphen_word_split": re.compile(r"\b[A-Za-z]{2,}-\s+[a-z]{2,}\b"),
+    "hyphen_word_split": re.compile(r"\b[A-Za-z]{2,}[-·]\s+[a-z]{2,}\b"),
+    "page_num_in_hyphen": PAGE_NUM_HYPHEN_RE,
+    "copyright_watermark_splice": COPYRIGHT_SPLICE_RE,
     "broken_pal_abbr": re.compile(r"\b(?:O\.c\.c|O\.CC|R\.c\.c|S\.d\.c|P\.p\.e|I\.s\.p|W\.p\.|A\.r\.|H\.p\.)\b"),
-    "broken_dice": re.compile(r"\b(?:[Il]D(?:4|6|8|10|12|20|100)|[1-9]\s+0[468]|[1-9]\s+[Dd]\s*\d+|\d+d(?:4|6|8|10|12|20|100))\b"),
+    "broken_dice": re.compile(r"\b(?:[Il]\s*D(?:4|6|8|10|12|20|100)|[SO]D(?:4|6|8|10|12|20|100)|[1-9]\s+0[468]|[1-9]\s+[Dd]\s*\d+|\d+d(?:4|6|8|10|12|20|100))\b"),
+    "interword_middot": re.compile(r"[A-Za-z]·[A-Za-z]"),
     "ocr_misspelling": OCR_FIX_RE,
     "stray_ocr_symbols": re.compile(r"[~`^¬\ufffd\xad]|(?<!\\)\\(?![\"'nrt\\])"),
     "missing_space_punct": re.compile(r"[a-z]{2,}[,;:][A-Za-z]|[a-z]{2,}\.[A-Z][a-z]{2,}"),
-    "dangling_ellipsis": re.compile(r"\.\.\.$"),
-    "split_thousands": re.compile(r"\b\d\s+\d,\d{3}\b"),
+    "dangling_ellipsis": re.compile(r"(?:^(?:\.\.\.|…)\s*|(?:\.\.\.|…)(?:\s*\||$))"),
+    "split_thousands": re.compile(r"(?<!\d)(?:\d\s+\d,\d{3}|[1-9]\s+(?:000|00))\b"),
     "leading_trailing_ws_or_punct": re.compile(r"^\s|\s$|^[,;:]|[,;:]$"),
+    "context_ocr_digit_or_garble": re.compile(
+        r"\b(?:10\s+(?:the|those|focus|save|strike|his|her|its|their|interrupt)|"
+        r"1bc:|Sninx\b|usc\b|art\s+(?:imaginary|entire)\b|"
+        r"can!x:|Lel'el|Le\\'el|O,C\.C\.|104\+\s*I\b|306\s+H\.P\.|\+I\s+on\s+initiative|"
+        r"Em-\s+Pire|510\s+for\s+most\s+Major\s+Elementals)"
+    ),
 }
 
 

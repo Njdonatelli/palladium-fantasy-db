@@ -9,6 +9,7 @@ import type {
   RulesIssue,
   SearchHit,
   SourceBook,
+  VisualPagesCatalog,
 } from '../types/compendium';
 
 type RectificationRecord = NonNullable<CompendiumEntity['rectifications']>[number];
@@ -17,11 +18,13 @@ type CrossrefLink = NonNullable<CompendiumEntity['crossrefs']>[number];
 interface ManifestRectRow {
   id: number;
   issue_id: number;
+  target_table?: string;
   target_type?: string;
   target_slug?: string;
   patch_mode?: string;
   effective_edition?: string;
   rectified_patch_json?: string;
+  rationale?: string;
   rationale_text?: string;
   issue_code?: string;
   title?: string;
@@ -35,12 +38,17 @@ interface StaticManifest {
   issues: RulesIssue[];
   rectifications: ManifestRectRow[];
   crossrefs: Array<{
-    from_type: string;
-    from_slug: string;
-    to_type: string;
-    to_slug: string;
+    from_entity_type?: string;
+    from_entity_slug?: string;
+    to_entity_type?: string;
+    to_entity_slug?: string;
+    from_type?: string;
+    from_slug?: string;
+    to_type?: string;
+    to_slug?: string;
     relation_type?: string;
     relation?: string;
+    note?: string;
     notes?: string;
   }>;
 }
@@ -58,17 +66,17 @@ interface StaticSearchEntry {
   snippet: string | null;
 }
 
-const DATA_BASE = `${import.meta.env.BASE_URL}data`;
+const DATA_BASE = `${(import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/'}data`;
 const FORBIDDEN_PATCH_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 let manifestPromise: Promise<StaticManifest> | null = null;
 let searchIndexPromise: Promise<StaticSearchEntry[]> | null = null;
+let visualPagesPromise: Promise<VisualPagesCatalog> | null = null;
 const entityCache = new Map<EntityType, Promise<CompendiumEntity[]>>();
 
-async function loadJson<T>(path: string, signal?: AbortSignal): Promise<T> {
+async function loadJson<T>(path: string): Promise<T> {
   const res = await fetch(`${DATA_BASE}/${path}`, {
     headers: { Accept: 'application/json' },
-    signal,
   });
   if (!res.ok) {
     throw new Error(`Static data fetch failed (${res.status}): ${path}`);
@@ -76,24 +84,33 @@ async function loadJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   return (await res.json()) as T;
 }
 
-function getManifest(signal?: AbortSignal): Promise<StaticManifest> {
+function getManifest(_signal?: AbortSignal): Promise<StaticManifest> {
   if (!manifestPromise) {
-    manifestPromise = loadJson<StaticManifest>('manifest.json', signal);
+    manifestPromise = loadJson<StaticManifest>('manifest.json').catch((err) => {
+      manifestPromise = null;
+      throw err;
+    });
   }
   return manifestPromise;
 }
 
-function getSearchIndex(signal?: AbortSignal): Promise<StaticSearchEntry[]> {
+function getSearchIndex(_signal?: AbortSignal): Promise<StaticSearchEntry[]> {
   if (!searchIndexPromise) {
-    searchIndexPromise = loadJson<StaticSearchEntry[]>('search_index.json', signal);
+    searchIndexPromise = loadJson<StaticSearchEntry[]>('search_index.json').catch((err) => {
+      searchIndexPromise = null;
+      throw err;
+    });
   }
   return searchIndexPromise;
 }
 
-function getEntityList(type: EntityType, signal?: AbortSignal): Promise<CompendiumEntity[]> {
+function getEntityList(type: EntityType, _signal?: AbortSignal): Promise<CompendiumEntity[]> {
   let p = entityCache.get(type);
   if (!p) {
-    p = loadJson<CompendiumEntity[]>(`entities/${type}.json`, signal);
+    p = loadJson<CompendiumEntity[]>(`entities/${type}.json`).catch((err) => {
+      entityCache.delete(type);
+      throw err;
+    });
     entityCache.set(type, p);
   }
   return p;
@@ -102,14 +119,14 @@ function getEntityList(type: EntityType, signal?: AbortSignal): Promise<Compendi
 function getEntityCategory(type: EntityType, row: CompendiumEntity): string {
   const rec = row as Record<string, unknown>;
   if (type === 'occs') return String(rec.category ?? '');
-  if (type === 'races') return String(rec.race_group ?? '');
-  if (type === 'creatures') return String(rec.taxonomy ?? '');
+  if (type === 'races') return String(rec.race_type ?? rec.race_group ?? '');
+  if (type === 'creatures') return String(rec.creature_type ?? rec.taxonomy ?? '');
   if (type === 'spells') return String(rec.tradition ?? '');
   if (type === 'psionics' || type === 'skills') return String(rec.category ?? '');
   if (type === 'items') return String(rec.item_type ?? '');
   if (type === 'deities') return String(rec.pantheon ?? rec.deity_rank ?? '');
   if (type === 'locations') return String(rec.location_type ?? '');
-  if (type === 'rules') return String(rec.subsystem ?? '');
+  if (type === 'rules') return String(rec.rule_category ?? rec.subsystem ?? '');
   return '';
 }
 
@@ -166,7 +183,7 @@ function applyRectificationsToEntity(
       title: r.title ?? 'Rectified Rule',
       severity: r.severity,
       category: r.category,
-      rationale: r.rationale_text,
+      rationale: r.rationale ?? r.rationale_text,
       patch: parsedPatch,
       raw_values: rawVals,
     });
@@ -174,6 +191,7 @@ function applyRectificationsToEntity(
 
   return {
     ...(patched as CompendiumEntity),
+    is_rectified: attached.length > 0,
     rectifications: attached,
     raw_snapshot: Object.keys(rawSnapshot).length > 0 ? rawSnapshot : undefined,
   };
@@ -210,11 +228,21 @@ export async function staticFetchEntities(
   ]);
 
   const quarantinedSlugs = new Set<string>();
+  const issueById = new Map<number, RulesIssue>(manifest.issues.map((i) => [Number(i.id ?? 0), i]));
   const rectsBySlug = new Map<string, ManifestRectRow[]>();
   for (const r of manifest.rectifications) {
-    if (r.target_type === params.type && r.target_slug) {
+    const rTable = r.target_table ?? r.target_type;
+    if (rTable === params.type && r.target_slug) {
+      const iss = r.issue_id ? issueById.get(Number(r.issue_id)) : undefined;
+      const enriched: ManifestRectRow = {
+        ...r,
+        issue_code: r.issue_code ?? iss?.issue_code,
+        title: r.title ?? iss?.title,
+        severity: r.severity ?? iss?.severity,
+        category: r.category ?? iss?.category,
+      };
       const list = rectsBySlug.get(r.target_slug) ?? [];
-      list.push(r);
+      list.push(enriched);
       rectsBySlug.set(r.target_slug, list);
       if (r.patch_mode === 'quarantine') {
         quarantinedSlugs.add(r.target_slug);
@@ -244,17 +272,32 @@ export async function staticFetchEntities(
     if (params.book && r.book_code !== params.book) return false;
     if (params.category && getEntityCategory(params.type, r) !== params.category) return false;
     if (q) {
-      const hay = `${r.name ?? r.title ?? ''} ${r.raw_excerpt ?? ''} ${r.book_code ?? ''} ${r.master_ref ?? ''}`.toLowerCase();
+      const rec = r as Record<string, unknown>;
+      const hay = `${r.name ?? r.title ?? ''} ${rec.summary ?? ''} ${rec.description ?? ''} ${rec.powers_properties ?? ''} ${r.raw_excerpt ?? ''} ${r.book_code ?? ''} ${r.master_ref ?? ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
-  const sort = params.sort ?? 'name_asc';
+  const sort = params.sort ?? 'name';
+  const numVal = (v: unknown): number => {
+    if (typeof v === 'number' && Number.isFinite(v)) return v;
+    const m = String(v ?? '').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : Number.MAX_SAFE_INTEGER;
+  };
   filtered.sort((a, b) => {
+    const ar = a as Record<string, unknown>;
+    const br = b as Record<string, unknown>;
     if (sort === 'name_desc') return String(b.name ?? b.title ?? '').localeCompare(String(a.name ?? a.title ?? ''));
-    if (sort === 'page_asc') return Number(a.master_page ?? 0) - Number(b.master_page ?? 0);
+    if (sort === 'page_asc' || sort === 'master_page') return Number(a.master_page ?? 0) - Number(b.master_page ?? 0);
     if (sort === 'book_asc') return String(a.book_code ?? '').localeCompare(String(b.book_code ?? ''));
+    if (sort === 'spell_level' || sort === 'ppe_cost_min' || sort === 'isp_cost_min' || sort === 'base_pct' || sort === 'cost_gold') {
+      const diff = numVal(ar[sort]) - numVal(br[sort]);
+      if (diff !== 0) return diff;
+    } else if (sort !== 'name' && sort !== 'name_asc') {
+      const diff = String(ar[sort] ?? '').localeCompare(String(br[sort] ?? ''));
+      if (diff !== 0) return diff;
+    }
     return String(a.name ?? a.title ?? '').localeCompare(String(b.name ?? b.title ?? ''));
   });
 
@@ -283,9 +326,10 @@ export async function staticFetchEntityDetail(
   mode: EngineMode,
   signal?: AbortSignal,
 ): Promise<CompendiumEntity> {
-  const [rows, manifest] = await Promise.all([
+  const [rows, manifest, searchIdx] = await Promise.all([
     getEntityList(type, signal),
     getManifest(signal),
+    getSearchIndex(signal).catch(() => [] as StaticSearchEntry[]),
   ]);
   const found = rows.find((r) => r.slug === slug);
   if (!found) {
@@ -293,27 +337,45 @@ export async function staticFetchEntityDetail(
   }
 
   const rects = manifest.rectifications.filter(
-    (r) => r.target_type === type && r.target_slug === slug,
+    (r) => (r.target_table ?? r.target_type) === type && r.target_slug === slug,
   );
   const issueById = new Map<number, RulesIssue>(manifest.issues.map((i) => [Number(i.id ?? 0), i]));
   const enrichedRects = rects.map((r) => {
     const iss = r.issue_id ? issueById.get(Number(r.issue_id)) : undefined;
     return {
       ...r,
-      issue_code: iss?.issue_code,
-      title: iss?.title,
+      issue_code: r.issue_code ?? iss?.issue_code,
+      title: r.title ?? iss?.title,
+      severity: r.severity ?? iss?.severity,
+      category: r.category ?? iss?.category,
     };
   });
 
+  const nameByKey = new Map<string, string>(
+    searchIdx.map((entry) => [`${entry.entity_type}:${entry.slug}`, entry.name]),
+  );
+
   const crossrefs: CrossrefLink[] = manifest.crossrefs
-    .filter((c) => (c.from_type === type && c.from_slug === slug) || (c.to_type === type && c.to_slug === slug))
+    .filter((c) => {
+      const ft = c.from_entity_type ?? c.from_type;
+      const fs = c.from_entity_slug ?? c.from_slug;
+      const tt = c.to_entity_type ?? c.to_type;
+      const ts = c.to_entity_slug ?? c.to_slug;
+      return (ft === type && fs === slug) || (tt === type && ts === slug);
+    })
     .map((c) => {
-      const isOutgoing = c.from_type === type && c.from_slug === slug;
+      const ft = c.from_entity_type ?? c.from_type ?? '';
+      const fs = c.from_entity_slug ?? c.from_slug ?? '';
+      const tt = c.to_entity_type ?? c.to_type ?? '';
+      const ts = c.to_entity_slug ?? c.to_slug ?? '';
+      const isOutgoing = ft === type && fs === slug;
+      const targetType = (isOutgoing ? tt : ft) as CrossrefLink['target_type'];
+      const targetSlug = isOutgoing ? ts : fs;
       return {
-        target_type: (isOutgoing ? c.to_type : c.from_type) as CrossrefLink['target_type'],
-        target_slug: isOutgoing ? c.to_slug : c.from_slug,
-        relation_type: c.relation_type ?? c.relation ?? 'related',
-        notes: c.notes ?? null,
+        target_type: targetType,
+        target_slug: targetSlug,
+        target_name: nameByKey.get(`${targetType}:${targetSlug}`) ?? targetSlug,
+        relation: c.relation_type ?? c.relation ?? 'related',
       };
     });
 
@@ -338,8 +400,9 @@ export async function staticFetchSearch(
   const quarantined = new Set<string>();
   if (params.mode === 'rectified') {
     for (const r of manifest.rectifications) {
-      if (r.patch_mode === 'quarantine' && r.target_type && r.target_slug) {
-        quarantined.add(`${r.target_type}:${r.target_slug}`);
+      const rTable = r.target_table ?? r.target_type;
+      if (r.patch_mode === 'quarantine' && rTable && r.target_slug) {
+        quarantined.add(`${rTable}:${r.target_slug}`);
       }
     }
   }
@@ -408,7 +471,11 @@ export async function staticFetchPage(masterRef: string | number, signal?: Abort
   const masterId = `M-${String(Number.isFinite(masterPage) ? masterPage : 0).padStart(4, '0')}`;
 
   const matchingIssues = manifest.issues.filter(
-    (i) => i.raw_evidence_a_page === masterPage || i.raw_evidence_b_page === masterPage,
+    (i) =>
+      i.primary_master_page === masterPage ||
+      i.secondary_master_page === masterPage ||
+      i.raw_evidence_a_page === masterPage ||
+      i.raw_evidence_b_page === masterPage,
   );
 
   const lines = [
@@ -460,7 +527,7 @@ export async function staticFetchIssues(
     if (params.severity && i.severity !== params.severity) return false;
     if (params.category && i.category !== params.category) return false;
     if (q) {
-      const hay = `${i.issue_code} ${i.title} ${i.analysis_text ?? ''}`.toLowerCase();
+      const hay = `${i.issue_code} ${i.title} ${i.analysis ?? i.analysis_text ?? ''} ${i.recommended_ruling ?? ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -474,4 +541,16 @@ export async function staticFetchIssueDetail(issueCode: string, signal?: AbortSi
     throw new Error(`Issue not found: ${issueCode}`);
   }
   return found;
+}
+
+export async function staticFetchVisualPages(_signal?: AbortSignal): Promise<VisualPagesCatalog | null> {
+  if (!visualPagesPromise) {
+    visualPagesPromise = loadJson<VisualPagesCatalog>('visual_pages.json');
+  }
+  try {
+    return await visualPagesPromise;
+  } catch {
+    visualPagesPromise = null;
+    return null;
+  }
 }

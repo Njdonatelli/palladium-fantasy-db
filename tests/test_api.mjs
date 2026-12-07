@@ -253,6 +253,20 @@ test('Live DB: stats, sources, verbatim pages, and FTS5 search', async () => {
     const sAdv = await sAdvRes.json();
     assert.ok(Array.isArray(sAdv.entities));
     assert.ok(Array.isArray(sAdv.pages));
+
+    // Visual pages endpoint resolves relative to server module even if process.cwd() changes
+    const prevCwd = process.cwd();
+    try {
+      process.chdir(os.tmpdir());
+      const visRes = await fetch(`${ctx.baseUrl}/api/v1/visual-pages`);
+      assert.equal(visRes.status, 200);
+      const vis = await visRes.json();
+      assert.equal(vis.scanned_books, 23);
+      assert.ok(vis.visual_pages_total > 400);
+      assert.ok(Array.isArray(vis.pages) && vis.pages.length === vis.visual_pages_total);
+    } finally {
+      process.chdir(prevCwd);
+    }
   } finally {
     await ctx.close();
   }

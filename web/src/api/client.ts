@@ -9,6 +9,7 @@ import type {
   RulesIssue,
   SearchHit,
   SourceBook,
+  VisualPagesCatalog,
 } from '../types/compendium';
 
 import {
@@ -20,6 +21,7 @@ import {
   staticFetchSearch,
   staticFetchSources,
   staticFetchStats,
+  staticFetchVisualPages,
 } from './staticClient';
 
 const API_BASE = '/api/v1';
@@ -308,4 +310,13 @@ export async function fetchIssueDetail(issueCode: string, signal?: AbortSignal):
     };
   }
   return raw as RulesIssue;
+}
+
+export async function fetchVisualPages(signal?: AbortSignal): Promise<VisualPagesCatalog | null> {
+  if (IS_STATIC) return staticFetchVisualPages(signal);
+  try {
+    return await fetchJson<VisualPagesCatalog>(`${API_BASE}/visual-pages`, signal);
+  } catch {
+    return null;
+  }
 }

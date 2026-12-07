@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { fetchIssues, fetchSources, fetchStats } from './api/client';
+import { fetchIssues, fetchSources, fetchStats, fetchVisualPages } from './api/client';
 import { AppShell } from './components/AppShell';
 import { CoreRulesView, type RulesSubTab } from './components/CoreRulesView';
 import { DashboardView } from './components/DashboardView';
@@ -16,6 +16,7 @@ import type {
   EntityType,
   RulesIssue,
   SourceBook,
+  VisualPagesCatalog,
 } from './types/compendium';
 import {
   canGoBack,
@@ -60,6 +61,7 @@ export function App() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [sources, setSources] = useState<SourceBook[]>([]);
   const [issues, setIssues] = useState<RulesIssue[]>([]);
+  const [visualPages, setVisualPages] = useState<VisualPagesCatalog | null>(null);
   const [bootLoading, setBootLoading] = useState(true);
   const [bootError, setBootError] = useState<string | null>(null);
 
@@ -187,11 +189,13 @@ export function App() {
       fetchStats(ctrl.signal),
       fetchSources(ctrl.signal),
       fetchIssues({}, ctrl.signal).catch(() => [] as RulesIssue[]),
+      fetchVisualPages(ctrl.signal).catch(() => null),
     ])
-      .then(([st, src, iss]) => {
+      .then(([st, src, iss, vis]) => {
         setStats(st);
         setSources(src);
         setIssues(iss);
+        setVisualPages(vis);
         setBootLoading(false);
       })
       .catch((err: unknown) => {
@@ -281,6 +285,7 @@ export function App() {
             stats={stats}
             sources={sources}
             issues={issues}
+            visualPages={visualPages}
             edition={edition}
             mode={mode}
             hideLeaks={hideLeaks}
@@ -355,6 +360,7 @@ export function App() {
 
       <PageDrawer
         masterRef={pageDrawerTarget}
+        visualPages={visualPages}
         onClose={() => setPageDrawerTarget(null)}
         onNavigatePage={(p) => setPageDrawerTarget(p)}
       />

@@ -1,0 +1,1074 @@
+{
+  "restored_truncated_fields": 32,
+  "normalized_fields": 1,
+  "toc_titles_cleaned": 0,
+  "entities_fts_rows": 2355,
+  "before": {
+    "dqs": {
+      "dqs": 100.0,
+      "dimensions": {
+        "completeness": 99.9,
+        "consistency": 99.9,
+        "validity": 100.0,
+        "uniqueness": 100.0,
+        "timeliness": 100.0
+      },
+      "total_rows": 2355,
+      "dirty_rows": 2,
+      "dirty_pct": 0.1,
+      "bad_names": 0,
+      "fk_violations": 0,
+      "reocr_pages": 4389,
+      "total_pages": 4403,
+      "defects": {
+        "ocr_misspelling": 2
+      },
+      "per_table": {
+        "occs": {
+          "rows": 67,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "races": {
+          "rows": 47,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "creatures": {
+          "rows": 394,
+          "dirty_rows": 1,
+          "dirty_pct": 0.3,
+          "defects": {
+            "ocr_misspelling": 1
+          }
+        },
+        "spells": {
+          "rows": 561,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "psionics": {
+          "rows": 74,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "skills": {
+          "rows": 101,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "items": {
+          "rows": 561,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "deities": {
+          "rows": 68,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "locations": {
+          "rows": 450,
+          "dirty_rows": 1,
+          "dirty_pct": 0.2,
+          "defects": {
+            "ocr_misspelling": 1
+          }
+        },
+        "rules": {
+          "rows": 32,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        }
+      }
+    },
+    "entities": {
+      "total_words": 169189,
+      "canon_lore_words": 1737,
+      "truncations_or_clips_remaining": 28,
+      "oov_lowercase_mixed_unique": 5,
+      "oov_lowercase_mixed_occ": 5,
+      "oov_lowercase_mixed_per_1k": 0.03,
+      "oov_capitalized_unique": 315,
+      "oov_capitalized_occ": 535,
+      "top_oov_lowercase_mixed": [
+        {
+          "token": "quently",
+          "count": 1,
+          "example": "creatures.giant-algor-frost-giant-b03.summary: 83 quently, most giants have retre"
+        },
+        {
+          "token": "in-tuitively",
+          "count": 1,
+          "example": "creatures.hydra-b04.summary: tion, the hatchling can in-tuitively use all types of magic "
+        },
+        {
+          "token": "commaraderie",
+          "count": 1,
+          "example": "locations.fort-brandt-b07.summary: The commaraderie between them all has be"
+        },
+        {
+          "token": "incriminat",
+          "count": 1,
+          "example": "locations.the-valley-big-man-b12.summary: hem to fall; a piece of incriminat 58 ing evidence disappe"
+        },
+        {
+          "token": "alry",
+          "count": 1,
+          "example": "locations.syrefald-city-b14.summary: alry, and a smattering of kn"
+        }
+      ],
+      "top_oov_capitalized": [
+        {
+          "token": "Malacite",
+          "count": 6,
+          "example": "items.malacite-b01.name: Malacite"
+        },
+        {
+          "token": "Chig",
+          "count": 5,
+          "example": "creatures.giant-scuttle-crab-b19.horror_factor:  anybody seen wearing a Chig will have a Horror Fact"
+        },
+        {
+          "token": "Emirin",
+          "count": 4,
+          "example": "creatures.emirin-b03.name: Emirin"
+        },
+        {
+          "token": "Chandar",
+          "count": 4,
+          "example": "creatures.leviathan-the-shadow-beast-b08.summary: Chandar has 1D4+2 Shadow Beasts"
+        },
+        {
+          "token": "Diatryma",
+          "count": 4,
+          "example": "creatures.diatryma-b20.name: Diatryma"
+        },
+        {
+          "token": "Shadeshield",
+          "count": 4,
+          "example": "spells.shadeshield-necromancy-b18.name: Shadeshield"
+        },
+        {
+          "token": "Acba",
+          "count": 4,
+          "example": "spells.condition-ward-blind.description: ea affect. Power Words: Acba yin Keron Charm The vic"
+        },
+        {
+          "token": "Jecetri",
+          "count": 4,
+          "example": "items.jecetri-the-messenger-b18.name: Jecetri the Messenger"
+        },
+        {
+          "token": "Hrodloc",
+          "count": 4,
+          "example": "items.hrodloc-the-cleaver-b18.name: Hrodloc the Cleaver"
+        },
+        {
+          "token": "Phiscode",
+          "count": 4,
+          "example": "items.phiscode-the-cynic-b18.name: Phiscode, the Cynic"
+        },
+        {
+          "token": "Murag",
+          "count": 4,
+          "example": "items.merciless-murag-b18.name: Merciless Murag"
+        },
+        {
+          "token": "Mucklechuck",
+          "count": 4,
+          "example": "items.the-mucklechuck-b18.name: The Mucklechuck"
+        },
+        {
+          "token": "Hekestreon",
+          "count": 4,
+          "example": "items.the-hekestreon-b18.name: The Hekestreon"
+        },
+        {
+          "token": "Bloodrazor",
+          "count": 4,
+          "example": "items.bloodrazor-b16.name: Bloodrazor"
+        },
+        {
+          "token": "Vargus",
+          "count": 4,
+          "example": "items.vargus-the-beast-b16.name: Vargus, the Beast"
+        },
+        {
+          "token": "Korrigan",
+          "count": 4,
+          "example": "items.korrigan-the-soul-whip-b16.name: Korrigan, the Soul Whip"
+        },
+        {
+          "token": "Greigradamus",
+          "count": 4,
+          "example": "items.greigradamus-the-vanguard-b16.name: Greigradamus, the Vanguard"
+        },
+        {
+          "token": "Aalzaraad",
+          "count": 4,
+          "example": "items.aalzaraad-b16.name: Aalzaraad"
+        },
+        {
+          "token": "Nadaereon",
+          "count": 4,
+          "example": "items.nadaereon-b16.name: Nadaereon"
+        },
+        {
+          "token": "Wujcik",
+          "count": 4,
+          "example": "items.western-empire-b08.description: riptions By Siembieda & Wujcik Western Empire Western "
+        },
+        {
+          "token": "Kalba",
+          "count": 4,
+          "example": "deities.rurga-b04.summary: : Rurga, Cirga, Panath, Kalba, and Lista. Organizatio"
+        },
+        {
+          "token": "Koerdian",
+          "count": 4,
+          "example": "locations.koerdian-mountains-b14.name: Koerdian Mountains"
+        },
+        {
+          "token": "Tarldet",
+          "count": 4,
+          "example": "locations.the-tarldet-plains-b14.name: The Tarldet Plains"
+        },
+        {
+          "token": "Segamu",
+          "count": 4,
+          "example": "locations.mad-dogs-of-war-ore-state-b22.summary:  and clothing. Capital: Segamu (6,000: 2,000 Orcs, 3,0"
+        },
+        {
+          "token": "Shambler",
+          "count": 3,
+          "example": "creatures.maxpary-shambler-undead-b03.name: Maxpary Shambler/Undead"
+        },
+        {
+          "token": "Timrek",
+          "count": 3,
+          "example": "creatures.timrek-b03.name: Timrek"
+        },
+        {
+          "token": "Waterbat",
+          "count": 3,
+          "example": "creatures.waterbat-b03.name: Waterbat"
+        },
+        {
+          "token": "Mantus",
+          "count": 3,
+          "example": "creatures.gargoylites-b01.summary: elphegor Four demon Bee Mantus Mania Murmur Mormo Abra"
+        },
+        {
+          "token": "Lhotses",
+          "count": 3,
+          "example": "creatures.lhotse-b20.attacks_per_melee: is the absolute fastest Lhotses can move. Striking or d"
+        },
+        {
+          "token": "Iceball",
+          "count": 3,
+          "example": "spells.iceball-invocation-b18.name: Iceball"
+        },
+        {
+          "token": "Frostfire",
+          "count": 3,
+          "example": "spells.frostfire-invocation-b18.name: Frostfire"
+        },
+        {
+          "token": "Tristine",
+          "count": 3,
+          "example": "skills.history.description: liarity with the famous Tristine Chronicles."
+        },
+        {
+          "token": "Cherubot",
+          "count": 3,
+          "example": "items.cherubot-rope-b01.name: Cherubot Rope"
+        },
+        {
+          "token": "Hemitite",
+          "count": 3,
+          "example": "items.hemitite-b01.name: Hemitite"
+        },
+        {
+          "token": "Cephestrecel",
+          "count": 3,
+          "example": "items.cephestrecel-b18.name: Cephestrecel"
+        },
+        {
+          "token": "Mridlis",
+          "count": 3,
+          "example": "items.mridlis-the-foehammer-b16.name: Mridlis, the Foehammer"
+        },
+        {
+          "token": "Castlerake",
+          "count": 3,
+          "example": "items.price-b04.description:  price when it comes to Castlerake, or any of Castlerake's"
+        },
+        {
+          "token": "Highback",
+          "count": 3,
+          "example": "items.danzi-chuna-cloth-b17.description: western sections of the Highback Plains. The cotton-like"
+        },
+        {
+          "token": "Exarchs",
+          "count": 3,
+          "example": "deities.tolmet-b04.summary: Suffragans are to Exarchs as Exarchs are to pries"
+        },
+        {
+          "token": "Zandragal",
+          "count": 3,
+          "example": "deities.kym-nark-mar-b04.summary: Plenty for Zandragal, because it was all abo"
+        }
+      ]
+    },
+    "toc_entries": {
+      "oov_lowercase_mixed_unique": 0,
+      "oov_lowercase_mixed_occ": 0,
+      "top_oov_lowercase_mixed": []
+    },
+    "rules_issues": {
+      "oov_lowercase_mixed_unique": 0,
+      "oov_lowercase_mixed_occ": 0,
+      "top_oov_lowercase_mixed": []
+    },
+    "rectifications": {
+      "oov_lowercase_mixed_unique": 0,
+      "oov_lowercase_mixed_occ": 0,
+      "top_oov_lowercase_mixed": []
+    },
+    "book_pages": {
+      "total_words": 3338862,
+      "oov_lowercase_mixed_unique": 1460,
+      "oov_lowercase_mixed_occ": 2072,
+      "oov_lowercase_mixed_per_1k": 0.621,
+      "top_oov_lowercase_mixed": [
+        [
+          "acba",
+          9
+        ],
+        [
+          "beastiary",
+          8
+        ],
+        [
+          "longbowman",
+          7
+        ],
+        [
+          "dwarvish",
+          7
+        ],
+        [
+          "riggings",
+          7
+        ],
+        [
+          "enslavers",
+          7
+        ],
+        [
+          "treeswifts",
+          7
+        ],
+        [
+          "krogs",
+          7
+        ],
+        [
+          "wheelcranks",
+          7
+        ],
+        [
+          "wheelcrank",
+          7
+        ],
+        [
+          "Udlu-Set",
+          7
+        ],
+        [
+          "tradin",
+          7
+        ],
+        [
+          "energization",
+          6
+        ],
+        [
+          "emirin",
+          6
+        ],
+        [
+          "keron",
+          6
+        ],
+        [
+          "bandings",
+          6
+        ],
+        [
+          "demonkind",
+          6
+        ],
+        [
+          "Neter-Zher",
+          6
+        ],
+        [
+          "gemless",
+          6
+        ],
+        [
+          "GateFort",
+          6
+        ],
+        [
+          "Tri-Ellak",
+          6
+        ],
+        [
+          "hardcases",
+          6
+        ],
+        [
+          "E'Dehko",
+          6
+        ],
+        [
+          "rudimentaries",
+          5
+        ],
+        [
+          "shamblers",
+          5
+        ],
+        [
+          "shapechanging",
+          5
+        ],
+        [
+          "dragonkind",
+          5
+        ],
+        [
+          "d’Fingal",
+          5
+        ],
+        [
+          "Anhur-Mykll",
+          5
+        ],
+        [
+          "cherubot",
+          5
+        ],
+        [
+          "yerselves",
+          5
+        ],
+        [
+          "La-Shalla",
+          5
+        ],
+        [
+          "negin",
+          5
+        ],
+        [
+          "Ta'Thain",
+          5
+        ],
+        [
+          "spellbooks",
+          5
+        ],
+        [
+          "Shuru-Han",
+          5
+        ],
+        [
+          "SixThree",
+          5
+        ],
+        [
+          "ThreeFive",
+          5
+        ],
+        [
+          "il'Vaas",
+          5
+        ],
+        [
+          "Nar-Rabium",
+          4
+        ],
+        [
+          "witchs",
+          4
+        ],
+        [
+          "recoveryfrom",
+          4
+        ],
+        [
+          "acter",
+          4
+        ],
+        [
+          "metamorphs",
+          4
+        ],
+        [
+          "Gluuhaug-Regult",
+          4
+        ],
+        [
+          "Serauhaug-Regult",
+          4
+        ],
+        [
+          "Telnesta-Regult",
+          4
+        ],
+        [
+          "Quel-Regult",
+          4
+        ],
+        [
+          "Quel-Gulnau",
+          4
+        ],
+        [
+          "MercTown",
+          4
+        ]
+      ]
+    }
+  },
+  "after": {
+    "dqs": {
+      "dqs": 100.0,
+      "dimensions": {
+        "completeness": 99.9,
+        "consistency": 100.0,
+        "validity": 100.0,
+        "uniqueness": 100.0,
+        "timeliness": 100.0
+      },
+      "total_rows": 2355,
+      "dirty_rows": 0,
+      "dirty_pct": 0.0,
+      "bad_names": 0,
+      "fk_violations": 0,
+      "reocr_pages": 4389,
+      "total_pages": 4403,
+      "defects": {},
+      "per_table": {
+        "occs": {
+          "rows": 67,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "races": {
+          "rows": 47,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "creatures": {
+          "rows": 394,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "spells": {
+          "rows": 561,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "psionics": {
+          "rows": 74,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "skills": {
+          "rows": 101,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "items": {
+          "rows": 561,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "deities": {
+          "rows": 68,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "locations": {
+          "rows": 450,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        },
+        "rules": {
+          "rows": 32,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
+        }
+      }
+    },
+    "entities": {
+      "total_words": 169330,
+      "canon_lore_words": 1738,
+      "truncations_or_clips_remaining": 0,
+      "oov_lowercase_mixed_unique": 0,
+      "oov_lowercase_mixed_occ": 0,
+      "oov_lowercase_mixed_per_1k": 0.0,
+      "oov_capitalized_unique": 315,
+      "oov_capitalized_occ": 536,
+      "top_oov_lowercase_mixed": [],
+      "top_oov_capitalized": [
+        {
+          "token": "Malacite",
+          "count": 6,
+          "example": "items.malacite-b01.name: Malacite"
+        },
+        {
+          "token": "Chig",
+          "count": 5,
+          "example": "creatures.giant-scuttle-crab-b19.horror_factor:  anybody seen wearing a Chig will have a Horror Fact"
+        },
+        {
+          "token": "Kalba",
+          "count": 5,
+          "example": "deities.rurga-b04.summary: : Rurga, Cirga, Panath, Kalba, and Lista. Organizatio"
+        },
+        {
+          "token": "Emirin",
+          "count": 4,
+          "example": "creatures.emirin-b03.name: Emirin"
+        },
+        {
+          "token": "Chandar",
+          "count": 4,
+          "example": "creatures.leviathan-the-shadow-beast-b08.summary: Chandar has 1D4+2 Shadow Beasts"
+        },
+        {
+          "token": "Diatryma",
+          "count": 4,
+          "example": "creatures.diatryma-b20.name: Diatryma"
+        },
+        {
+          "token": "Shadeshield",
+          "count": 4,
+          "example": "spells.shadeshield-necromancy-b18.name: Shadeshield"
+        },
+        {
+          "token": "Acba",
+          "count": 4,
+          "example": "spells.condition-ward-blind.description: ea affect. Power Words: Acba yin Keron Charm The vic"
+        },
+        {
+          "token": "Jecetri",
+          "count": 4,
+          "example": "items.jecetri-the-messenger-b18.name: Jecetri the Messenger"
+        },
+        {
+          "token": "Hrodloc",
+          "count": 4,
+          "example": "items.hrodloc-the-cleaver-b18.name: Hrodloc the Cleaver"
+        },
+        {
+          "token": "Phiscode",
+          "count": 4,
+          "example": "items.phiscode-the-cynic-b18.name: Phiscode, the Cynic"
+        },
+        {
+          "token": "Murag",
+          "count": 4,
+          "example": "items.merciless-murag-b18.name: Merciless Murag"
+        },
+        {
+          "token": "Mucklechuck",
+          "count": 4,
+          "example": "items.the-mucklechuck-b18.name: The Mucklechuck"
+        },
+        {
+          "token": "Hekestreon",
+          "count": 4,
+          "example": "items.the-hekestreon-b18.name: The Hekestreon"
+        },
+        {
+          "token": "Bloodrazor",
+          "count": 4,
+          "example": "items.bloodrazor-b16.name: Bloodrazor"
+        },
+        {
+          "token": "Vargus",
+          "count": 4,
+          "example": "items.vargus-the-beast-b16.name: Vargus, the Beast"
+        },
+        {
+          "token": "Korrigan",
+          "count": 4,
+          "example": "items.korrigan-the-soul-whip-b16.name: Korrigan, the Soul Whip"
+        },
+        {
+          "token": "Greigradamus",
+          "count": 4,
+          "example": "items.greigradamus-the-vanguard-b16.name: Greigradamus, the Vanguard"
+        },
+        {
+          "token": "Aalzaraad",
+          "count": 4,
+          "example": "items.aalzaraad-b16.name: Aalzaraad"
+        },
+        {
+          "token": "Nadaereon",
+          "count": 4,
+          "example": "items.nadaereon-b16.name: Nadaereon"
+        },
+        {
+          "token": "Wujcik",
+          "count": 4,
+          "example": "items.western-empire-b08.description: riptions By Siembieda & Wujcik Western Empire Western "
+        },
+        {
+          "token": "Koerdian",
+          "count": 4,
+          "example": "locations.koerdian-mountains-b14.name: Koerdian Mountains"
+        },
+        {
+          "token": "Tarldet",
+          "count": 4,
+          "example": "locations.the-tarldet-plains-b14.name: The Tarldet Plains"
+        },
+        {
+          "token": "Segamu",
+          "count": 4,
+          "example": "locations.mad-dogs-of-war-ore-state-b22.summary:  and clothing. Capital: Segamu (6,000: 2,000 Orcs, 3,0"
+        },
+        {
+          "token": "Shambler",
+          "count": 3,
+          "example": "creatures.maxpary-shambler-undead-b03.name: Maxpary Shambler/Undead"
+        },
+        {
+          "token": "Timrek",
+          "count": 3,
+          "example": "creatures.timrek-b03.name: Timrek"
+        },
+        {
+          "token": "Waterbat",
+          "count": 3,
+          "example": "creatures.waterbat-b03.name: Waterbat"
+        },
+        {
+          "token": "Mantus",
+          "count": 3,
+          "example": "creatures.gargoylites-b01.summary: elphegor Four demon Bee Mantus Mania Murmur Mormo Abra"
+        },
+        {
+          "token": "Lhotses",
+          "count": 3,
+          "example": "creatures.lhotse-b20.attacks_per_melee: is the absolute fastest Lhotses can move. Striking or d"
+        },
+        {
+          "token": "Iceball",
+          "count": 3,
+          "example": "spells.iceball-invocation-b18.name: Iceball"
+        },
+        {
+          "token": "Frostfire",
+          "count": 3,
+          "example": "spells.frostfire-invocation-b18.name: Frostfire"
+        },
+        {
+          "token": "Tristine",
+          "count": 3,
+          "example": "skills.history.description: liarity with the famous Tristine Chronicles."
+        },
+        {
+          "token": "Cherubot",
+          "count": 3,
+          "example": "items.cherubot-rope-b01.name: Cherubot Rope"
+        },
+        {
+          "token": "Hemitite",
+          "count": 3,
+          "example": "items.hemitite-b01.name: Hemitite"
+        },
+        {
+          "token": "Cephestrecel",
+          "count": 3,
+          "example": "items.cephestrecel-b18.name: Cephestrecel"
+        },
+        {
+          "token": "Mridlis",
+          "count": 3,
+          "example": "items.mridlis-the-foehammer-b16.name: Mridlis, the Foehammer"
+        },
+        {
+          "token": "Castlerake",
+          "count": 3,
+          "example": "items.price-b04.description:  price when it comes to Castlerake, or any of Castlerake's"
+        },
+        {
+          "token": "Highback",
+          "count": 3,
+          "example": "items.danzi-chuna-cloth-b17.description: western sections of the Highback Plains. The cotton-like"
+        },
+        {
+          "token": "Exarchs",
+          "count": 3,
+          "example": "deities.tolmet-b04.summary: Suffragans are to Exarchs as Exarchs are to pries"
+        },
+        {
+          "token": "Zandragal",
+          "count": 3,
+          "example": "deities.kym-nark-mar-b04.summary: Plenty for Zandragal, because it was all abo"
+        }
+      ]
+    },
+    "toc_entries": {
+      "oov_lowercase_mixed_unique": 0,
+      "oov_lowercase_mixed_occ": 0,
+      "top_oov_lowercase_mixed": []
+    },
+    "rules_issues": {
+      "oov_lowercase_mixed_unique": 0,
+      "oov_lowercase_mixed_occ": 0,
+      "top_oov_lowercase_mixed": []
+    },
+    "rectifications": {
+      "oov_lowercase_mixed_unique": 0,
+      "oov_lowercase_mixed_occ": 0,
+      "top_oov_lowercase_mixed": []
+    },
+    "book_pages": {
+      "total_words": 3338862,
+      "oov_lowercase_mixed_unique": 1460,
+      "oov_lowercase_mixed_occ": 2072,
+      "oov_lowercase_mixed_per_1k": 0.621,
+      "top_oov_lowercase_mixed": [
+        [
+          "acba",
+          9
+        ],
+        [
+          "beastiary",
+          8
+        ],
+        [
+          "longbowman",
+          7
+        ],
+        [
+          "dwarvish",
+          7
+        ],
+        [
+          "riggings",
+          7
+        ],
+        [
+          "enslavers",
+          7
+        ],
+        [
+          "treeswifts",
+          7
+        ],
+        [
+          "krogs",
+          7
+        ],
+        [
+          "wheelcranks",
+          7
+        ],
+        [
+          "wheelcrank",
+          7
+        ],
+        [
+          "Udlu-Set",
+          7
+        ],
+        [
+          "tradin",
+          7
+        ],
+        [
+          "energization",
+          6
+        ],
+        [
+          "emirin",
+          6
+        ],
+        [
+          "keron",
+          6
+        ],
+        [
+          "bandings",
+          6
+        ],
+        [
+          "demonkind",
+          6
+        ],
+        [
+          "Neter-Zher",
+          6
+        ],
+        [
+          "gemless",
+          6
+        ],
+        [
+          "GateFort",
+          6
+        ],
+        [
+          "Tri-Ellak",
+          6
+        ],
+        [
+          "hardcases",
+          6
+        ],
+        [
+          "E'Dehko",
+          6
+        ],
+        [
+          "rudimentaries",
+          5
+        ],
+        [
+          "shamblers",
+          5
+        ],
+        [
+          "shapechanging",
+          5
+        ],
+        [
+          "dragonkind",
+          5
+        ],
+        [
+          "d’Fingal",
+          5
+        ],
+        [
+          "Anhur-Mykll",
+          5
+        ],
+        [
+          "cherubot",
+          5
+        ],
+        [
+          "yerselves",
+          5
+        ],
+        [
+          "La-Shalla",
+          5
+        ],
+        [
+          "negin",
+          5
+        ],
+        [
+          "Ta'Thain",
+          5
+        ],
+        [
+          "spellbooks",
+          5
+        ],
+        [
+          "Shuru-Han",
+          5
+        ],
+        [
+          "SixThree",
+          5
+        ],
+        [
+          "ThreeFive",
+          5
+        ],
+        [
+          "il'Vaas",
+          5
+        ],
+        [
+          "Nar-Rabium",
+          4
+        ],
+        [
+          "witchs",
+          4
+        ],
+        [
+          "recoveryfrom",
+          4
+        ],
+        [
+          "acter",
+          4
+        ],
+        [
+          "metamorphs",
+          4
+        ],
+        [
+          "Gluuhaug-Regult",
+          4
+        ],
+        [
+          "Serauhaug-Regult",
+          4
+        ],
+        [
+          "Telnesta-Regult",
+          4
+        ],
+        [
+          "Quel-Regult",
+          4
+        ],
+        [
+          "Quel-Gulnau",
+          4
+        ],
+        [
+          "MercTown",
+          4
+        ]
+      ]
+    }
+  }
+}

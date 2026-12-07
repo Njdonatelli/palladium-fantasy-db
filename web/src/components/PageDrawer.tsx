@@ -10,11 +10,13 @@ import {
   X,
 } from 'lucide-react';
 import { fetchPage } from '../api/client';
-import type { BookPage } from '../types/compendium';
+import type { BookPage, VisualPagesCatalog } from '../types/compendium';
+import { humanizeCode } from '../config/views';
 import { reflowArchivalText } from '../utils/textReflow';
 
 interface PageDrawerProps {
   masterRef: string | number | null;
+  visualPages?: VisualPagesCatalog | null;
   onClose: () => void;
   onNavigatePage: (masterPage: number) => void;
 }
@@ -23,7 +25,7 @@ function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-export function PageDrawer({ masterRef, onClose, onNavigatePage }: PageDrawerProps) {
+export function PageDrawer({ masterRef, visualPages, onClose, onNavigatePage }: PageDrawerProps) {
   const [page, setPage] = useState<BookPage | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -56,6 +58,11 @@ export function PageDrawer({ masterRef, onClose, onNavigatePage }: PageDrawerPro
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [masterRef, onClose]);
+
+  const visualInfo = useMemo(() => {
+    if (!page || !visualPages?.pages) return null;
+    return visualPages.pages.find((vp) => vp.master_page === page.master_page) ?? null;
+  }, [page, visualPages]);
 
   const highlightedNodes = useMemo(() => {
     const content = reflowArchivalText(page?.text_content ?? '');
@@ -102,6 +109,11 @@ export function PageDrawer({ masterRef, onClose, onNavigatePage }: PageDrawerPro
               </span>
               {page?.book_code && <span className="badge mono">{page.book_code}</span>}
               {page?.edition && <span className="badge">{page.edition}</span>}
+              {visualInfo && (
+                <span className="badge edition-2e">
+                  {humanizeCode(visualInfo.visual_type)}
+                </span>
+              )}
               {Boolean(page?.megaverse_leak_flag) && (
                 <span className="badge quarantine">
                   <AlertTriangle size={12} strokeWidth={1.75} aria-hidden="true" />
@@ -189,6 +201,18 @@ export function PageDrawer({ masterRef, onClose, onNavigatePage }: PageDrawerPro
         </div>
 
         <div className="drawer-body">
+          {visualInfo && (
+            <div className="callout" style={{ background: 'var(--accent-prussian-tint)', borderColor: 'var(--accent-prussian-border)' }}>
+              <div>
+                <strong>Visual Plate Detected: {humanizeCode(visualInfo.visual_type)}</strong>
+                {visualInfo.is_color ? ' · Full Color' : ' · Monochrome'}
+                {visualInfo.is_landscape ? ' · Landscape' : ''}
+                {` · ${Math.round(visualInfo.ink_ratio * 100)}% ink · ${visualInfo.word_count} words`}
+                {visualInfo.caption ? <div style={{ marginTop: 3, color: 'var(--ink-secondary)' }}>{visualInfo.caption}</div> : null}
+              </div>
+            </div>
+          )}
+
           {Boolean(page?.megaverse_leak_flag) && (
             <div className="callout quarantine">
               <AlertTriangle size={16} strokeWidth={1.75} style={{ flexShrink: 0, marginTop: 2 }} />

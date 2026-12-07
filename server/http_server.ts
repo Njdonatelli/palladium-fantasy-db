@@ -1,11 +1,16 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { CompendiumStore, StoreError } from './compendium_store.ts';
+
+const SERVER_DIR = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_VISUAL_PAGES_PATH = path.resolve(SERVER_DIR, '..', 'data', 'staging', 'visual_pages.json');
 
 export interface CompendiumServerOptions {
   store: CompendiumStore;
   webDistDir?: string;
+  visualPagesPath?: string;
   logger?: (message: string, err?: unknown) => void;
 }
 
@@ -159,7 +164,7 @@ function resolveStaticFile(webDistDir: string, pathname: string): string | null 
 }
 
 export function createCompendiumServer(options: CompendiumServerOptions): http.Server {
-  const { store, webDistDir, logger } = options;
+  const { store, webDistDir, visualPagesPath = DEFAULT_VISUAL_PAGES_PATH, logger } = options;
 
   const server = http.createServer((req, res) => {
     const method = (req.method ?? 'GET').toUpperCase();
@@ -189,7 +194,7 @@ export function createCompendiumServer(options: CompendiumServerOptions): http.S
       const qp = parsedUrl.searchParams;
 
       if (pathname.startsWith('/api/')) {
-        handleApiRoute(pathname, qp, store, res, headOnly);
+        handleApiRoute(pathname, qp, store, res, headOnly, visualPagesPath);
         return;
       }
 
@@ -238,6 +243,7 @@ function handleApiRoute(
   store: CompendiumStore,
   res: http.ServerResponse,
   headOnly: boolean,
+  visualPagesPath: string,
 ): void {
   const trimmed = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
   const parts = trimmed.split('/').filter(Boolean);
@@ -339,6 +345,16 @@ function handleApiRoute(
       return;
     }
     sendJson(res, 200, matches[0], headOnly);
+    return;
+  }
+
+  if (resource === 'visual-pages' && parts.length === 3) {
+    if (!fs.existsSync(visualPagesPath)) {
+      sendJson(res, 404, { error: 'Visual pages catalog not generated yet', code: 'NOT_FOUND' }, headOnly);
+      return;
+    }
+    const payload = JSON.parse(fs.readFileSync(visualPagesPath, 'utf-8'));
+    sendJson(res, 200, payload, headOnly);
     return;
   }
 

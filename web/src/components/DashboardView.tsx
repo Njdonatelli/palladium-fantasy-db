@@ -1,5 +1,6 @@
-import { AlertTriangle, ArrowRight, BookOpen, Calculator, Dices, Scale } from 'lucide-react';
-import { CODEX_VIEW_CONFIGS } from '../config/views';
+import { useMemo, useState } from 'react';
+import { AlertTriangle, ArrowRight, BookOpen, Calculator, Dices, Image as ImageIcon, Scale } from 'lucide-react';
+import { CODEX_VIEW_CONFIGS, humanizeCode } from '../config/views';
 import type {
   AppViewId,
   DashboardStats,
@@ -8,6 +9,7 @@ import type {
   EntityType,
   RulesIssue,
   SourceBook,
+  VisualPagesCatalog,
 } from '../types/compendium';
 import { CitationBadge } from './CitationBadge';
 
@@ -15,6 +17,7 @@ interface DashboardViewProps {
   stats: DashboardStats | null;
   sources: SourceBook[];
   issues: RulesIssue[];
+  visualPages?: VisualPagesCatalog | null;
   edition: EditionFilter;
   mode: EngineMode;
   hideLeaks: boolean;
@@ -43,6 +46,7 @@ export function DashboardView({
   stats,
   sources,
   issues,
+  visualPages,
   edition,
   mode,
   hideLeaks,
@@ -56,6 +60,25 @@ export function DashboardView({
   const totalEntities = stats
     ? Object.values(stats.counts).reduce((acc, n) => acc + n, 0)
     : 0;
+
+  const [visualTypeFilter, setVisualTypeFilter] = useState<string>('map');
+  const [visualBookFilter, setVisualBookFilter] = useState<string>('');
+  const [visualSearch, setVisualSearch] = useState<string>('');
+  const [visualLimit, setVisualLimit] = useState<number>(60);
+
+  const filteredVisualPages = useMemo(() => {
+    const pages = visualPages?.pages ?? [];
+    const q = visualSearch.trim().toLowerCase();
+    return pages.filter((vp) => {
+      if (visualTypeFilter && vp.visual_type !== visualTypeFilter) return false;
+      if (visualBookFilter && vp.book_code !== visualBookFilter) return false;
+      if (q) {
+        const hay = `${vp.caption} ${vp.book_code} ${vp.master_ref} ${vp.visual_type}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [visualPages, visualTypeFilter, visualBookFilter, visualSearch]);
 
   return (
     <div className="scroll-workspace">
@@ -109,6 +132,10 @@ export function DashboardView({
         <div className="ledger-cell">
           <span className="ledger-key">Rules Issues</span>
           <span className="ledger-val warn">{loading ? '—' : (stats?.rules_issues ?? issues.length).toLocaleString()}</span>
+        </div>
+        <div className="ledger-cell">
+          <span className="ledger-key">Visual Plates</span>
+          <span className="ledger-val">{loading ? '—' : (visualPages?.visual_pages_total ?? stats?.visual_pages ?? 0).toLocaleString()}</span>
         </div>
         <div className="ledger-cell">
           <span className="ledger-key">Megaverse Leaks</span>
@@ -235,6 +262,116 @@ export function DashboardView({
               </table>
             </div>
           </section>
+          {visualPages && visualPages.pages.length > 0 && (
+            <section className="panel" aria-label="Visual pages and maps catalog">
+              <div className="panel-header">
+                <h2 className="panel-title">
+                  <ImageIcon size={15} strokeWidth={1.75} style={{ verticalAlign: '-2px', marginRight: 6 }} aria-hidden="true" />
+                  Visual Pages, Maps &amp; Art Plates
+                </h2>
+                <span className="badge mono">{visualPages.visual_pages_total.toLocaleString()} plates</span>
+              </div>
+              <div className="panel-body" style={{ paddingBottom: 8, display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                <select
+                  className="select-field"
+                  value={visualTypeFilter}
+                  onChange={(e) => {
+                    setVisualTypeFilter(e.target.value);
+                    setVisualLimit(60);
+                  }}
+                  aria-label="Filter visual pages by classification"
+                >
+                  <option value="">All Visual Types ({visualPages.visual_pages_total})</option>
+                  {Object.entries(visualPages.by_type).map(([k, count]) => (
+                    <option key={k} value={k}>
+                      {humanizeCode(k)} ({count})
+                    </option>
+                  ))}
+                </select>
+                <select
+                  className="select-field"
+                  value={visualBookFilter}
+                  onChange={(e) => {
+                    setVisualBookFilter(e.target.value);
+                    setVisualLimit(60);
+                  }}
+                  aria-label="Filter visual pages by book"
+                >
+                  <option value="">All 23 Books</option>
+                  {sources.map((s) => (
+                    <option key={s.code} value={s.code}>
+                      {s.code} · {s.short_title ?? s.title}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="search"
+                  className="input-field"
+                  style={{ maxWidth: 210, height: 32 }}
+                  placeholder="Search caption or M-ref..."
+                  value={visualSearch}
+                  onChange={(e) => {
+                    setVisualSearch(e.target.value);
+                    setVisualLimit(60);
+                  }}
+                  aria-label="Search visual pages by caption"
+                />
+                <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginLeft: 'auto' }}>
+                  Showing {Math.min(filteredVisualPages.length, visualLimit)} of {filteredVisualPages.length}
+                </span>
+              </div>
+              <div style={{ overflowX: 'auto', maxHeight: 360 }}>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Page</th>
+                      <th>Book</th>
+                      <th>Type</th>
+                      <th>Caption / TOC</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredVisualPages.slice(0, visualLimit).map((vp) => (
+                      <tr key={vp.master_ref} onClick={() => onOpenPage(vp.master_page)}>
+                        <td className="mono" style={{ whiteSpace: 'nowrap' }}>
+                          {vp.master_ref}
+                        </td>
+                        <td className="mono" style={{ whiteSpace: 'nowrap' }}>
+                          {vp.book_code}
+                          {vp.printed_page ? ` p.${vp.printed_page}` : ''}
+                        </td>
+                        <td style={{ whiteSpace: 'nowrap' }}>
+                          <span className={`badge ${vp.is_color ? 'edition-2e' : ''}`}>
+                            {humanizeCode(vp.visual_type)}
+                            {vp.is_color ? ' · Color' : ''}
+                          </span>
+                        </td>
+                        <td style={{ color: 'var(--ink-secondary)' }}>{vp.caption || '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {filteredVisualPages.length > visualLimit && (
+                <div style={{ padding: '8px 14px', borderTop: '1px solid var(--border-hairline)', display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => setVisualLimit((prev) => prev + 60)}
+                  >
+                    Show 60 more
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => setVisualLimit(filteredVisualPages.length)}
+                  >
+                    Show all ({filteredVisualPages.length})
+                  </button>
+                </div>
+              )}
+            </section>
+          )}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
