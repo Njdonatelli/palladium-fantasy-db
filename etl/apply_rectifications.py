@@ -1697,15 +1697,24 @@ ISSUES_CATALOG: tuple[IssueSpec, ...] = (
 def verify_verbatim_quote(
     conn: sqlite3.Connection, master_page: int, quote: str, issue_code: str, label: str
 ) -> None:
-    """Assert that master_page exists and quote is an exact verbatim substring of raw_text."""
-    row = conn.execute(
-        "SELECT master_ref, book_code, raw_text FROM book_pages WHERE master_page = ?",
-        (master_page,),
-    ).fetchone()
+    """Assert that master_page exists and quote is an exact verbatim substring of raw_text or legacy_raw_text."""
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(book_pages)").fetchall()}
+    has_legacy = "legacy_raw_text" in cols
+    if has_legacy:
+        row = conn.execute(
+            "SELECT master_ref, book_code, raw_text, legacy_raw_text FROM book_pages WHERE master_page = ?",
+            (master_page,),
+        ).fetchone()
+    else:
+        row = conn.execute(
+            "SELECT master_ref, book_code, raw_text, NULL FROM book_pages WHERE master_page = ?",
+            (master_page,),
+        ).fetchone()
     if row is None:
         raise ValueError(f"{issue_code}: {label} master_page={master_page} does not exist in book_pages")
-    raw_text = str(row[2])
-    if quote not in raw_text:
+    raw_text = str(row[2] or "")
+    legacy_text = str(row[3] or "")
+    if quote not in raw_text and quote not in legacy_text:
         raise ValueError(
             f"{issue_code}: {label} quote is NOT an exact verbatim substring of "
             f"{row[1]} {row[0]} (master_page={master_page}): {quote[:80]!r}"

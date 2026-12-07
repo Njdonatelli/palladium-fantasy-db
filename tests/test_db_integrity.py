@@ -23,8 +23,8 @@ class TestMigrationsAndConstraints(unittest.TestCase):
     def test_up_down_up_matches_schema_sql(self) -> None:
         ups = sorted(MIGRATIONS_DIR.glob("*.up.sql"))
         downs = sorted(MIGRATIONS_DIR.glob("*.down.sql"), reverse=True)
-        self.assertEqual(len(ups), 3)
-        self.assertEqual(len(downs), 3)
+        self.assertEqual(len(ups), 4)
+        self.assertEqual(len(downs), 4)
 
         conn = sqlite3.connect(":memory:")
         try:
@@ -311,24 +311,28 @@ class TestPopulatedDatabase(unittest.TestCase):
         self.assertGreaterEqual(len(issues), 25)
         self.assertGreaterEqual(len(rects), 25)
 
+        bp_cols = {r[1] for r in self.conn.execute("PRAGMA table_info(book_pages)").fetchall()}
+        has_legacy = "legacy_raw_text" in bp_cols
+        sel_sql = (
+            "SELECT raw_text, legacy_raw_text FROM book_pages WHERE master_page = ?"
+            if has_legacy
+            else "SELECT raw_text, NULL FROM book_pages WHERE master_page = ?"
+        )
+
         for code, p_mp, p_quote, s_mp, s_quote in issues:
-            p_row = self.conn.execute(
-                "SELECT raw_text FROM book_pages WHERE master_page = ?", (p_mp,)
-            ).fetchone()
+            p_row = self.conn.execute(sel_sql, (p_mp,)).fetchone()
             self.assertIsNotNone(p_row, f"{code} missing primary master_page {p_mp}")
-            self.assertIn(
-                norm(p_quote),
-                norm(p_row[0]),
+            npq = norm(p_quote)
+            self.assertTrue(
+                npq in norm(p_row[0]) or (p_row[1] and npq in norm(p_row[1])),
                 f"{code} primary quote not found verbatim on M-{p_mp:04d}",
             )
             if s_mp is not None and s_quote:
-                s_row = self.conn.execute(
-                    "SELECT raw_text FROM book_pages WHERE master_page = ?", (s_mp,)
-                ).fetchone()
+                s_row = self.conn.execute(sel_sql, (s_mp,)).fetchone()
                 self.assertIsNotNone(s_row, f"{code} missing secondary master_page {s_mp}")
-                self.assertIn(
-                    norm(s_quote),
-                    norm(s_row[0]),
+                nsq = norm(s_quote)
+                self.assertTrue(
+                    nsq in norm(s_row[0]) or (s_row[1] and nsq in norm(s_row[1])),
                     f"{code} secondary quote not found verbatim on M-{s_mp:04d}",
                 )
 

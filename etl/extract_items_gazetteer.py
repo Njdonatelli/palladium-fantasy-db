@@ -307,7 +307,50 @@ def extract_b01_gear_and_weapons(
         seen.add(key)
         results.append(build_item_record(name, itype, sub, page, block, issues, **kwargs))
 
-    # 1. B01 Weapons & Armor from M-0304..M-0308 (anchored to verified substrings in raw_text)
+    # 1. B01 Weapons from M-0304..M-0306: parse clean pipe-separated weapon tables first
+    weapon_table_headers = {"type", "weapon", "weapons", "2-handed", "av. length"}
+    for mp in (304, 305, 306):
+        page = pages.get(mp)
+        if not page:
+            continue
+        raw = page["raw_text"]
+        current_sub = "Melee / Missile"
+        for line in raw.splitlines():
+            clean_l = line.strip()
+            if not clean_l:
+                continue
+            if "|" not in clean_l:
+                if clean_l.isupper() and 3 <= len(clean_l) <= 36 and not clean_l.startswith("NOTE"):
+                    current_sub = clean_l.title()
+                continue
+            cols = [c.strip() for c in clean_l.split("|")]
+            if len(cols) < 4:
+                continue
+            wname = cols[0].strip(" .,:;-")
+            if not wname or len(wname) < 3 or wname.lower() in weapon_table_headers:
+                continue
+            if wname.lower().startswith("type") or wname.lower().startswith("note"):
+                continue
+            low = wname.lower()
+            itype = "shield" if ("shield" in low or "buckler" in low) else "weapon"
+            sub = "Shield" if itype == "shield" else current_sub
+            # Expected 6-col layout: TYPE | 2-HANDED | AV. LENGTH | AV. WEIGHT | DAMAGE | AV. COST IN GOLD
+            wt = cols[3] if len(cols) >= 6 and cols[3] and cols[3] != "-" else None
+            dmg = cols[4] if len(cols) >= 6 and cols[4] and cols[4] != "-" else None
+            c_txt, c_gold = parse_gold_cost(cols[-1])
+            add(
+                wname,
+                itype,
+                sub,
+                mp,
+                clean_l,
+                weight=wt,
+                damage=dmg,
+                cost_text=c_txt,
+                cost_gold=c_gold,
+            )
+
+    # Fallback: B01 Weapons & Armor from M-0304..M-0308 (anchored to verified substrings in raw_text)
     b01_weapon_candidates: list[tuple[str, str, int]] = [
         ("Battle Axe", "Axe", 304),
         ("Throwing Axe", "Axe", 304),
@@ -337,7 +380,7 @@ def extract_b01_gear_and_weapons(
             excerpt = make_verbatim_excerpt(page["raw_text"], tok, window=450)
             add(wname, "weapon", sub, mp, excerpt)
 
-    # Scan M-0305 and M-0306 for remaining weapons (Swords, Blunts, Bows, Crossbows, Slings, Daggers)
+    # Scan M-0305 and M-0306 for remaining non-pipe weapons (Swords, Blunts, Bows, Crossbows, Slings, Daggers)
     for mp in (305, 306):
         page = pages.get(mp)
         if not page:
@@ -345,7 +388,7 @@ def extract_b01_gear_and_weapons(
         raw = page["raw_text"]
         for line in raw.splitlines():
             clean_l = line.strip()
-            if not clean_l or len(clean_l) < 4 or len(clean_l) > 45:
+            if not clean_l or "|" in clean_l or len(clean_l) < 4 or len(clean_l) > 45:
                 continue
             # Look for weapon lines like "Broad Sword", "Long Bow", "Crossbow", "Mace", "Flail", "Morning Star"
             if re.match(
@@ -402,7 +445,8 @@ def extract_b01_gear_and_weapons(
         "light sources", "tools", "miscellaneous", "gems", "metals",
         "precious gems", "semi precious stones", "list of gems and cost",
         "list of semi-precious stones and cost", "hunting, trapping, camping",
-        "food", "lodging", "livestock", "transportation", "animals",
+        "food", "lodging", "livestock", "transportation", "animals", "edibles",
+        "fresh meat", "fowl (per whole bird)", "fish (per whole fish)",
     }
     for mp in (309, 310, 311, 312):
         page = pages.get(mp)
@@ -411,6 +455,34 @@ def extract_b01_gear_and_weapons(
         raw = page["raw_text"]
         lines = [l.strip() for l in raw.splitlines() if l.strip()]
         for idx, line in enumerate(lines):
+            sub = "Gems & Stones" if mp in (311, 312) else "Equipment & Gear"
+            if "|" in line:
+                parts = [p.strip() for p in line.split("|", 1)]
+                item_name = parts[0].strip(" .,:;-")
+                price_col = parts[1] if len(parts) > 1 else ""
+                low_name = item_name.lower()
+                if (
+                    not item_name
+                    or len(item_name) < 3
+                    or len(item_name) > 68
+                    or low_name in gear_skip
+                    or low_name.startswith("cost ")
+                    or low_name.startswith("note")
+                    or price_col.lower().startswith("cost ")
+                ):
+                    continue
+                c_txt, c_gold = parse_gold_cost(price_col)
+                add(
+                    item_name,
+                    "gear",
+                    sub,
+                    mp,
+                    line,
+                    cost_text=c_txt,
+                    cost_gold=c_gold,
+                )
+                continue
+
             low = line.lower()
             if low in gear_skip or len(line) < 4 or len(line) > 48:
                 continue
@@ -428,7 +500,6 @@ def extract_b01_gear_and_weapons(
             # Skip narrative prose sentences
             if line.endswith(".") and len(line.split()) > 4:
                 continue
-            sub = "Gems & Stones" if mp in (311, 312) else "Equipment & Gear"
             # B01 M-0309..0312 lists item names in left column and prices in a separate OCR block;
             # never pull idx-1/idx+1 lines into cost parsing to avoid shifting neighboring prices.
             same_line_cost, same_line_gold = parse_gold_cost(line)
