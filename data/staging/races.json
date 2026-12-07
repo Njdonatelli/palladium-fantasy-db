@@ -14,9 +14,9 @@
       "PB": "3D6",
       "Spd": "3D6"
     },
-    "hit_points_formula": "P.E. attribute number plus 1D6 per each level of experience",
+    "hit_points_formula": "P.E. attribute number plus 1D6 per each level of experience starting with level one.",
     "sdc_formula": "Standard; see determining S.D.C. and physical skills.",
-    "ppe_formula": "2D6 for most adults, unless a mage or clergy O.C.C.;",
+    "ppe_formula": "2D6 for most adults, unless a mage or clergy O.C.C.; 5D6 for human children till about age 18.",
     "isp_formula": null,
     "natural_ar": null,
     "horror_factor": null,
@@ -26,13 +26,13 @@
     "disposition": null,
     "natural_abilities_json": null,
     "allowed_occs_note": null,
-    "summary": "Humankind The Palladium World is populated by scores of intelligent, nonhuman life forms from elves to changelings, as well as creatures of magic like dragons and supernatural monstrosities.",
+    "summary": "human life forms from elves to changelings, as well as creatures of magic like dragons and supernatural monstrosities. The original Palladium Fantasy RPG began Palladium's tradition of allowing players to select virtually any of the nonhuman races as player characters.",
     "book_code": "B01",
     "src_pdf_page": 289,
     "printed_page": 288,
     "master_page": "M-0324",
     "master_page_end": "M-0325",
-    "raw_excerpt": "Humankind\nThe Palladium World is populated by scores of intelligent, nonhu-\nman life forms from elves to changelings, as well as creatures of magic\nlike dragons and supernatural monstrosities. The original Palladium\nFantasy RPG began Palladium's tradition of allowing players to select\nvirtually any of the nonhuman races as player characters. Playing such\nexotic characters can only add to the fun and dynamics of an adventure,\nespecially if both the players and the Game Master incorporate the\nworld's history and its peoples' social and racial prejudices.\nHumans and their allies are currently the dominant force in the\nknown world. These people tend to be comprised of the \"handsome\"\nbeings (at least, handsome by human standards) such as the elf, dwarf,\nand gnome; all of whom are relatively human in appearance. The so-\ncalled monster races are generally inhuman looking sentient beings who\nare",
+    "raw_excerpt": "human life forms from elves to changelings, as well as creatures of magic like dragons and supernatural monstrosities. The original Palladium Fantasy RPG began Palladium's tradition of allowing players to select virtually any of the nonhuman races as player characters. Playing such exotic characters can only add to the fun and dynamics of an adventure, especially if both the players and the Game Master incorporate the world's history and its peoples' social and racial prejudices.\n\nHumans and their allies are currently the dominant force in the known world. These people tend to be comprised of the \"handsome\" beings (at least, handsome by human standards) such as the elf, dwarf, and gnome; all of whom are relatively human in appearance. The so-called monster races are generally inhuman looking sentient beings who are as mortal as the prettier races. These include giants, trolls, ogres, cha",
     "megaverse_leak_flag": 0
   },
   {
@@ -52,7 +52,7 @@
     },
     "hit_points_formula": "P.E. +1D6 per each level of experience.",
     "sdc_formula": "10 plus those gained from O.C.C.s and/or physical skills.",
-    "ppe_formula": "5D6 for most adults, unless a mage or clergy O.C.C.;",
+    "ppe_formula": "5D6 for most adults, unless a mage or clergy O.C.C.; 1D6x10 for elven children till about age 16.",
     "isp_formula": null,
     "natural_ar": null,
     "horror_factor": null,
@@ -68,14 +68,14 @@
     "printed_page": 290,
     "master_page": "M-0326",
     "master_page_end": "M-0327",
-    "raw_excerpt": "Elf\nThe origin of the elf stretches back all the way into the legendary\nAge of Chaos. According to legend, elves, dragons, titans, and some say\nchangelings, were among the few to survive the battle with the Old\nOnes. They and the many archaic races who perished, were responsible\nfor the incarceration of the Old Ones and the inception of a new era.\nSome enemies of elves have suggested that they are ancient creatures of\nmagic and as such, should not be trusted.\nAre elves creatures of magic? Unlikely, for although they come\nfrom a time when magic was supreme and nobody, not even the elves,\nknows the true origin of elvenkind, these tall, attractive humanoids are\nmortal creatures of flesh and blood. The average life span of an elf is\nmany times longer than most of the other races, creating the myth of\nelven immortality. The average elf will live for 600 years and some\nhave lived for as long a",
+    "raw_excerpt": "Elf\n\nThe origin of the elf stretches back all the way into the legendary Age of Chaos. According to legend, elves, dragons, titans, and some say changelings, were among the few to survive the battle with the Old Ones. They and the many archaic races who perished, were responsible for the incarceration of the Old Ones and the inception of a new era. Some enemies of elves have suggested that they are ancient creatures of magic and as such, should not be trusted.\n\nAre elves creatures of magic? Unlikely, for although they come from a time when magic was supreme and nobody, not even the elves, knows the true origin of elvenkind, these tall, attractive humanoids are mortal creatures of flesh and blood. The average life span of an elf is many times longer than most of the other races, creating the myth of elven immortality. The average elf will live for 600 years and some have lived for as long",
     "megaverse_leak_flag": 0
   },
   {
     "slug": "dwarf",
     "name": "Dwarf",
     "race_type": "core_pc",
-    "alignment_tendency": "Any; player characters usually lean toward good and self-",
+    "alignment_tendency": "Any; player characters usually lean toward good and selfish.",
     "attributes_json": {
       "IQ": "3D6",
       "ME": "3D6",
@@ -104,14 +104,14 @@
     "printed_page": 292,
     "master_page": "M-0328",
     "master_page_end": "M-0329",
-    "raw_excerpt": "Dwarf Wars, many of these fabu-\nlous underground kingdoms were laid to ruin. An estimated 80% are\ncollapsed or crumbling ruins. Today only a handful of known ruins ex-\nist, abandoned in the mountains and valleys of the Old Kingdom. Many\nmore languish in decay or have been reclaimed by kobolds, goblins,\ntroglodytes, and other subterranean dwellers.\nNo other creature can craft a suit of armor or sword as magnificently\nor as perfectly as a dwarf. Dwarven weapons and armor are universally\nregarded as the best in the world, only Jotan and Kobold arms and ar-\nmor comes close. Some scholars believe that it was the dwarves who\ntaught kobolds the craft thousands of years ago. A claim that many\nkobolds find offensive but it may be true, as dwarf and kobold have al-\nways been on amiable terms. The fame and genuine quality of dwarven\n(and to a lesser degree, kobold) weapons and armor fetch the highe",
+    "raw_excerpt": "Dwarf Wars, many of these fabulous underground kingdoms were laid to ruin. An estimated 80% are collapsed or crumbling ruins. Today only a handful of known ruins exist, abandoned in the mountains and valleys of the Old Kingdom. Many more languish in decay or have been reclaimed by kobolds, goblins, troglodytes, and other subterranean dwellers.\n\nNo other creature can craft a suit of armor or sword as magnificently or as perfectly as a dwarf. Dwarven weapons and armor are universally regarded as the best in the world, only Jotan and Kobold arms and armor comes close. Some scholars believe that it was the dwarves who taught kobolds the craft thousands of years ago. A claim that many kobolds find offensive but it may be true, as dwarf and kobold have always been on amiable terms. The fame and genuine quality of dwarven (and to a lesser degree, kobold) weapons and armor fetch the highest pric",
     "megaverse_leak_flag": 0
   },
   {
     "slug": "gnome",
     "name": "Gnome",
     "race_type": "core_pc",
-    "alignment_tendency": "Any, but most tend to be good or selfish; an evil gnome is",
+    "alignment_tendency": "Any, but most tend to be good or selfish; an evil gnome is a rarity.",
     "attributes_json": {
       "IQ": "3D6",
       "ME": "1D6+6",
@@ -140,14 +140,14 @@
     "printed_page": 294,
     "master_page": "M-0330",
     "master_page_end": "M-0331",
-    "raw_excerpt": "gnomes as allies. They are indifferent to-\nward faerie folk and titans.\nHabitat: Dwarves are found throughout the known world, but are most\ncommon to the Western Empire, Old Kingdom, Timiro Kingdom\nand Eastern Territory. The largest subterranean dwarven communi-\nties are found in the Old Kingdom Mountains.\nFavorite Weapons: Battle axes, throwing axes, throwing knives, picks,\nlarge swords (often worn on the back), and long handled war ham-\nmers, maces, hercules clubs, morning stars, and magic weapons.\nOther Notes\n1. Worship a variety of deities.\n2. Wear all types of armor, particularly chain, scale mail and plate\ntypes.\n3. Excellent men of arms.\nGnomes are a surprisingly hardy people, full of life and adventure.\nThey are friendly, cheerful, inquisitive and love to explore. Standing\nonly two to two and a half feet (0.6 to 0.75 m) tall, people frequently\nmistake them for pixies, brownies, o",
+    "raw_excerpt": "gnomes as allies. They are indifferent toward faerie folk and titans.\nHabitat: Dwarves are found throughout the known world, but are most common to the Western Empire, Old Kingdom, Timiro Kingdom and Eastern Territory. The largest subterranean dwarven communities are found in the Old Kingdom Mountains.\nFavorite Weapons: Battle axes, throwing axes, throwing knives, picks, large swords (often worn on the back), and long handled war hammers, maces, hercules clubs, morning stars, and magic weapons.\nOther Notes\n1. Worship a variety of deities.\n2. Wear all types of armor, particularly chain, scale mail and plate types.\n3. Excellent men of arms.\n\nGnomes\n\nOriginally a subterranean race inhabiting the Old Kingdom, the gnome race got caught in the cross-fire between elf and dwarf during the Great War and were nearly eradicated from the face of the planet. The peace-loving gnomes had been friendly",
     "megaverse_leak_flag": 0
   },
   {
     "slug": "troglodyte",
     "name": "Troglodyte",
     "race_type": "optional_pc",
-    "alignment_tendency": "Any, but most tend to be good or unprincipled; a selfish or",
+    "alignment_tendency": "Any, but most tend to be good or unprincipled; a selfish or evil troglodyte is a rarity.",
     "attributes_json": {
       "IQ": "2D6",
       "ME": "2D6",
@@ -170,20 +170,20 @@
     "disposition": null,
     "natural_abilities_json": null,
     "allowed_occs_note": null,
-    "summary": "Troglodytes Troglodytes are a gentle race of subterranean humanoids similar in habit to dwarves and kobolds. However, they are not as intelligent as either and tend to lead a sheltered, reclusive life deep beneath the surface.",
+    "summary": "troglodytes or humans. The character can even tell if it's new, old, or ancient. Base Skill: 30% +5% per level of experience.",
     "book_code": "B01",
     "src_pdf_page": 296,
     "printed_page": 295,
     "master_page": "M-0331",
     "master_page_end": "M-0332",
-    "raw_excerpt": "Troglodytes\nTroglodytes are a gentle race of subterranean humanoids similar in\nhabit to dwarves and kobolds. However, they are not as intelligent as\neither and tend to lead a sheltered, reclusive life deep beneath the sur-\nface. Troglodytes are rarely seen above ground and when they are, it's\nusually at night. Possessing the keenest of nightvision (600 ft/183 m),\ntheir vision is weak in daylight (30 ft/9 m), even after their eyes have\nadjusted to the light.\nTroglodyte communities have little social structure, rules, or laws.\nThey have no specific leader or chieftain, god, religious doctrine, social\nclass or functioning economy. Rather they live side by side, sharing and\ncaring for each other as circumstances demand. In many ways, these in-\nnocent people survive by animal-like instincts and uncommon coopera-\ntion and compassion. The males are generally a little larger than females\nand cha",
+    "raw_excerpt": "troglodytes or humans. The character can even tell if it's new, old, or ancient. Base Skill: 30% +5% per level of experience.\nUnderground Architecture: Gnome underground constructs are not as big or elaborate as dwarves', but they are competent underground architects. Likewise, the character can recognize the styles of gnome, dwarven, kobold, goblin and other types of construction. The gnome who is travelling slowly and cautiously, looking for underground traps can locate them, and avoid or deactivate them. Base Skill: 20% +5% per level of experience; detection and deactivation of traps is done at half his normal architecture skill level.\nUnderground Sense of Direction: The character has an innate ability to tell direction when underground, even in total darkness (not applicable on the surface); same as the dwarf. Base Skill: 30% +5% per level of experience.\nJudging the approximate relat",
     "megaverse_leak_flag": 0
   },
   {
     "slug": "kobold",
     "name": "Kobold",
     "race_type": "core_pc",
-    "alignment_tendency": "Typically anarchist or evil, but most player characters are",
+    "alignment_tendency": "Typically anarchist or evil, but most player characters are likely to be unprincipled, anarchist, aberrant or even good.",
     "attributes_json": {
       "IQ": "3D6",
       "ME": "2D6",
@@ -212,7 +212,7 @@
     "printed_page": 297,
     "master_page": "M-0333",
     "master_page_end": "M-0334",
-    "raw_excerpt": "Kobolds\nKobolds are the handsomer cousins to goblins and orcs. Like gob-\nlins, they are a subterranean race of mischievous, troublesome, and\nmean-spirited creatures. Kobolds are meaner and more dangerous than\ntheir goblin kin, because they are smarter, more cunning, organized, and\ncruel. Not only do they hate and despise the larger, more attractive hu-\nmanoids, but they delight in torturing and killing these creatures just for\nfun; usually very, very slowly.\nUnlike goblins or hob-goblins, kobolds usually stick to their own\nkind, pursuing an active life of mining, weapons manufacturing (sup-\nplying the monster races), and building strong, regimented underground\ntowns and cities. Territorial in the extreme, any unfortunate wanderer\nwho unwittingly enters a kobold domain is doomed. The lucky ones are\nbeaten, robbed and left in a heap. The not so lucky ones are beaten,\nrobbed and enslaved. T",
+    "raw_excerpt": "Kobolds\n\nKobolds are the handsomer cousins to goblins and orcs. Like goblins, they are a subterranean race of mischievous, troublesome, and mean-spirited creatures. Kobolds are meaner and more dangerous than their goblin kin, because they are smarter, more cunning, organized, and cruel. Not only do they hate and despise the larger, more attractive humanoids, but they delight in torturing and killing these creatures just for fun; usually very, very slowly.\n\nUnlike goblins or hob-goblins, kobolds usually stick to their own kind, pursuing an active life of mining, weapons manufacturing (supplying the monster races), and building strong, regimented underground towns and cities. Territorial in the extreme, any unfortunate wanderer who unwittingly enters a kobold domain is doomed. The lucky ones are beaten, robbed and left in a heap. The not so lucky ones are beaten, robbed and enslaved. The l",
     "megaverse_leak_flag": 0
   },
   {
@@ -248,7 +248,7 @@
     "printed_page": 299,
     "master_page": "M-0335",
     "master_page_end": "M-0336",
-    "raw_excerpt": "Goblins\nGoblins, hob-goblins, kobolds and orcs are believed to be malicious,\nugly members of the faerie folk, but except for the Cobbler Goblin,\nthese races lack any natural magic powers. These villains are thieves\nand bushwhackers who lurk in the shadows and attack the unsuspecting.\nThey are cruel, malevolent creatures who are attracted to evil and power\nlike moths to a flame. Consequently, they make eager, although unreli-\nable, henchmen and minions for thieves' and assassins' guilds, bandits,\nwitches, evil sorcerers, black priests, deevils, and demons, among oth-\ners. Ogres and trolls are constantly trying to whip them into an organ-\nized army, and some have even amassed goblin and orc armies that are\nthousands strong. However, it is difficult to keep huge numbers of these\nchaotic and easily bored creatures focused, controlled or happy for any\nlength of time. Desertion among goblin ar",
+    "raw_excerpt": "Goblins\n\nGoblins, hob-goblins, kobolds and orcs are believed to be malicious, ugly members of the faerie folk, but except for the Cobbler Goblin, these races lack any natural magic powers. These villains are thieves and bushwhackers who lurk in the shadows and attack the unsuspecting. They are cruel, malevolent creatures who are attracted to evil and power like moths to a flame. Consequently, they make eager, although unreliable, henchmen and minions for thieves' and assassins' guilds, bandits, witches, evil sorcerers, black priests, deevils, and demons, among others. Ogres and trolls are constantly trying to whip them into an organized army, and some have even amassed goblin and orc armies that are thousands strong. However, it is difficult to keep huge numbers of these chaotic and easily bored creatures focused, controlled or happy for any length of time. Desertion among goblin armies",
     "megaverse_leak_flag": 0
   },
   {
@@ -291,7 +291,7 @@
     "slug": "orc",
     "name": "Orc",
     "race_type": "core_pc",
-    "alignment_tendency": "Typically anarchist or evil, but most player characters are",
+    "alignment_tendency": "Typically anarchist or evil, but most player characters are likely to be unprincipled, anarchist, aberrant or even good.",
     "attributes_json": {
       "IQ": "2D6",
       "ME": "2D6",
@@ -320,14 +320,14 @@
     "printed_page": 302,
     "master_page": "M-0338",
     "master_page_end": "M-0339",
-    "raw_excerpt": "Orcs\nOrcs are the most common of the sub-human races (goblins being\nthe second most common). They have a reputation for being dull-wit-\nted, muscle-bound brutes with a wicked disposition. Most people regard\norcs as stupid, greedy creatures with delicate egos that make them vul-\nnerable to all manner of deception and trickery. Furthermore, they are\neasily startled by sudden unexpected displays of magic or superhuman\npowers. Likewise, orcs are outrageously haughty and brazen fighters\nwhen in large numbers and/or facing an obviously weaker opponent,\nbut they are easily unnerved and down-right cowardly when clearly out-\nmatched or facing magical or supernatural opponents. Many a warrior\nhas bluffed and bullied his way out of dilemmas with orcs where the\nbarbaric creatures had the definite upper hand but were conned into be-\nlieving otherwise. However, many a bold warrior has lost his life by",
+    "raw_excerpt": "Orcs\n\nOrcs are the most common of the sub-human races (goblins being the second most common). They have a reputation for being dull-witted, muscle-bound brutes with a wicked disposition. Most people regard orcs as stupid, greedy creatures with delicate egos that make them vulnerable to all manner of deception and trickery. Furthermore, they are easily startled by sudden unexpected displays of magic or superhuman powers. Likewise, orcs are outrageously haughty and brazen fighters when in large numbers and/or facing an obviously weaker opponent, but they are easily unnerved and down-right cowardly when clearly outmatched or facing magical or supernatural opponents. Many a warrior has bluffed and bullied his way out of dilemmas with orcs where the barbaric creatures had the definite upper hand but were conned into believing otherwise. However, many a bold warrior has lost his life by overpl",
     "megaverse_leak_flag": 0
   },
   {
     "slug": "ogre",
     "name": "Ogre",
     "race_type": "core_pc",
-    "alignment_tendency": "Typically anarchist or evil, but most player characters are",
+    "alignment_tendency": "Typically anarchist or evil, but most player characters are likely to be unprincipled, anarchist, aberrant or even good.",
     "attributes_json": {
       "IQ": "3D6",
       "ME": "3D6",
@@ -350,20 +350,20 @@
     "disposition": null,
     "natural_abilities_json": null,
     "allowed_occs_note": null,
-    "summary": "Ogres 3. Can wear any type of armor, but most prefer chain mail, plate and other heavy types of armor. 4. Orcs are poor craftsmen, but hard workers who do not flinch from heavy, difficult or repugnant labor.",
+    "summary": "Ogres Ogres resemble giant, neanderthal cousins to humans. In fact, some scholars believe ogres do share the same ancestral lineage as humans and may be mutants.",
     "book_code": "B01",
     "src_pdf_page": 305,
     "printed_page": 304,
     "master_page": "M-0340",
     "master_page_end": "M-0342",
-    "raw_excerpt": "Ogres\n3. Can wear any type of armor, but most prefer chain mail, plate and\nother heavy types of armor.\n4. Orcs are poor craftsmen, but hard workers who do not flinch from\nheavy, difficult or repugnant labor. Consequently, they have been\nused by virtually every race imaginable at one time or another as mi-\ngrant farmers, low wage workers, slaves or pawns since the begin-\nning of history. The Western Empire has a huge orc slave\npopulation.\n5. Tend to be savage and cruel to other races.\n6. Like goblins, orcs don't work well in large groups.\n7. Although aggressive and mean, the dull-witted orc is easily startled,\nconfused and redirected. Most are followers, not leaders.\nOgres resemble giant, neanderthal cousins to humans. In fact, some\nscholars believe ogres do share the same ancestral lineage as humans\nand may be mutants. This belief is given credence by the fact that ogres\ncan, and do, suc",
+    "raw_excerpt": "Ogres\n\nOgres resemble giant, neanderthal cousins to humans. In fact, some scholars believe ogres do share the same ancestral lineage as humans and may be mutants. This belief is given credence by the fact that ogres can, and do, successfully mate with humans producing healthy offspring (such offspring are always considered ogres). While humans and ogres may share a common ancestry the similarity ends there. Ogres are giant-sized compared to most humanoids, powerful in limb, and wicked in temperament. These misanthropes distrust all humanoid life, even the other sub-human races, including trolls, goblins, and kobolds. They loathe the more handsome races, such as humans, elves, dwarves, gnomes and faerie folk. Of course, these races all hold a special place on the ogre's menu, as these vicious predators love raw humanoid flesh.\n\nOgres are quite primal, driven by passion, love, anger, and h",
     "megaverse_leak_flag": 0
   },
   {
     "slug": "troll",
     "name": "Troll",
     "race_type": "core_pc",
-    "alignment_tendency": "Typically anarchist or evil, but most player characters are",
+    "alignment_tendency": "Typically anarchist or evil, but most player characters are likely to be unprincipled, anarchist, aberrant or even good.",
     "attributes_json": {
       "IQ": "3D6",
       "ME": "2D6",
@@ -392,7 +392,7 @@
     "printed_page": 306,
     "master_page": "M-0342",
     "master_page_end": "M-0344",
-    "raw_excerpt": "trolls, giants and most other races, but\nwill consider working with them if the ogre is the leader and/or the\nreward is great enough. Indifferent towards troglodytes.\nHabitat: Ogres are found in small clans and clusters throughout the\nworld, except the Western Empire (unless a slave or gladiator). The\nlargest known communities are found in the Old Kingdom and\nsouthwestern Yin-Sloth Jungles.\nFavorite Weapons: Any. Although terrible craftsmen, ogres recognize\nand appreciate well-crafted weapons and armor. Among their favor-\nite are large swords, axes, and blunt weapons (mace, morning star,\ncudgel). Many also seem adept with the sling and ball and chain.\nItems created from precious metals, gem encrusted, or endowed with\nmagic properties are also coveted by ogres.\nOther Notes:\n1. Worship evil gods, devils, and demons.\n2. Often sell their services as mercenaries, thugs and assassins.\n3. Can w",
+    "raw_excerpt": "trolls, giants and most other races, but will consider working with them if the ogre is the leader and/or the reward is great enough. Indifferent towards troglodytes.\nHabitat: Ogres are found in small clans and clusters throughout the world, except the Western Empire (unless a slave or gladiator). The largest known communities are found in the Old Kingdom and southwestern Yin-Sloth Jungles.\nFavorite Weapons: Any. Although terrible craftsmen, ogres recognize and appreciate well-crafted weapons and armor. Among their favorite are large swords, axes, and blunt weapons (mace, morning star, cudgel). Many also seem adept with the sling and ball and chain. Items created from precious metals, gem encrusted, or endowed with magic properties are also coveted by ogres.\nOther Notes:\n1. Worship evil gods, devils, and demons.\n2. Often sell their services as mercenaries, thugs and assassins.\n3. Can wea",
     "megaverse_leak_flag": 0
   },
   {
@@ -416,7 +416,7 @@
     "isp_formula": null,
     "natural_ar": null,
     "horror_factor": 10,
-    "size_height": "Seven feet (1.2 m) tall as a changeling; 3-10 feet (0.9-3 m) tall",
+    "size_height": "Seven feet (1.2 m) tall as a changeling; 3-10 feet (0.9-3 m) tall otherwise.",
     "weight": "180 to 250 pounds (81 to 112.5 kg) is average.",
     "lifespan": "250+ years",
     "disposition": null,
@@ -428,14 +428,14 @@
     "printed_page": 308,
     "master_page": "M-0344",
     "master_page_end": "M-0345",
-    "raw_excerpt": "changelings. Has little respect for\nany other people, including the monster races and fellow giants.\nAllies: Most trolls have an affinity toward kobolds and vice versa.\nThus, a troll is often found in the company of small kobold bands,\nand occasionally living with or near a kobold community. One or\ntwo trolls will frequently command a band of monstrous brigands or\njoin forces with a group of other evil, malicious beings. Ogres, orcs,\nratlings, goblins, and hob-goblins are among their second choice for\nminions but they may associate with any race.\nHabitat: Trolls are found throughout the world as solitary predators, in\npairs or small groups of 3D4, although they may associate with\nmany other beings. The largest known communities are found in the\nOld Kingdom and Baalgor Wastelands.\nFavorite Weapons: Large blade weapons such as sickles, scythes,\naxes, picks, and large swords.\nOther Notes:\n1",
+    "raw_excerpt": "changelings. Has little respect for any other people, including the monster races and fellow giants.\nAllies: Most trolls have an affinity toward kobolds and vice versa. Thus, a troll is often found in the company of small kobold bands, and occasionally living with or near a kobold community. One or two trolls will frequently command a band of monstrous brigands or join forces with a group of other evil, malicious beings. Ogres, orcs, ratlings, goblins, and hob-goblins are among their second choice for minions but they may associate with any race.\nHabitat: Trolls are found throughout the world as solitary predators, in pairs or small groups of 3D4, although they may associate with many other beings. The largest known communities are found in the Old Kingdom and Baalgor Wastelands.\nFavorite Weapons: Large blade weapons such as sickles, scythes, axes, picks, and large swords.\nOther Notes:\n1",
     "megaverse_leak_flag": 0
   },
   {
     "slug": "wolfen",
     "name": "Wolfen",
     "race_type": "core_pc",
-    "alignment_tendency": "Any, but tend toward principled and aberrant, both align-",
+    "alignment_tendency": "Any, but tend toward principled and aberrant, both alignments with a strong personal code of honor.",
     "attributes_json": {
       "IQ": "3D6",
       "ME": "3D6",
@@ -464,14 +464,14 @@
     "printed_page": 309,
     "master_page": "M-0345",
     "master_page_end": "M-0347",
-    "raw_excerpt": "wolfen and\nother humanoid canines, orcs, and trolls.\nHabitat: Can be found anywhere. Rumors that a changeling colony\nmay exist in the Yin-Sloth Jungles or Floenry Islands are starting to\ncirculate.\nFavorite Weapons: None in particular.\nOther Notes:\n1. Worship any number of deities; similar to humans.\n2. Wear all types of armor.\n3. Tend to be suspicious of others, especially strangers.\n4. Fair craftsmen and metal workers.\n5. Most races engage in the mass genocide of changelings, actively\nhunting them down and destroying them wherever they are found.\n6. See Palladium RPG Book VI: Island at the Edge of the World for\nmore history, info and adventures regarding changelings.\nThe Wolfen\nThe greatest threat to human dominance of the Palladium world is\nthe emerging Wolfen Empire. Once lost to bickering and warring\nagainst each other, the Wolfen were considered to be witless buffoons\nmuch like orc",
+    "raw_excerpt": "wolfen and other humanoid canines, orcs, and trolls.\nHabitat: Can be found anywhere. Rumors that a changeling colony may exist in the Yin-Sloth Jungles or Floenry Islands are starting to circulate.\nFavorite Weapons: None in particular.\nOther Notes:\n1. Worship any number of deities; similar to humans.\n2. Wear all types of armor.\n3. Tend to be suspicious of others, especially strangers.\n4. Fair craftsmen and metal workers.\n5. Most races engage in the mass genocide of changelings, actively hunting them down and destroying them wherever they are found.\n6. See Palladium RPG Book VI: Island at the Edge of the World for more history, info and adventures regarding changelings.\n\nThe Wolfen\n\nThe greatest threat to human dominance of the Palladium world is the emerging Wolfen Empire. Once lost to bickering and warring against each other, the Wolfen were considered to be witless buffoons much like o",
     "megaverse_leak_flag": 0
   },
   {
     "slug": "coyle",
     "name": "Coyle",
     "race_type": "optional_pc",
-    "alignment_tendency": "Any, but tend toward anarchist and miscreant; the antithe-",
+    "alignment_tendency": "Any, but tend toward anarchist and miscreant; the antithesis of the noble Wolfen.",
     "attributes_json": {
       "IQ": "3D6",
       "ME": "3D6",
@@ -500,12 +500,12 @@
     "printed_page": 312,
     "master_page": "M-0348",
     "master_page_end": null,
-    "raw_excerpt": "Coyles, Kankoran, Bearmen, Algor giants, orcs, gob-\nlins, and other monster races. Indifferent toward most giants, troglo-\ndytes and faerie folk.\nHabitat: Wolfen can be found throughout most of the world, although\nthey are seldom found farther south than the Old Kingdom. The\nWolfen Empire and the largest communities of canines are found in\nthe Great Northern Wilderness, and to a much lesser degree the\nEastern Territory and Lopan.\nFavorite weapons: Pole arms, ball and chain, swords, and axes. They\nlove rune weapons and magic items.\nOther Notes:\n1. Worship a variety of deities.\n2. Wear all types of armor, but favorites include scale mail, splint, half\nplate and plate and chain.\n3. Competent builders, craftsmen, smiths, and artisans.\n4. Highly disciplined men of arms; many are professional soldiers,\nknights, rangers, long bowmen and palladins.\n5. Provide aid and protection to all who reques",
+    "raw_excerpt": "Coyles, Kankoran, Bearmen, Algor giants, orcs, goblins, and other monster races. Indifferent toward most giants, troglodytes and faerie folk.\nHabitat: Wolfen can be found throughout most of the world, although they are seldom found farther south than the Old Kingdom. The Wolfen Empire and the largest communities of canines are found in the Great Northern Wilderness, and to a much lesser degree the Eastern Territory and Lopan.\nFavorite weapons: Pole arms, ball and chain, swords, and axes. They love rune weapons and magic items.\nOther Notes:\n1. Worship a variety of deities.\n2. Wear all types of armor, but favorites include scale mail, splint, half plate and plate and chain.\n3. Competent builders, craftsmen, smiths, and artisans.\n4. Highly disciplined men of arms; many are professional soldiers, knights, rangers, long bowmen and palladins.\n5. Provide aid and protection to all who request it",
     "megaverse_leak_flag": 0
   },
   {
     "slug": "adram-r-c-c-b03",
-    "name": "Adram R.C.C",
+    "name": "Adram R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Selfish or evil.",
     "attributes_json": {
@@ -541,7 +541,7 @@
   },
   {
     "slug": "bearman-r-c-c-b03",
-    "name": "Bearman R.C.C",
+    "name": "Bearman R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Any, but mostly aberrant or anarchist.",
     "attributes_json": {
@@ -577,7 +577,7 @@
   },
   {
     "slug": "centaur-r-c-c-b03",
-    "name": "Centaur R.C.C",
+    "name": "Centaur R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Any, but mostly principled or other good alignments.",
     "attributes_json": {
@@ -613,7 +613,7 @@
   },
   {
     "slug": "dwarvling-r-c-c-b03",
-    "name": "Dwarvling R.C.C",
+    "name": "Dwarvling R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Any, but usually selfish or evil.",
     "attributes_json": {
@@ -649,7 +649,7 @@
   },
   {
     "slug": "gromek-r-c-c-b03",
-    "name": "Gromek R.C.C",
+    "name": "Gromek R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Any, but seem to be predominantly selfish or evil.",
     "attributes_json": {
@@ -685,7 +685,7 @@
   },
   {
     "slug": "minotaur-r-c-c-b03",
-    "name": "Minotaur R.C.C",
+    "name": "Minotaur R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": null,
     "attributes_json": {
@@ -721,7 +721,7 @@
   },
   {
     "slug": "rahu-men-r-c-c-b03",
-    "name": "Rahu-Men R.C.C",
+    "name": "Rahu-Men R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": null,
     "attributes_json": {
@@ -757,7 +757,7 @@
   },
   {
     "slug": "ratling-r-c-c-b03",
-    "name": "Ratling R.C.C",
+    "name": "Ratling R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": null,
     "attributes_json": {
@@ -793,7 +793,7 @@
   },
   {
     "slug": "syvan-r-c-c-b03",
-    "name": "Syvan R.C.C",
+    "name": "Syvan R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": null,
     "attributes_json": {
@@ -829,7 +829,7 @@
   },
   {
     "slug": "tezcat-r-c-c-b03",
-    "name": "Tezcat R.C.C",
+    "name": "Tezcat R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": null,
     "attributes_json": {
@@ -865,7 +865,7 @@
   },
   {
     "slug": "minotaur-r-c-c-b06",
-    "name": "Minotaur R.C.C",
+    "name": "Minotaur R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": null,
     "attributes_json": {
@@ -905,7 +905,7 @@
     "race_type": "rcc",
     "alignment_tendency": "Any, but usually anarchist or evil.",
     "attributes_json": {
-      "IQ": "1D6+",
+      "IQ": "1D6+1",
       "ME": "1D6",
       "MA": "1D6",
       "PS": "5D6",
@@ -916,23 +916,23 @@
     },
     "hit_points_formula": "Standard (NPC: P.E.+30), A.R.: 4",
     "sdc_formula": null,
-    "ppe_formula": "I D6.",
+    "ppe_formula": "1D6.",
     "isp_formula": null,
     "natural_ar": 4,
     "horror_factor": 12,
     "size_height": "8 to 10 feet (2.4 to 3.0 m)",
-    "weight": "250 to 500 pounds ( 113 to 225 kg)",
-    "lifespan": "28 years! A dogre who reaches the age of 40 is",
+    "weight": "250 to 500 pounds (113 to 225 kg)",
+    "lifespan": "28 years! A dogre who reaches the age of 40 is considered ancient (and dangerous)",
     "disposition": null,
     "natural_abilities_json": null,
-    "allowed_occs_note": "Mercenary, soldier, long bowman, tezcat-style jungle warrior,",
+    "allowed_occs_note": "Mercenary, soldier, long bowman, tezcat-style jungle warrior, nomadic tribesman or peasant.",
     "summary": "Dogre When ogres or trolls are encountered in the Yin-Sloth Jungle they may be accompanied by a creature similar in appearance.",
     "book_code": "B13",
     "src_pdf_page": 53,
     "printed_page": 52,
     "master_page": "M-2507",
     "master_page_end": "M-2508",
-    "raw_excerpt": "Dogre \nWhen ogres or trolls are encountered in the Yin-Sloth Jungle they \nmay be accompanied by a creature similar in appearance. Often- times \nthese giants go unnoticed because they look so similar. However, when \nthis creature suddenly flies into a frenzy, lashing out at friend and foe \nalike, they will realize that they have encountered a dogre. One might \nthink of dogres as a race of berserker ogres. The creatures were once a \ntribe of regular ogres who have been altered by magic gone awry. They \nare considered to be a distinctive race because they cannot mate with \nhumans or other ogres. Although some point to the Battle of Gods for \nthe origin of this monster race, it is much more likely that they are the \nproduct of the legendary Elf-Dwarf wars and arcane magic. \nAll dogres are emotionally unstable, dull-witted, and incredibly ag­\ngressive, with hair-trigger tempers. They'll fight",
+    "raw_excerpt": "Dogre\n\nWhen ogres or trolls are encountered in the Yin-Sloth Jungle they may be accompanied by a creature similar in appearance. Oftentimes these giants go unnoticed because they look so similar. However, when this creature suddenly flies into a frenzy, lashing out at friend and foe alike, they will realize that they have encountered a dogre. One might think of dogres as a race of berserker ogres. The creatures were once a tribe of regular ogres who have been altered by magic gone awry. They are considered to be a distinctive race because they cannot mate with humans or other ogres. Although some point to the Battle of Gods for the origin of this monster race, it is much more likely that they are the product of the legendary Elf-Dwarf wars and arcane magic.\n\nAll dogres are emotionally unstable, dull-witted, and incredibly aggressive, with hair-trigger tempers. They'll fight about anythin",
     "megaverse_leak_flag": 0
   },
   {
@@ -941,34 +941,34 @@
     "race_type": "rcc",
     "alignment_tendency": "Any, but tend to be selfish",
     "attributes_json": {
-      "IQ": "206+2",
-      "ME": "206",
-      "MA": "106",
-      "PS": "406",
-      "PP": "306",
-      "PE": "506",
-      "PB": "204",
-      "Spd": "406"
+      "IQ": "2D6+2",
+      "ME": "2D6",
+      "MA": "1D6",
+      "PS": "4D6",
+      "PP": "3D6",
+      "PE": "5D6",
+      "PB": "2D4",
+      "Spd": "4D6"
     },
-    "hit_points_formula": "406+6 as fire sprite, but reducing these points to zero or",
+    "hit_points_formula": "P.E.+60",
     "sdc_formula": null,
-    "ppe_formula": "406",
+    "ppe_formula": "4D6",
     "isp_formula": null,
     "natural_ar": 13,
     "horror_factor": 11,
     "size_height": "4 to 5 and a half feet (1.2 to 1.7 m) tall",
     "weight": "200 to 300 pounds (90 to 135 kg)",
-    "lifespan": "ISO years",
+    "lifespan": "150 years",
     "disposition": null,
     "natural_abilities_json": null,
-    "allowed_occs_note": "Mercenary, gladiator. soldier, thief, healer, shaman and no",
-    "summary": "Dragonmen Oragonmen are a race of fierce looking humanoids native to the Baalgor Wastelands. They are demonic in appearance, with numerous horns protruding from their spines, and have long talons.",
+    "allowed_occs_note": "Mercenary, gladiator, soldier, thief, healer, shaman and nomadic tribesman.",
+    "summary": "Dragonmen Dragonmen are a race of fierce looking humanoids native to the Baalgor Wastelands. They are demonic in appearance, with numerous horns protruding from their spines, and have long talons.",
     "book_code": "B13",
     "src_pdf_page": 54,
     "printed_page": 53,
     "master_page": "M-2508",
     "master_page_end": "M-2509",
-    "raw_excerpt": "Dragonmen \nOragonmen are a race of fierce looking humanoids native to the \nBaalgor Wastelands. They are demonic in appearance, with numerous \nhorns protruding from their spines, and have long talons. The horns and \ntalons are natural defenses which have evolved for the dragonmen to \nsurvive in their hostile homeland. Humanoid races widely believe the \ncreatures to be brutal fiends because of their hideous countenance. Ac­\ncording to popular beliefs, the dragonmen are the mutant children \nspawned by a human or ogre and a great homed dragon. Of course, this \nis impossible, but the legend still persists, especially among the unintel­\nligent or uneducated dogres, goblins, orcs, peasant farmers and nomads. \nThe Oragonmen were labelled deadly menaces and were systemati­\ncally enslaved or destroyed. They are extremely rare and have become \nvaluable commodities at slave markets. More often than",
+    "raw_excerpt": "Dragonmen\n\nDragonmen are a race of fierce looking humanoids native to the Baalgor Wastelands. They are demonic in appearance, with numerous horns protruding from their spines, and have long talons. The horns and talons are natural defenses which have evolved for the dragonmen to survive in their hostile homeland. Humanoid races widely believe the creatures to be brutal fiends because of their hideous countenance. According to popular beliefs, the dragonmen are the mutant children spawned by a human or ogre and a great horned dragon. Of course, this is impossible, but the legend still persists, especially among the unintelligent or uneducated dogres, goblins, orcs, peasant farmers and nomads.\n\nThe Dragonmen were labelled deadly menaces and were systematically enslaved or destroyed. They are extremely rare and have become valuable commodities at slave markets. More often than not, a captur",
     "megaverse_leak_flag": 0
   },
   {
@@ -977,18 +977,18 @@
     "race_type": "rcc",
     "alignment_tendency": "Any, but most are selfish or evil.",
     "attributes_json": {
-      "IQ": "306",
-      "ME": "206",
-      "MA": "306",
-      "PS": "306",
-      "PP": "306",
-      "PE": "306",
-      "PB": "306",
-      "Spd": "306"
+      "IQ": "3D6",
+      "ME": "2D6",
+      "MA": "3D6",
+      "PS": "3D6",
+      "PP": "3D6",
+      "PE": "3D6",
+      "PB": "3D6",
+      "Spd": "3D6"
     },
-    "hit_points_formula": "Standard (NPCs: P.E.+ 12 or by level)",
+    "hit_points_formula": "Standard (NPCs: P.E.+12 or by level)",
     "sdc_formula": null,
-    "ppe_formula": "206",
+    "ppe_formula": "2D6",
     "isp_formula": null,
     "natural_ar": 6,
     "horror_factor": 13,
@@ -997,14 +997,14 @@
     "lifespan": "50 years",
     "disposition": null,
     "natural_abilities_json": null,
-    "allowed_occs_note": "Any, but the majority are soldiers, rangers, and jungle/lizard",
+    "allowed_occs_note": "Any, but the majority are soldiers, rangers, and jungle/lizard man warrior.",
     "summary": "Lizard Men The lizard men are an aggressive race of semiaquatic humanoids. They are extremely principled in alignment and behavior, but will allow nothing to stop their steady colonization of the various waterways.",
     "book_code": "B13",
     "src_pdf_page": 60,
     "printed_page": 59,
     "master_page": "M-2514",
     "master_page_end": "M-2515",
-    "raw_excerpt": "Lizard Men  \nThe lizard men are an aggressive race of semiaquatic humanoids. \nThey are extremely principled in alignment and behavior, but will allow \nnothing to stop their steady colonization of the various waterways. Liz­\nard men build cities consisting of buildings raised on poles directly over \nthe water. In days past, these cities contained up to 30,000 people, but \nas these prolific creatures increase in number, smaller villages of 1,000 \nto 4,000 members are appearing along the smaller tributaries, shallow \nwaters and even the occasional swamp. \nIn spite of their aggressive colonization, most lizard men will not at­\ntack anyone without a reason. They are content to let land dwellers live \nin peace, so long as they are left alone. Even boat travelers will not be \nbothered unless they antagonize or threaten the lizard men. If even a \nsingle lizard man is injured, the entire communit",
+    "raw_excerpt": "Lizard Men\n\nThe lizard men are an aggressive race of semiaquatic humanoids. They are extremely principled in alignment and behavior, but will allow nothing to stop their steady colonization of the various waterways. Lizard men build cities consisting of buildings raised on poles directly over the water. In days past, these cities contained up to 30,000 people, but as these prolific creatures increase in number, smaller villages of 1,000 to 4,000 members are appearing along the smaller tributaries, shallow waters and even the occasional swamp.\n\nIn spite of their aggressive colonization, most lizard men will not attack anyone without a reason. They are content to let land dwellers live in peace, so long as they are left alone. Even boat travelers will not be bothered unless they antagonize or threaten the lizard men. If even a single lizard man is injured, the entire community will be mobi",
     "megaverse_leak_flag": 0
   },
   {
@@ -1013,7 +1013,7 @@
     "race_type": "rcc",
     "alignment_tendency": "Any, but most are selfish or evil.",
     "attributes_json": {
-      "IQ": "206",
+      "IQ": "2D6",
       "ME": "2D6",
       "MA": "2D6",
       "PS": "4D6",
@@ -1024,28 +1024,28 @@
     },
     "hit_points_formula": "Standard (NPC: P.E.+20)",
     "sdc_formula": null,
-    "ppe_formula": "206",
-    "isp_formula": "M.A.x 10+ I 0 I.S.P.",
+    "ppe_formula": "2D6",
+    "isp_formula": "M.A.x10+10 I.S.P.",
     "natural_ar": 6,
     "horror_factor": 9,
-    "size_height": "5 to 7 feet (1.5 to 2, I m)",
+    "size_height": "5 to 7 feet (1.5 to 2.1 m)",
     "weight": "300 to 500 pounds (135 to 225 kg)",
     "lifespan": "35 years",
     "disposition": null,
     "natural_abilities_json": null,
-    "allowed_occs_note": "Any men of arms (except knight and paladin) or Priest of",
-    "summary": "Ratton Ages ago, Kirgi the Deceiver created the Ratling race to be his loyal servants. They were excellent followers and exhibited artful deceitful ness and cunning that made their god proud.",
+    "allowed_occs_note": "Any men of arms (except knight and paladin) or Priest of Kirgi.",
+    "summary": "Ratton Ages ago, Kirgi the Deceiver created the Ratling race to be his loyal servants. They were excellent followers and exhibited artful deceitfulness and cunning that made their god proud.",
     "book_code": "B13",
     "src_pdf_page": 61,
     "printed_page": 60,
     "master_page": "M-2515",
     "master_page_end": "M-2516",
-    "raw_excerpt": "Ratton \nAges ago, Kirgi the Deceiver created the Ratling race to be his loyal \nservants. They were excellent followers and exhibited artful deceitful­\nness and cunning that made their god proud. Then, during a great battle, \nhis ratling army was crushed effortlessly by his opponent. Kirgi realized \nthat his worshippers lacked the strength and endurance of fighters and \nthat sometimes trickery and subterfuge were not enough to win a battle. \nThe rat god introduced a new race of deadly and treacherous fighters \nhe called the ralton. These beastmen are larger and stronger than the \nratlings. They are a violent, uncouth people who love fighting, but pre­\nfer to maim rather than kill. They also enjoy torturing their enemies. \nRatton lack the cleverness and subtlety of their cousins so they rely on \nspeed, brute force and aggression. They are a completely separate race \nfrom the ratlings and c",
+    "raw_excerpt": "Ratton\n\nAges ago, Kirgi the Deceiver created the Ratling race to be his loyal servants. They were excellent followers and exhibited artful deceitfulness and cunning that made their god proud. Then, during a great battle, his ratling army was crushed effortlessly by his opponent. Kirgi realized that his worshippers lacked the strength and endurance of fighters and that sometimes trickery and subterfuge were not enough to win a battle.\nThe rat god introduced a new race of deadly and treacherous fighters he called the ratton. These beastmen are larger and stronger than the ratlings. They are a violent, uncouth people who love fighting, but prefer to maim rather than kill. They also enjoy torturing their enemies. Ratton lack the cleverness and subtlety of their cousins so they rely on speed, brute force and aggression. They are a completely separate race from the ratlings and cannot successf",
     "megaverse_leak_flag": 0
   },
   {
     "slug": "baalizad-r-c-c-b15",
-    "name": "Baalizad R.C.C",
+    "name": "Baalizad R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Any, but tend to be good or selfish.",
     "attributes_json": {
@@ -1070,7 +1070,7 @@
     "disposition": null,
     "natural_abilities_json": null,
     "allowed_occs_note": null,
-    "summary": "Baalizad (New!) Cyclops Spider (New!) Dragonmen Drayback (New!) Eandroth Earthshaker (New!) Giants Cyclops Gigantes Jotan Nimro Titan Gosai (New!) Gromek Lazretheg (New!) Minotaur Mologoth (New!) Quillback (New!) Quorian (New!) Rockbuzzer (New!) Sandwyrm (New!) Sloderi (New!)...",
+    "summary": "Baalizad (New!) Cyclops Spider (New!) Dragonmen Drayback (New!) Eandroth Earthshaker (New!) Giants Cyclops Gigantes Jotan Nimro Titan Gosai (New!) Gromek Lazretheg (New!) Minotaur Mologoth (New!) Quillback (New!) Quorian (New!) Rockbuzzer (New!) Sandwyrm (New!) Sloderi (New!)…",
     "book_code": "B15",
     "src_pdf_page": 27,
     "printed_page": 26,
@@ -1081,7 +1081,7 @@
   },
   {
     "slug": "eandroth-r-c-c-b15",
-    "name": "Eandroth R.C.C",
+    "name": "Eandroth R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Any, but usually anarchist or unprincipled.",
     "attributes_json": {
@@ -1117,7 +1117,7 @@
   },
   {
     "slug": "gosai-r-c-c-b15",
-    "name": "Gosai R.C.C",
+    "name": "Gosai R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Any, but usually selfish or aberrant evil.",
     "attributes_json": {
@@ -1153,7 +1153,7 @@
   },
   {
     "slug": "minotaur-r-c-c-b15",
-    "name": "Minotaur R.C.C",
+    "name": "Minotaur R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Any, but most are evil or selfish.",
     "attributes_json": {
@@ -1167,7 +1167,7 @@
       "Spd": "3D6"
     },
     "hit_points_formula": "P.E. +1D6 per level of experience.",
-    "sdc_formula": "2D4X10 plus those gained from physical skills.",
+    "sdc_formula": "2D4x10 plus those gained from physical skills.",
     "ppe_formula": "2D6",
     "isp_formula": null,
     "natural_ar": 12,
@@ -1189,7 +1189,7 @@
   },
   {
     "slug": "quorian-r-c-c-b15",
-    "name": "Quorian R.C.C",
+    "name": "Quorian R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": null,
     "attributes_json": null,
@@ -1216,7 +1216,7 @@
   },
   {
     "slug": "quarian-oneiromancer-r-c-c-b15",
-    "name": "Quarian Oneiromancer R.C.C",
+    "name": "Quarian Oneiromancer R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Animal/insect, considered selfish.",
     "attributes_json": {
@@ -1252,7 +1252,7 @@
   },
   {
     "slug": "adtaodan-minotaur-r-c-c-b15",
-    "name": "Adtaodan Minotaur R.C.C",
+    "name": "Adtaodan Minotaur R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": null,
     "attributes_json": {
@@ -1288,7 +1288,7 @@
   },
   {
     "slug": "kkairojan-minotaur-r-c-c-b15",
-    "name": "Kkairojan Minotaur R.C.C",
+    "name": "Kkairojan Minotaur R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Evil, mainly diabolic (63%), miscreant (35%), and 2% aberrant and anarchist. The overwhelming number of these fanatical, bloodthirsty monsters are evil incarnat",
     "attributes_json": {
@@ -1324,7 +1324,7 @@
   },
   {
     "slug": "minotaur-mutant-kbirojan-r-c-c-b15",
-    "name": "Minotaur Mutant; Kbirojan R.C.C",
+    "name": "Minotaur Mutant; Kbirojan R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Evil, mainly diabolic (63%), miscreant (35%), and 2% aberrant and anarchist. The overwhelming number of these fanatical, bloodthirsty monsters are evil incarnat",
     "attributes_json": {
@@ -1360,11 +1360,11 @@
   },
   {
     "slug": "gigante-warlord-r-c-c-b16",
-    "name": "Gigante Warlord R.C.C",
+    "name": "Gigante Warlord R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": null,
     "attributes_json": {
-      "PP": "15-20",
+      "PP": "24-34",
       "PE": "35-45",
       "PB": "79-89",
       "Spd": "90-00"
@@ -1387,12 +1387,12 @@
     "printed_page": 34,
     "master_page": "M-3098",
     "master_page_end": "M-3099",
-    "raw_excerpt": "Gigante Warlord R.C.C. \nGigantes have been cursed (or blessed, depending on your \nperspective) with a wildly unstable genetic structure, giving rise \nto a variety of strange mutations, making every individual radically different from the rest. While all Gigantes are like this, one \nout of every five thousand or so possesses an especially freakish \nand continually changing genetic makeup. The only thing keeping it from killing these individuals is that they are also much \nstronger and hardier than average Gigantes. So, while this extreme tendency to mutate would normally produce a hideously \ntwisted, deformed wretch doomed to an early death, it instead \nspawned a sub-race of particularly powerful Gigantes who use \ntheir powers and strength to subjugate their fellow mutants and \njust about anybody else weaker than they. These are the Gigante \nWarlords. \nUnlike the average Gigantes, which g",
+    "raw_excerpt": "Gigante Warlord R.C.C.\n\nGigantes have been cursed (or blessed, depending on your perspective) with a wildly unstable genetic structure, giving rise to a variety of strange mutations, making every individual radically different from the rest. While all Gigantes are like this, one out of every five thousand or so possesses an especially freakish and continually changing genetic makeup. The only thing keeping it from killing these individuals is that they are also much stronger and hardier than average Gigantes. So, while this extreme tendency to mutate would normally produce a hideously twisted, deformed wretch doomed to an early death, it instead spawned a sub-race of particularly powerful Gigantes who use their powers and strength to subjugate their fellow mutants and just about anybody else weaker than they. These are the Gigante Warlords.\nUnlike the average Gigantes, which grow up with",
     "megaverse_leak_flag": 0
   },
   {
     "slug": "danzi-r-c-c-b17",
-    "name": "Danzi R.C.C",
+    "name": "Danzi R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": null,
     "attributes_json": null,
@@ -1414,12 +1414,12 @@
     "printed_page": 25,
     "master_page": "M-3252",
     "master_page_end": "M-3253",
-    "raw_excerpt": "Danzi R.C.C.\nOptional Character Race and\na piece of Eastern Territory history\nBy Steve Edwards & Kevin Siembieda\nThe Danzi are one of the last surviving archaic races, dating\nback to the Age of Chaos and the war against the Old Ones.\nThey were devout followers of the ancient gods of light and\ndark and joined them in their battle against the Old Ones. The\nDanzi played an important role in the final defeat ofNetosa who\nhad claimed the Eastern Territories as his personal playground.\nDuring the final battle against Netosa, Set, not yet the lord of the\nGods of Darkness, delayed in bringing his forces to bear, and\nnearly sixty million Danzi, 99% of the population, perished at\nthe hands of the vile Old One. When Set finally arrived, the\nDanzi race was nearly decimated, but still they battled onward,\nsacrificing more lives to put an end to the Time of Chaos. It is\nsaid that only through the Danz",
+    "raw_excerpt": "Danzi R.C.C.\nOptional Character Race and\na piece of Eastern Territory history\n\nBy Steve Edwards & Kevin Siembieda\n\nThe Danzi are one of the last surviving archaic races, dating back to the Age of Chaos and the war against the Old Ones. They were devout followers of the ancient gods of light and dark and joined them in their battle against the Old Ones. The Danzi played an important role in the final defeat ofNetosa who had claimed the Eastern Territories as his personal playground. During the final battle against Netosa, Set, not yet the lord of the Gods of Darkness, delayed in bringing his forces to bear, and nearly sixty million Danzi, 99% of the population, perished at the hands of the vile Old One. When Set finally arrived, the Danzi race was nearly decimated, but still they battled onward, sacrificing more lives to put an end to the Time of Chaos. It is said that only through the Da",
     "megaverse_leak_flag": 0
   },
   {
     "slug": "kankoran-r-c-c-b19",
-    "name": "Kankoran R.C.C",
+    "name": "Kankoran R.C.C.",
     "race_type": "rcc",
     "alignment_tendency": "Any, but tend toward good and unprincipled.",
     "attributes_json": {
@@ -1465,12 +1465,13 @@
       "PS": "14+3D6",
       "PP": "8+3D6",
       "PE": "16+1D6",
-      "PB": "2+1D6"
+      "PB": "2+1D6",
+      "Spd": "10+5D6"
     },
-    "hit_points_formula": "2D4xlO plus 1D4 per level of experience as a vam-",
+    "hit_points_formula": "2D4x10 plus 1D4 per level of experience as a vampire. See Natural Abilities and limited invulnerability.",
     "sdc_formula": "2D6 +1D6 per level of experience.",
     "ppe_formula": "6D6",
-    "isp_formula": "2D6xlO and includes mind control over",
+    "isp_formula": "2D6x10 and includes mind control over other Lesser/Wild Vampires. The use of this vampire mind control does not require the expenditure of I.S.P. See the other",
     "natural_ar": null,
     "horror_factor": 12,
     "size_height": null,
@@ -1479,13 +1480,13 @@
     "disposition": null,
     "natural_abilities_json": null,
     "allowed_occs_note": null,
-    "summary": "Vampire will retain a total often skills. Two additional skills can be selected at levels three, six, nine, eleven, and fifteen.",
+    "summary": "Vampire will retain a total of ten skills. Two additional skills can be selected at levels three, six, nine, eleven, and fifteen.",
     "book_code": "B14",
     "src_pdf_page": 211,
     "printed_page": 210,
     "master_page": "M-2828",
     "master_page_end": "M-2829",
-    "raw_excerpt": "Vampire will retain a total often\nskills. Two additional skills can be selected at levels three,\nsix, nine, eleven, and fifteen. All skills start at first level pro-\nficiency and do not increase.\nWild Vampires\nWild vampires are created in one of two ways. They have ei-\nther been driven insane and into their present animalistic state\n(often from starvation) or created by a Secondary Vampire. Like\nthe Master, Secondary Vampires can also create new vampires,\nhowever, these third generation undead are frequently flawed,\none might say, mentally retarded. These misanthropes are in-\ncredibly savage and possess the meagerest of mental faculties.\nMost are crazed predators that are more animal than human.\nThey are primal forces that function on instinct rather than fore-\nthought. Their lives are consumed with stalking, killing and\nfeeding. They engage in few other activities other than torment-\nin",
+    "raw_excerpt": "Vampire will retain a total of ten skills. Two additional skills can be selected at levels three, six, nine, eleven, and fifteen. All skills start at first level proficiency and do not increase.\n\nWild Vampires\nWild vampires are created in one of two ways. They have either been driven insane and into their present animalistic state (often from starvation) or created by a Secondary Vampire. Like the Master, Secondary Vampires can also create new vampires, however, these third generation undead are frequently flawed, one might say, mentally retarded. These misanthropes are incredibly savage and possess the meagerest of mental faculties. Most are crazed predators that are more animal than human. They are primal forces that function on instinct rather than forethought. Their lives are consumed with stalking, killing and feeding. They engage in few other activities other than tormenting and hu",
     "megaverse_leak_flag": 0
   },
   {
@@ -1641,7 +1642,7 @@
     "disposition": null,
     "natural_abilities_json": null,
     "allowed_occs_note": "Not available, basically a Soldier-Warlock dual class R.C.C.",
-    "summary": "Angel-Demons can weather winters in the Hinterlands without difficulty, and are one of the few creatures who can be found outside in the dead of winter and in the worst of conditions, playing in the snow, flying about, hunting or battling Winter Storm Ice Demons or other...",
+    "summary": "Angel-Demons can weather winters in the Hinterlands without difficulty, and are one of the few creatures who can be found outside in the dead of winter and in the worst of conditions, playing in the snow, flying about, hunting or battling Winter Storm Ice Demons…",
     "book_code": "B19",
     "src_pdf_page": 91,
     "printed_page": 90,

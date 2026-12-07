@@ -46,6 +46,10 @@ MODEL_ID = "models/gemini-4-hydrogen"
 
 CLEARSCAN_BOOKS = ("B03", "B04", "B06")
 TIER3_BOOKS = ("B08", "B12", "B15", "B19", "B22")
+REMAINING14_BOOKS = (
+    "B02", "B05", "B07", "B09", "B10", "B11", "B13",
+    "B14", "B16", "B17", "B18", "B20", "B21", "B23",
+)
 
 OCR_SYSTEM_PROMPT = """You are a precision archival OCR transcriber for Palladium Fantasy RPG books.
 Transcribe EVERY word, heading, stat block, spell entry, and table on this page verbatim in clean plain text.
@@ -61,9 +65,27 @@ STRICT RULES:
 """
 
 
-def collect_target_pages(con: sqlite3.Connection) -> list[dict[str, Any]]:
+def collect_target_pages(con: sqlite3.Connection, scope: str = "priority9") -> list[dict[str, Any]]:
     fn_map = dict(con.execute("SELECT book_code, filename FROM sources").fetchall())
     targets: list[dict[str, Any]] = []
+
+    if scope == "remaining14":
+        for bcode in REMAINING14_BOOKS:
+            rows = con.execute(
+                "SELECT master_page, master_ref, src_pdf_page FROM book_pages "
+                "WHERE book_code = ? AND is_divider = 0 ORDER BY src_pdf_page",
+                (bcode,),
+            ).fetchall()
+            for mp, mref, src_p in rows:
+                targets.append({
+                    "master_page": int(mp),
+                    "master_ref": str(mref),
+                    "book_code": bcode,
+                    "src_pdf_page": int(src_p),
+                    "filename": fn_map[bcode],
+                    "dpi": 200,
+                })
+        return targets
 
     # 1. B01 fallback pages
     if FALLBACK_FILE.exists():
@@ -97,6 +119,109 @@ def collect_target_pages(con: sqlite3.Connection) -> list[dict[str, Any]]:
             })
 
     return targets
+
+
+def build_and_submit_pipelined(
+    client: genai.Client,
+    targets: list[dict[str, Any]],
+    shard_size: int,
+    prefix: str = "shard",
+    jpg_quality: int = 82,
+) -> list[dict[str, Any]]:
+    SHARDS_DIR.mkdir(parents=True, exist_ok=True)
+    PAGES_DIR.mkdir(parents=True, exist_ok=True)
+
+    pending = [t for t in targets if not (PAGES_DIR / f"{t['master_ref']}.json").exists()]
+    print(f"Targets total={len(targets)}, already_cached={len(targets) - len(pending)}, pending={len(pending)}")
+    if not pending:
+        return []
+
+    jobs: list[dict[str, Any]] = []
+    if JOBS_FILE.exists():
+        jobs = json.loads(JOBS_FILE.read_text(encoding="utf-8"))
+
+    open_docs: dict[str, pymupdf.Document] = {}
+    try:
+        for s_idx in range(0, len(pending), shard_size):
+            chunk = pending[s_idx : s_idx + shard_size]
+            shard_num = (s_idx // shard_size) + 1
+            shard_path = SHARDS_DIR / f"{prefix}_{shard_num:02d}.jsonl"
+            t0 = time.time()
+            with shard_path.open("w", encoding="utf-8") as fh:
+                for t in chunk:
+                    fn = t["filename"]
+                    if fn not in open_docs:
+                        if len(open_docs) >= 2:
+                            old_k = next(iter(open_docs))
+                            open_docs.pop(old_k).close()
+                        open_docs[fn] = pymupdf.open(SOURCES_DIR / fn)
+                    doc = open_docs[fn]
+                    sp = doc[t["src_pdf_page"] - 1]
+                    if sp.rotation != 0:
+                        sp.remove_rotation()
+                    pix = sp.get_pixmap(dpi=t["dpi"], colorspace=pymupdf.csGRAY)
+                    jpg_bytes = pix.tobytes("jpeg", jpg_quality=jpg_quality)
+                    b64 = base64.b64encode(jpg_bytes).decode("ascii")
+
+                    req_obj = {
+                        "key": t["master_ref"],
+                        "request": {
+                            "system_instruction": {
+                                "parts": [{"text": OCR_SYSTEM_PROMPT}]
+                            },
+                            "contents": [
+                                {
+                                    "role": "user",
+                                    "parts": [
+                                        {
+                                            "inline_data": {
+                                                "mime_type": "image/jpeg",
+                                                "data": b64,
+                                            }
+                                        },
+                                        {
+                                            "text": "Transcribe this Palladium Fantasy RPG page verbatim in plain text."
+                                        },
+                                    ],
+                                }
+                            ],
+                            "generation_config": {
+                                "temperature": 0.0,
+                                "max_output_tokens": 4096,
+                                "thinking_config": {"thinking_budget": 0},
+                            },
+                        },
+                    }
+                    fh.write(json.dumps(req_obj, separators=(",", ":")) + "\n")
+            mb = shard_path.stat().st_size / (1024 * 1024)
+            print(f"Built {shard_path.name}: {len(chunk)} pages, {mb:.1f} MB in {time.time()-t0:.1f}s")
+
+            # Submit immediately so server-side batch starts while next shard renders
+            print(f"  Uploading {shard_path.name} ({mb:.1f} MB) ...")
+            uploaded = client.files.upload(file=str(shard_path), config={"mime_type": "jsonl"})
+            display = f"pfrpg-reocr-{shard_path.stem}-{int(time.time())}"
+            batch_job = client.batches.create(
+                model=MODEL_ID,
+                src=uploaded.name,
+                config={"display_name": display},
+            )
+            rec = {
+                "shard": shard_path.name,
+                "file_name": uploaded.name,
+                "job_name": batch_job.name,
+                "display_name": display,
+                "state": str(batch_job.state),
+                "submitted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "downloaded": False,
+            }
+            jobs.append(rec)
+            JOBS_FILE.write_text(json.dumps(jobs, indent=2), encoding="utf-8")
+            print(f"  Submitted {batch_job.name} (state={batch_job.state})")
+    finally:
+        for d in open_docs.values():
+            d.close()
+
+    return jobs
 
 
 def build_jsonl_shards(targets: list[dict[str, Any]], shard_size: int) -> list[Path]:
@@ -366,6 +491,7 @@ def main() -> None:
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--shard-size", type=int, default=180)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--scope", choices=("priority9", "remaining14"), default="priority9")
     args = ap.parse_args()
 
     con = sqlite3.connect(DB_PATH)
@@ -373,12 +499,11 @@ def main() -> None:
     client = genai.Client()
 
     if args.submit:
-        targets = collect_target_pages(con)
+        targets = collect_target_pages(con, scope=args.scope)
         if args.limit > 0:
             targets = targets[: args.limit]
-        shards = build_jsonl_shards(targets, shard_size=args.shard_size)
-        if shards:
-            submit_shards(client, shards)
+        prefix = "shard_w2" if args.scope == "remaining14" else "shard"
+        build_and_submit_pipelined(client, targets, shard_size=args.shard_size, prefix=prefix)
 
     if args.poll:
         poll_and_download(client, wait=args.wait)
