@@ -83,6 +83,18 @@ function parseOptionalInt(raw: string | null): number | undefined {
   return Number.parseInt(raw.trim(), 10);
 }
 
+function parseOptionalFloat(raw: string | null): number | undefined {
+  if (raw === null || raw.trim() === '') return undefined;
+  if (!/^-?\d+(?:\.\d+)?$/.test(raw.trim())) {
+    throw new StoreError(400, 'INVALID_NUMBER', 'Coordinate query parameter must be a finite number.');
+  }
+  const n = Number.parseFloat(raw.trim());
+  if (!Number.isFinite(n)) {
+    throw new StoreError(400, 'INVALID_NUMBER', 'Coordinate query parameter must be a finite number.');
+  }
+  return n;
+}
+
 function parseBoolFlag(params: URLSearchParams, ...keys: string[]): boolean {
   for (const key of keys) {
     const val = params.get(key);
@@ -355,6 +367,36 @@ function handleApiRoute(
     }
     const payload = JSON.parse(fs.readFileSync(visualPagesPath, 'utf-8'));
     sendJson(res, 200, payload, headOnly);
+    return;
+  }
+
+  if (resource === 'maps' && parts.length === 3) {
+    const atlas = store.getWorldAtlas({
+      x: parseOptionalFloat(qp.get('x')),
+      y: parseOptionalFloat(qp.get('y')),
+      tol: parseOptionalFloat(qp.get('tol')),
+      minX: parseOptionalFloat(qp.get('min_x')),
+      minY: parseOptionalFloat(qp.get('min_y')),
+      maxX: parseOptionalFloat(qp.get('max_x')),
+      maxY: parseOptionalFloat(qp.get('max_y')),
+      region: qp.get('region') ?? undefined,
+      scaleTier: qp.get('scale_tier') ?? undefined,
+      book: qp.get('book') ?? undefined,
+      edition: qp.get('edition') ?? undefined,
+      q: qp.get('q') ?? undefined,
+    });
+    sendJson(res, 200, atlas, headOnly);
+    return;
+  }
+
+  if (resource === 'maps' && parts.length === 4) {
+    const slug = decodeSegment(parts[3]);
+    const found = store.getWorldMapBySlug(slug);
+    if (!found) {
+      sendJson(res, 404, { error: 'Map not found', code: 'NOT_FOUND' }, headOnly);
+      return;
+    }
+    sendJson(res, 200, found, headOnly);
     return;
   }
 

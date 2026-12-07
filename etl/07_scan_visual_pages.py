@@ -36,14 +36,21 @@ REPORT_OUT = PROJECT_ROOT / "reports" / "visual_pages_catalog.md"
 
 MAP_RE = re.compile(
     r"\b(?:map of|world map|regional map|city map|island map|kingdom map|continental map|"
-    r"floor\s*plan|dungeon\s*map|castle\s*map|scale\s+in\s+(?:miles|yards|feet)|"
+    r"floor\s*plan|dungeon\s*map|castle\s*map|area\s*map|village\s*map|town\s*map|"
+    r"scale\s+in\s+(?:miles|yards|feet)|"
     r"\d+\s+miles\s+per\s+inch|compass\s+rose|key\s+to\s+(?:the\s+)?map|trade\s+routes\s+map|"
     r"stronghold\s+level\s+(?:one|two|three|\d)|lower\s+mine-?shafts|south-?end\s+of\s+the\s+complex|"
-    r"caravan\s+rest\s+area|0(?:\s+\d+){2,6}\s+(?:km|miles|feet))\b",
+    r"caravan\s+rest\s+area|0(?:\s+\d+){2,6}\s+(?:km|miles|feet)|"
+    r"0\s+feet[\s\S]{0,60}\d[\d,]*\s+feet|steve\s+edwards[\s\S]{0,60}north|"
+    r"tombs\s+of\s+gersidi\s*-\s*(?:ground|first|second|third)\s+level|"
+    r"village\s+square[\s\S]{0,40}\b\d+\b|grand\s+valley[\s\S]{0,80}orgod's\s+backbone|"
+    r"populated\s+areas[\s\S]{0,80}humans\s+75%|bizantium\s+islands[\s\S]{0,80}scale\s+in\s+miles|"
+    r"edge\s+of\s+the\s+world[\s\S]{0,120}great\s+ice\s+shelf)\b",
     re.IGNORECASE,
 )
 MAP_SCALE_BAR_RE = re.compile(
-    r"\b(?:scale\s+in\s+(?:miles|yards|feet)|0(?:\s+\d+){2,6}\s+(?:km|miles|feet))\b",
+    r"\b(?:scale\s+in\s+(?:miles|yards|feet)|0(?:\s+\d+){2,6}\s+(?:km|miles|feet)|"
+    r"0\s+feet[\s\S]{0,60}\d[\d,]*\s+feet)\b",
     re.IGNORECASE,
 )
 MAP_TITLE_RE = re.compile(r"\bmaps?\b|\bfloor\s*plans?\b|\blayout\b", re.IGNORECASE)
@@ -198,12 +205,18 @@ def classify_visual_page(
     if is_front_toc and not is_color:
         return None, ""
 
-    # 6. Maps & Floor Plans
+    # 6. Maps & Floor Plans (including half-page embedded maps with explicit scale bars on prose pages)
     has_map_cue = bool(MAP_RE.search(combined) or MAP_TITLE_RE.search(toc_str))
-    has_toc_map_with_scale = bool(MAP_TITLE_RE.search(toc_str) and MAP_SCALE_BAR_RE.search(text))
+    has_scale_bar_embedded = bool(MAP_SCALE_BAR_RE.search(text) and word_count < 1400)
+    has_numbered_city_key = bool(
+        word_count < 90
+        and re.search(r"\bNorth\b", text)
+        and len(re.findall(r"(?m)^\s*\d{1,2}[a-d]?\s*$", text)) >= 10
+    )
     if (
-        (has_map_cue and (word_count < 360 or is_color or heavy_blocks >= 6 or metrics["is_landscape"]))
-        or has_toc_map_with_scale
+        (has_map_cue and (word_count < 520 or is_color or heavy_blocks >= 6 or metrics["is_landscape"]))
+        or has_scale_bar_embedded
+        or has_numbered_city_key
     ):
         return "map", caption or "Map / Floor Plan"
 
@@ -336,9 +349,9 @@ def scan_compendium(db_path: Path = DB_PATH, dpi: int = 36) -> dict[str, Any]:
 def write_markdown_report(result: dict[str, Any], out_path: Path = REPORT_OUT) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     lines: list[str] = [
-        "# Palladium Fantasy 23-Book Visual Pages & Plates Catalog",
+        f"# Palladium Fantasy {result['scanned_books']}-Book Visual Pages & Plates Catalog",
         "",
-        f"- **Books scanned:** {result['scanned_books']} (`B01`–`B23`)",
+        f"- **Books scanned:** {result['scanned_books']} (`B01`–`B{result['scanned_books']:02d}`)",
         f"- **Content pages scanned:** {result['scanned_pages']:,}",
         f"- **Visual pages identified:** {result['visual_pages_total']:,}",
         f"- **Scan time:** {result['elapsed_seconds']}s (36 DPI raster + text/TOC classification)",

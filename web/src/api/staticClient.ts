@@ -17,6 +17,7 @@ import type {
   WikiInconsistency,
   WikiNetworkPayload,
   WikiNetworkStatus,
+  WorldAtlasPayload,
 } from '../types/compendium';
 
 type RectificationRecord = NonNullable<CompendiumEntity['rectifications']>[number];
@@ -80,6 +81,7 @@ let manifestPromise: Promise<StaticManifest> | null = null;
 let searchIndexPromise: Promise<StaticSearchEntry[]> | null = null;
 let visualPagesPromise: Promise<VisualPagesCatalog> | null = null;
 let wikiNetworkPromise: Promise<WikiNetworkPayload> | null = null;
+let worldAtlasPromise: Promise<WorldAtlasPayload> | null = null;
 const entityCache = new Map<EntityType, Promise<CompendiumEntity[]>>();
 
 async function loadJson<T>(path: string): Promise<T> {
@@ -642,7 +644,7 @@ export async function staticFetchPage(masterRef: string | number, signal?: Abort
       ? `Location: Source PDF p. ${srcPdfPage}${printedPage !== null ? ` · Printed Book p. ${printedPage}` : ''}`
       : 'Location: Compendium Index / Front Matter',
     '',
-    'Full verbatim OCR book-page text (4,426 pages) is omitted from the public GitHub Pages',
+    `Full verbatim OCR book-page text (${manifest.stats.book_pages.toLocaleString()} pages) is omitted from the public GitHub Pages`,
     'build to respect Palladium Books copyright. To read full verbatim pages locally, run:',
     '  npm start   (from the palladium-fantasy-db repository)',
   ];
@@ -739,4 +741,14 @@ export async function staticFetchWikiInconsistencies(
     }
     return true;
   });
+}
+
+export async function staticFetchWorldAtlas(_signal?: AbortSignal): Promise<WorldAtlasPayload> {
+  if (!worldAtlasPromise) {
+    worldAtlasPromise = loadJson<WorldAtlasPayload>('world_maps.json').catch((err) => {
+      worldAtlasPromise = null;
+      throw err;
+    });
+  }
+  return worldAtlasPromise;
 }

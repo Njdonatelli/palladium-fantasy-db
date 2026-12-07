@@ -13,6 +13,7 @@ import type {
   WikiInconsistency,
   WikiNetworkPayload,
   WikiNetworkStatus,
+  WorldAtlasPayload,
 } from '../types/compendium';
 
 import {
@@ -28,6 +29,7 @@ import {
   staticFetchWikiInconsistencies,
   staticFetchWikiNetwork,
   staticFetchWikiStatus,
+  staticFetchWorldAtlas,
 } from './staticClient';
 
 const API_BASE = '/api/v1';
@@ -90,6 +92,7 @@ export async function fetchStats(signal?: AbortSignal): Promise<DashboardStats> 
     megaverse_leaks: getNum(raw, 'megaverse_leaks', 'quarantined_pages', 'leak_count'),
     rules_issues: getNum(raw, 'rules_issues', 'issues', 'issue_count'),
     rectifications: getNum(raw, 'rectifications', 'rectification_count'),
+    world_maps: typeof raw.world_maps === 'number' ? raw.world_maps : undefined,
     wiki_links: typeof raw.wiki_links === 'number' ? raw.wiki_links : undefined,
     wiki_inconsistencies: typeof raw.wiki_inconsistencies === 'number' ? raw.wiki_inconsistencies : undefined,
     wiki_version: typeof raw.wiki_version === 'string' ? raw.wiki_version : undefined,
@@ -360,6 +363,11 @@ export async function fetchWikiInconsistencies(
     signal,
   );
   return Array.isArray(raw) ? raw : raw.items ?? [];
+}
+
+export async function fetchWorldAtlas(signal?: AbortSignal): Promise<WorldAtlasPayload> {
+  if (IS_STATIC) return staticFetchWorldAtlas(signal);
+  return fetchJson<WorldAtlasPayload>(`${API_BASE}/maps`, signal);
 }
 
 export const IS_STATIC_BUILD = IS_STATIC;

@@ -37,10 +37,106 @@ export interface DashboardStats {
   megaverse_leaks: number;
   rules_issues: number;
   rectifications: number;
+  world_maps?: number;
   wiki_links?: number;
   wiki_inconsistencies?: number;
   wiki_version?: string;
   counts: Record<EntityType, number>;
+}
+
+export interface WorldRegionRecord {
+  slug: string;
+  name: string;
+  region_kind: string;
+  parent_slug: string | null;
+  min_x_mi: number;
+  min_y_mi: number;
+  max_x_mi: number;
+  max_y_mi: number;
+  center_x_mi: number;
+  center_y_mi: number;
+  biome: string;
+  scale_note: string | null;
+  summary: string;
+  polygon: Array<[number, number]>;
+  color_hex: string;
+  sort_order: number;
+}
+
+export interface WorldMapLocationLink {
+  slug: string;
+  name: string;
+  location_type: string;
+  match_kind: string;
+}
+
+export interface WorldMapRecord {
+  id: number;
+  slug: string;
+  title: string;
+  book_code: string;
+  book_short_title: string;
+  book_title: string;
+  master_page: number;
+  master_ref: string;
+  src_pdf_page: number;
+  printed_page: number | null;
+  edition: string;
+  scale_tier: string;
+  map_style: string;
+  printed_scale_text: string | null;
+  is_color: boolean;
+  is_landscape: boolean;
+  region_slug: string;
+  region_name: string;
+  min_x_mi: number;
+  min_y_mi: number;
+  max_x_mi: number;
+  max_y_mi: number;
+  center_x_mi: number;
+  center_y_mi: number;
+  coord_confidence: string;
+  quad_code: string;
+  notes: string | null;
+  raw_excerpt: string;
+  locations: WorldMapLocationLink[];
+}
+
+export interface WorldAtlasPayload {
+  datum: {
+    code: string;
+    name: string;
+    miles_per_degree: number;
+    quad_size_deg: number;
+    quad_size_mi: number;
+    world_bounds_mi: { min_x_mi: number; min_y_mi: number; max_x_mi: number; max_y_mi: number };
+    origin_note: string;
+  };
+  summary: {
+    regions_total: number;
+    maps_total: number;
+    books_with_maps: number;
+    location_links_total: number;
+    by_scale_tier: Record<string, number>;
+    by_book: Record<string, number>;
+  };
+  regions: WorldRegionRecord[];
+  maps: WorldMapRecord[];
+}
+
+export interface WorldMapsQueryOptions {
+  x?: number;
+  y?: number;
+  tol?: number;
+  minX?: number;
+  minY?: number;
+  maxX?: number;
+  maxY?: number;
+  region?: string;
+  scaleTier?: string;
+  book?: string;
+  edition?: string;
+  q?: string;
 }
 
 export interface WikiSubjectGroupRecord {
@@ -773,6 +869,9 @@ export class CompendiumStore {
     }
 
     const wikiStatus = this.getWikiStatus();
+    const hasMaps = Boolean(
+      this.db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='world_maps'").get(),
+    );
     return {
       sources: scalar('SELECT COUNT(*) AS c FROM sources'),
       book_pages: scalar('SELECT COUNT(*) AS c FROM book_pages'),
@@ -780,6 +879,7 @@ export class CompendiumStore {
       megaverse_leaks: scalar('SELECT COUNT(*) AS c FROM book_pages WHERE megaverse_leak_flag = 1'),
       rules_issues: scalar('SELECT COUNT(*) AS c FROM rules_issues'),
       rectifications: scalar('SELECT COUNT(*) AS c FROM rectifications WHERE is_active = 1'),
+      world_maps: hasMaps ? scalar('SELECT COUNT(*) AS c FROM world_maps') : 0,
       wiki_links: wikiStatus.edge_count,
       wiki_inconsistencies: wikiStatus.inconsistency_count,
       wiki_version: wikiStatus.version_hash,
@@ -1895,6 +1995,332 @@ export class CompendiumStore {
       review_note: String(r.review_note),
       related_issue_code: r.related_issue_code === null ? null : String(r.related_issue_code),
     }));
+  }
+
+  /** Query aggregated world regions & maps with optional USGS-style point/bbox/filter parameters. */
+  getWorldAtlas(options: WorldMapsQueryOptions = {}): WorldAtlasPayload {
+    const datum = {
+      code: 'PCRS-1',
+      name: 'Tristine Meridian & Parallel Grid',
+      miles_per_degree: 60,
+      quad_size_deg: 5,
+      quad_size_mi: 300,
+      world_bounds_mi: { min_x_mi: -1800, min_y_mi: -1800, max_x_mi: 1800, max_y_mi: 2400 },
+      origin_note: "0°00'N, 0°00'E (0 mi E, 0 mi N) at the Lopan–Scarlet Sea Axis; 1 arcminute = 1 Palladium Mile.",
+    };
+    const hasMaps = Boolean(
+      this.db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='world_maps'").get(),
+    );
+    if (!hasMaps) {
+      return {
+        datum,
+        summary: {
+          regions_total: 0,
+          maps_total: 0,
+          books_with_maps: 0,
+          location_links_total: 0,
+          by_scale_tier: {},
+          by_book: {},
+        },
+        regions: [],
+        maps: [],
+      };
+    }
+
+    const allowedTiers = new Set([
+      'world',
+      'regional',
+      'local_area',
+      'city_town',
+      'dungeon_interior',
+      'extradimensional',
+    ]);
+    if (options.scaleTier && !allowedTiers.has(options.scaleTier)) {
+      throw new StoreError(400, 'INVALID_SCALE_TIER', `Invalid map scale_tier '${options.scaleTier}'.`);
+    }
+    const edition = normalizeEdition(options.edition);
+    const bookCode = normalizeBookCode(options.book);
+
+    const regionRows = this.db
+      .prepare('SELECT * FROM world_regions ORDER BY sort_order ASC, name ASC')
+      .all() as Array<Record<string, unknown>>;
+
+    const regions: WorldRegionRecord[] = regionRows.map((r) => {
+      let poly: Array<[number, number]> = [];
+      if (typeof r.polygon_json === 'string') {
+        try {
+          const parsed = JSON.parse(r.polygon_json);
+          if (Array.isArray(parsed)) poly = parsed as Array<[number, number]>;
+        } catch {
+          poly = [];
+        }
+      }
+      return {
+        slug: String(r.slug),
+        name: String(r.name),
+        region_kind: String(r.region_kind),
+        parent_slug: r.parent_slug === null ? null : String(r.parent_slug),
+        min_x_mi: Number(r.min_x_mi),
+        min_y_mi: Number(r.min_y_mi),
+        max_x_mi: Number(r.max_x_mi),
+        max_y_mi: Number(r.max_y_mi),
+        center_x_mi: Number(r.center_x_mi),
+        center_y_mi: Number(r.center_y_mi),
+        biome: String(r.biome),
+        scale_note: r.scale_note === null ? null : String(r.scale_note),
+        summary: String(r.summary),
+        polygon: poly,
+        color_hex: String(r.color_hex),
+        sort_order: Number(r.sort_order),
+      };
+    });
+
+    const whereParts: string[] = [];
+    const params: Array<string | number> = [];
+
+    const edPred = editionPredicate(edition, 'm');
+    if (edPred.sql) {
+      whereParts.push(edPred.sql);
+      params.push(...edPred.params);
+    }
+    if (bookCode) {
+      whereParts.push('m.book_code = ?');
+      params.push(bookCode);
+    }
+    if (options.scaleTier) {
+      whereParts.push('m.scale_tier = ?');
+      params.push(options.scaleTier);
+    }
+    if (options.region && options.region.trim()) {
+      whereParts.push('m.region_slug = ?');
+      params.push(options.region.trim());
+    }
+    if (options.q && options.q.trim()) {
+      const pat = `%${options.q.trim().slice(0, 120).replace(/[%_\\]/g, '\\$&')}%`;
+      whereParts.push(
+        "(m.title LIKE ? ESCAPE '\\' OR m.raw_excerpt LIKE ? ESCAPE '\\' OR r.name LIKE ? ESCAPE '\\' OR m.quad_code LIKE ? ESCAPE '\\')",
+      );
+      params.push(pat, pat, pat, pat);
+    }
+
+    const hasPoint = options.x !== undefined || options.y !== undefined;
+    if (hasPoint) {
+      if (options.x === undefined || options.y === undefined || !Number.isFinite(options.x) || !Number.isFinite(options.y)) {
+        throw new StoreError(400, 'INVALID_COORDS', 'Point query requires finite numeric x and y coordinates.');
+      }
+      const tol = Math.max(0, Math.min(250, options.tol ?? 25));
+      whereParts.push("m.scale_tier != 'extradimensional'");
+      whereParts.push(
+        `((? BETWEEN m.min_x_mi AND m.max_x_mi AND ? BETWEEN m.min_y_mi AND m.max_y_mi)
+          OR (m.scale_tier IN ('dungeon_interior', 'city_town', 'local_area')
+              AND ? BETWEEN (m.min_x_mi - ?) AND (m.max_x_mi + ?)
+              AND ? BETWEEN (m.min_y_mi - ?) AND (m.max_y_mi + ?)))`,
+      );
+      params.push(options.x, options.y, options.x, tol, tol, options.y, tol, tol);
+    }
+
+    const hasBox =
+      options.minX !== undefined ||
+      options.minY !== undefined ||
+      options.maxX !== undefined ||
+      options.maxY !== undefined;
+    if (hasBox) {
+      if (
+        options.minX === undefined ||
+        options.minY === undefined ||
+        options.maxX === undefined ||
+        options.maxY === undefined ||
+        !Number.isFinite(options.minX) ||
+        !Number.isFinite(options.minY) ||
+        !Number.isFinite(options.maxX) ||
+        !Number.isFinite(options.maxY)
+      ) {
+        throw new StoreError(400, 'INVALID_BBOX', 'Area query requires finite min_x, min_y, max_x, and max_y.');
+      }
+      const x0 = Math.min(options.minX, options.maxX);
+      const x1 = Math.max(options.minX, options.maxX);
+      const y0 = Math.min(options.minY, options.maxY);
+      const y1 = Math.max(options.minY, options.maxY);
+      whereParts.push("m.scale_tier != 'extradimensional'");
+      whereParts.push('m.min_x_mi <= ? AND m.max_x_mi >= ? AND m.min_y_mi <= ? AND m.max_y_mi >= ?');
+      params.push(x1, x0, y1, y0);
+    }
+
+    const whereSql = whereParts.length > 0 ? `WHERE ${whereParts.join(' AND ')}` : '';
+    const orderSql =
+      hasPoint || hasBox
+        ? `ORDER BY CASE m.scale_tier
+             WHEN 'dungeon_interior' THEN 1
+             WHEN 'city_town' THEN 2
+             WHEN 'local_area' THEN 3
+             WHEN 'regional' THEN 4
+             WHEN 'world' THEN 5
+             ELSE 6
+           END ASC,
+           ((m.max_x_mi - m.min_x_mi) * (m.max_y_mi - m.min_y_mi)) ASC,
+           m.title ASC,
+           m.slug ASC`
+        : 'ORDER BY m.master_page ASC, m.slug ASC';
+    const mapRows = this.db
+      .prepare(
+        `SELECT m.*, s.short_title AS book_short_title, s.title AS book_title, r.name AS region_name
+         FROM world_maps m
+         JOIN sources s ON s.book_code = m.book_code
+         JOIN world_regions r ON r.slug = m.region_slug
+         ${whereSql}
+         ${orderSql}`,
+      )
+      .all(...params) as Array<Record<string, unknown>>;
+
+    const linkRows = this.db
+      .prepare(
+        `SELECT wml.map_slug, wml.location_slug AS slug, wml.match_kind, l.name, l.location_type
+         FROM world_map_locations wml
+         JOIN locations l ON l.slug = wml.location_slug
+         ORDER BY CASE wml.match_kind WHEN 'primary_subject' THEN 0 WHEN 'depicted' THEN 1 ELSE 2 END, l.name ASC`,
+      )
+      .all() as Array<Record<string, unknown>>;
+
+    const linksByMap = new Map<string, WorldMapLocationLink[]>();
+    for (const lr of linkRows) {
+      const ms = String(lr.map_slug);
+      const list = linksByMap.get(ms) ?? [];
+      list.push({
+        slug: String(lr.slug),
+        name: String(lr.name),
+        location_type: String(lr.location_type),
+        match_kind: String(lr.match_kind),
+      });
+      linksByMap.set(ms, list);
+    }
+
+    const byTier: Record<string, number> = {};
+    const byBook: Record<string, number> = {};
+    let totalLinks = 0;
+
+    const maps: WorldMapRecord[] = mapRows.map((m) => {
+      const slug = String(m.slug);
+      const tier = String(m.scale_tier);
+      const bc = String(m.book_code);
+      const locs = linksByMap.get(slug) ?? [];
+      byTier[tier] = (byTier[tier] ?? 0) + 1;
+      byBook[bc] = (byBook[bc] ?? 0) + 1;
+      totalLinks += locs.length;
+      return {
+        id: Number(m.id),
+        slug,
+        title: String(m.title),
+        book_code: bc,
+        book_short_title: String(m.book_short_title),
+        book_title: String(m.book_title),
+        master_page: Number(m.master_page),
+        master_ref: String(m.master_ref),
+        src_pdf_page: Number(m.src_pdf_page),
+        printed_page: m.printed_page === null ? null : Number(m.printed_page),
+        edition: String(m.edition),
+        scale_tier: tier,
+        map_style: String(m.map_style),
+        printed_scale_text: m.printed_scale_text === null ? null : String(m.printed_scale_text),
+        is_color: Number(m.is_color) === 1,
+        is_landscape: Number(m.is_landscape) === 1,
+        region_slug: String(m.region_slug),
+        region_name: String(m.region_name),
+        min_x_mi: Number(m.min_x_mi),
+        min_y_mi: Number(m.min_y_mi),
+        max_x_mi: Number(m.max_x_mi),
+        max_y_mi: Number(m.max_y_mi),
+        center_x_mi: Number(m.center_x_mi),
+        center_y_mi: Number(m.center_y_mi),
+        coord_confidence: String(m.coord_confidence),
+        quad_code: String(m.quad_code),
+        notes: m.notes === null ? null : String(m.notes),
+        raw_excerpt: String(m.raw_excerpt),
+        locations: locs,
+      };
+    });
+
+    return {
+      datum,
+      summary: {
+        regions_total: regions.length,
+        maps_total: maps.length,
+        books_with_maps: Object.keys(byBook).length,
+        location_links_total: totalLinks,
+        by_scale_tier: byTier,
+        by_book: byBook,
+      },
+      regions,
+      maps,
+    };
+  }
+
+  getWorldMapBySlug(slug: string): WorldMapRecord | null {
+    const clean = slug.trim();
+    if (!clean || clean.length > 160) {
+      throw new StoreError(400, 'INVALID_SLUG', 'Invalid map slug.');
+    }
+    const hasMaps = Boolean(
+      this.db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='world_maps'").get(),
+    );
+    if (!hasMaps) return null;
+
+    const m = this.db
+      .prepare(
+        `SELECT m.*, s.short_title AS book_short_title, s.title AS book_title, r.name AS region_name
+         FROM world_maps m
+         JOIN sources s ON s.book_code = m.book_code
+         JOIN world_regions r ON r.slug = m.region_slug
+         WHERE m.slug = ?`,
+      )
+      .get(clean) as Record<string, unknown> | undefined;
+    if (!m) return null;
+
+    const linkRows = this.db
+      .prepare(
+        `SELECT wml.location_slug AS slug, wml.match_kind, l.name, l.location_type
+         FROM world_map_locations wml
+         JOIN locations l ON l.slug = wml.location_slug
+         WHERE wml.map_slug = ?
+         ORDER BY CASE wml.match_kind WHEN 'primary_subject' THEN 0 WHEN 'depicted' THEN 1 ELSE 2 END, l.name ASC`,
+      )
+      .all(clean) as Array<Record<string, unknown>>;
+
+    return {
+      id: Number(m.id),
+      slug: String(m.slug),
+      title: String(m.title),
+      book_code: String(m.book_code),
+      book_short_title: String(m.book_short_title),
+      book_title: String(m.book_title),
+      master_page: Number(m.master_page),
+      master_ref: String(m.master_ref),
+      src_pdf_page: Number(m.src_pdf_page),
+      printed_page: m.printed_page === null ? null : Number(m.printed_page),
+      edition: String(m.edition),
+      scale_tier: String(m.scale_tier),
+      map_style: String(m.map_style),
+      printed_scale_text: m.printed_scale_text === null ? null : String(m.printed_scale_text),
+      is_color: Number(m.is_color) === 1,
+      is_landscape: Number(m.is_landscape) === 1,
+      region_slug: String(m.region_slug),
+      region_name: String(m.region_name),
+      min_x_mi: Number(m.min_x_mi),
+      min_y_mi: Number(m.min_y_mi),
+      max_x_mi: Number(m.max_x_mi),
+      max_y_mi: Number(m.max_y_mi),
+      center_x_mi: Number(m.center_x_mi),
+      center_y_mi: Number(m.center_y_mi),
+      coord_confidence: String(m.coord_confidence),
+      quad_code: String(m.quad_code),
+      notes: m.notes === null ? null : String(m.notes),
+      raw_excerpt: String(m.raw_excerpt),
+      locations: linkRows.map((lr) => ({
+        slug: String(lr.slug),
+        name: String(lr.name),
+        location_type: String(lr.location_type),
+        match_kind: String(lr.match_kind),
+      })),
+    };
   }
 
   private resolveTargetNames(targets: Array<{ type: string; slug: string }>): Map<string, string> {

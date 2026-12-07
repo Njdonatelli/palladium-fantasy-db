@@ -7,6 +7,7 @@ import {
   Compass,
   Crown,
   Flame,
+  Globe,
   LayoutDashboard,
   Map,
   Menu,
@@ -74,6 +75,8 @@ function NavIcon({ id }: { id: AppViewId }) {
       return <Scale {...props} />;
     case 'network':
       return <Network {...props} />;
+    case 'atlas':
+      return <Globe {...props} />;
   }
 }
 
@@ -100,6 +103,7 @@ export function AppShell({
     if (!stats || !key) return null;
     if (key === 'issues') return stats.rules_issues;
     if (key === 'wiki_links') return typeof stats.wiki_links === 'number' ? stats.wiki_links : null;
+    if (key === 'world_maps') return typeof stats.world_maps === 'number' ? stats.world_maps : null;
     return stats.counts[key as keyof DashboardStats['counts']] ?? null;
   };
 

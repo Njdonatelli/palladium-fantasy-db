@@ -8,6 +8,7 @@ import { OmnibarModal } from './components/OmnibarModal';
 import { PageDrawer } from './components/PageDrawer';
 import { RulesIssuesView } from './components/RulesIssuesView';
 import { WikiNetworkView } from './components/WikiNetworkView';
+import { WorldAtlasView } from './components/WorldAtlasView';
 import type {
   AppViewId,
   CompendiumEntity,
@@ -350,10 +351,22 @@ export function App() {
           />
         )}
 
+        {activeView === 'atlas' && (
+          <WorldAtlasView
+            edition={edition}
+            initialFocusSlug={selectedSlug}
+            onSelectSlug={handleSelectSlug}
+            onNavigateEntity={handleNavigateEntity}
+            onOpenPage={setPageDrawerTarget}
+            onActiveLabelChange={handleActiveLabelChange}
+          />
+        )}
+
         {activeView !== 'dashboard' &&
           activeView !== 'rules' &&
           activeView !== 'issues' &&
-          activeView !== 'network' && (
+          activeView !== 'network' &&
+          activeView !== 'atlas' && (
           <EntityCodexView
             key={activeView}
             entityType={activeView}

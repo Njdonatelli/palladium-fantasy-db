@@ -259,6 +259,32 @@ VERIFIED_ENTITY_FIELD_FIXES: dict[tuple[str, str, str], str] = {
         "Axe, battle | no | 0.8 m / 2.75 ft | 2 kg / 4.6 lb | 3D6 | 40 gp"
     ),
     (
+        "spells",
+        "healing-waters-b25",
+        "description",
+    ): (
+        "Instantly changes a three foot (0.9 m) radius of water, per level of experience, "
+        "into a warm bath water which soothes all aches, pains, and burns, and heals 1D6 "
+        "points of damage per minute. Once the healing effect dissipates, the water returns to normal."
+    ),
+    (
+        "spells",
+        "mystic-seahorse-b25",
+        "description",
+    ): (
+        "The spell creates a giant, magical seahorse that as many as three human-sized riders "
+        "mount like a horse, while another 2-6 can find handholds along the tail to hold onto "
+        "and be pulled along at a speed of 20 mph (32 km) or slower. Likewise, a net of fish "
+        "or net of additional people, or salvage can be carried or pulled along by the seahorse's "
+        "prehensile tail (can carry one ton or pull three tons). The Mystic Seahorse can also use "
+        "its tail to hold on to floating debris or to secure itself and those who ride it to coral, "
+        "rocks, a shipwreck and similar, to prevent being carried away by strong currents, storms "
+        "or whirlpools. The creature is really a minor Water Elemental composed entirely of water "
+        "and magic, and looks very much like a seahorse. The mount has a low intelligence and serves "
+        "only as a riding/pulling animal. Maximum depth is unlimited, but most humans cannot survive "
+        "depths greater than a few hundred feet (90 m) below the waves."
+    ),
+    (
         "items",
         "throwing-axe-b01",
         "description",
@@ -2120,7 +2146,8 @@ def apply_full_remediation(db_path: Path = DB_PATH, staging_dir: Path = STAGING_
                 ] + [slug]
                 con.execute(f"UPDATE {table} SET {set_sql} WHERE slug = ?", params)
 
-    # 2. Clean OCR garble in toc_entries.title (preserves 3,801 row count!)
+    # 2. Clean OCR garble in toc_entries.title (preserves exact row count)
+    toc_rows_total = int(con.execute("SELECT COUNT(*) FROM toc_entries").fetchone()[0])
     with con:
         for tid, title in con.execute("SELECT id, title FROM toc_entries").fetchall():
             cleaned_t = clean_toc_title(title)
@@ -2139,6 +2166,7 @@ def apply_full_remediation(db_path: Path = DB_PATH, staging_dir: Path = STAGING_
         "restored_truncated_fields": restored_fields,
         "normalized_fields": normalized_fields,
         "toc_titles_cleaned": toc_updated,
+        "toc_rows_total": toc_rows_total,
         "entities_fts_rows": fts_rows,
         "before": before,
         "after": after,
@@ -2159,7 +2187,7 @@ def write_lexical_report(result: dict[str, Any], out_path: Path = REPORT_OUT) ->
         f"- **Data Quality Score (DQS):** `{b['dqs']['dqs']}` -> **`{a['dqs']['dqs']}/100`**",
         f"- **Truncated/clipped fields restored from verbatim pages:** **{result['restored_truncated_fields']}** (`{b['entities']['truncations_or_clips_remaining']}` -> `{a['entities']['truncations_or_clips_remaining']}`)",
         f"- **Entity display fields normalized:** **{result['normalized_fields']}**",
-        f"- **TOC titles cleaned:** **{result['toc_titles_cleaned']}** (3,801 rows preserved)",
+        f"- **TOC titles cleaned:** **{result['toc_titles_cleaned']}** ({result.get('toc_rows_total', 0):,} rows preserved)",
         f"- **Entity lowercase/mixed OOV tokens:** `{b['entities']['oov_lowercase_mixed_unique']}` unique (`{b['entities']['oov_lowercase_mixed_occ']}` occ) -> **`{a['entities']['oov_lowercase_mixed_unique']}` unique (`{a['entities']['oov_lowercase_mixed_occ']}` occ, {a['entities']['oov_lowercase_mixed_per_1k']}/1k words)**",
         f"- **TOC lowercase/mixed OOV tokens:** `{b['toc_entries']['oov_lowercase_mixed_unique']}` -> **`{a['toc_entries']['oov_lowercase_mixed_unique']}`**",
         f"- **Book-pages lowercase/mixed OOV rate:** `{b['book_pages']['oov_lowercase_mixed_per_1k']}/1k` -> **`{a['book_pages']['oov_lowercase_mixed_per_1k']}/1k`** across `{a['book_pages']['total_words']:,}` words",

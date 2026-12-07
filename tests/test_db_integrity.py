@@ -23,8 +23,8 @@ class TestMigrationsAndConstraints(unittest.TestCase):
     def test_up_down_up_matches_schema_sql(self) -> None:
         ups = sorted(MIGRATIONS_DIR.glob("*.up.sql"))
         downs = sorted(MIGRATIONS_DIR.glob("*.down.sql"), reverse=True)
-        self.assertEqual(len(ups), 5)
-        self.assertEqual(len(downs), 5)
+        self.assertEqual(len(ups), 6)
+        self.assertEqual(len(downs), 6)
 
         conn = sqlite3.connect(":memory:")
         try:
@@ -37,7 +37,7 @@ class TestMigrationsAndConstraints(unittest.TestCase):
                     "AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '%_fts_%'"
                 )
             )
-            self.assertEqual(len(tables_up1), 25)
+            self.assertEqual(len(tables_up1), 28)
 
             for down in downs:
                 conn.executescript(down.read_text(encoding="utf-8"))
@@ -185,19 +185,19 @@ class TestPopulatedDatabase(unittest.TestCase):
             "SELECT COUNT(*) FROM book_pages_fts"
         ).fetchone()[0]
 
-        self.assertEqual(sources, 24)
-        self.assertEqual(dividers, 24)
-        self.assertEqual(content_pages, 4633)
-        self.assertEqual(pages, 4657)
-        self.assertEqual(tocs, 4000)
-        self.assertEqual(fts_pages, 4657)
+        self.assertEqual(sources, 27)
+        self.assertEqual(dividers, 27)
+        self.assertEqual(content_pages, 5177)
+        self.assertEqual(pages, 5204)
+        self.assertEqual(tocs, 4301)
+        self.assertEqual(fts_pages, 5204)
 
     def test_master_page_continuity(self) -> None:
         min_mp, max_mp, cnt = self.conn.execute(
             "SELECT MIN(master_page), MAX(master_page), COUNT(*) FROM book_pages"
         ).fetchone()
         self.assertEqual(min_mp, 35)
-        self.assertEqual(max_mp, 4691)
+        self.assertEqual(max_mp, 5238)
         self.assertEqual(cnt, max_mp - min_mp + 1)
 
     def test_megaverse_leak_flags_well_formed(self) -> None:
@@ -366,6 +366,52 @@ class TestPopulatedDatabase(unittest.TestCase):
                 f"Rectification {slug} (issue_id={issue_id}) points to missing "
                 f"{target_table}.{target_slug}",
             )
+
+    def test_b10_b11_b25_ingestion_numeric_and_prose_integrity(self) -> None:
+        # Guard against clean_prose leading-number clipping, curly-apostrophe spell drops,
+        # ppe_cost_min misparses, 2-column bleeds, and truncated summaries.
+        row = self.conn.execute(
+            "SELECT spell_level, ppe_cost, ppe_cost_min, duration, description "
+            "FROM spells WHERE slug = 'fragile-bone-to-steel-b25'"
+        ).fetchone()
+        self.assertIsNotNone(row)
+        self.assertTrue(str(row[1]).startswith("15 points"), f"Clipped ppe_cost: {row[1]!r}")
+        self.assertEqual(row[2], 15)
+        self.assertTrue(str(row[3]).startswith("30 minutes"), f"Clipped duration: {row[3]!r}")
+        self.assertIn("80-100", row[4])
+        self.assertNotIn("80100", row[4])
+
+        de = self.conn.execute(
+            "SELECT spell_level, ppe_cost_min FROM spells WHERE slug = 'death-s-embrace-b25'"
+        ).fetchone()
+        self.assertEqual(de, (9, 35))
+
+        ba = self.conn.execute(
+            "SELECT duration, description FROM spells WHERE slug = 'breathe-air-without-gills-b25'"
+        ).fetchone()
+        self.assertIsNotNone(ba)
+        self.assertTrue(str(ba[0]).startswith("10 minutes"))
+        self.assertNotIn("warm bath water", ba[1])
+
+        sk = self.conn.execute(
+            "SELECT ppe_cost_min FROM spells WHERE slug = 'skull-of-knowledge-b25'"
+        ).fetchone()
+        self.assertEqual(sk[0], 320)
+
+        b10_burn = self.conn.execute(
+            "SELECT hit_points, natural_ar FROM creatures WHERE slug = 'the-burning-b10'"
+        ).fetchone()
+        self.assertEqual(b10_burn, ("44", "12"))
+
+        b10_cd = self.conn.execute(
+            "SELECT hit_points, natural_ar FROM creatures WHERE slug = 'ceratus-dominus-the-abomination-b10'"
+        ).fetchone()
+        self.assertEqual(b10_cd, ("360", "15"))
+
+        lex = json.loads((PROJECT_ROOT / "data" / "staging" / "lexical_audit_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(lex["after"]["dqs"]["dqs"], 100.0)
+        self.assertEqual(lex["after"]["entities"]["truncations_or_clips_remaining"], 0)
+        self.assertEqual(lex["after"]["entities"]["oov_lowercase_mixed_unique"], 0)
 
     def test_design_artifacts_exist_and_clean(self) -> None:
         self.assertTrue(SCHEMA_ANALYSIS_JSON.exists())

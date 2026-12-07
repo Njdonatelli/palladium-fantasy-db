@@ -36,20 +36,22 @@ const {
   staticFetchIssues,
   staticFetchPage,
   staticFetchVisualPages,
+  staticFetchWorldAtlas,
 } = await import('../web/src/api/staticClient.ts');
 
 test('staticClient serves exported bundle with full parity (rectifications, crossrefs, issues, visual pages)', async () => {
   const stats = await staticFetchStats();
-  assert.equal(stats.sources, 24);
-  assert.equal(stats.book_pages, 4657);
-  assert.ok(stats.visual_pages > 400);
+  assert.equal(stats.sources, 27);
+  assert.equal(stats.book_pages, 5204);
+  assert.ok(stats.visual_pages > 550);
+  assert.ok(stats.world_maps >= 225);
 
   const sources = await staticFetchSources();
-  assert.equal(sources.length, 24);
+  assert.equal(sources.length, 27);
   assert.equal(sources[0].code, 'B01');
-  assert.equal(sources[sources.length - 1].code, 'B24');
+  assert.equal(sources[sources.length - 1].code, 'B27');
 
-  // Deities: all canon Palladium Fantasy deities (B04 + B06 + B24 Garden of the Gods) visible with hideLeaks=true
+  // Deities: all canon Palladium Fantasy deities (B04 + B06 + B24 + B25 Bizantium) visible with hideLeaks=true
   const deitiesRes = await staticFetchEntities({
     type: 'deities',
     edition: 'all',
@@ -58,9 +60,10 @@ test('staticClient serves exported bundle with full parity (rectifications, cros
     limit: 200,
     offset: 0,
   });
-  assert.equal(deitiesRes.total, 114);
+  assert.equal(deitiesRes.total, 115);
   assert.ok(deitiesRes.items.some((d) => d.slug === 'ra-b04'));
   assert.ok(deitiesRes.items.some((d) => d.book_code === 'B24'));
+  assert.ok(deitiesRes.items.some((d) => d.book_code === 'B25'));
 
   // Rules entity list: check rectification badge flag + issue metadata + category facets
   const rulesRes = await staticFetchEntities({
@@ -70,7 +73,7 @@ test('staticClient serves exported bundle with full parity (rectifications, cros
     limit: 50,
     offset: 0,
   });
-  assert.equal(rulesRes.total, 35);
+  assert.equal(rulesRes.total, 41);
   assert.ok(rulesRes.facets.category.length >= 5);
   const ppeRule = rulesRes.items.find((r) => r.slug === 'how-magic-works-p-p-e-sources');
   assert.ok(ppeRule, 'Expected how-magic-works-p-p-e-sources rule');
@@ -112,9 +115,16 @@ test('staticClient serves exported bundle with full parity (rectifications, cros
 
   // Visual pages catalog loads cleanly with 0 misclassified Robotech color_plate ads
   const visual = await staticFetchVisualPages();
-  assert.ok(visual && visual.scanned_books === 24);
-  assert.equal(visual.by_type.color_plate ?? 0, 0, 'Robotech ads must not be classified as color_plate');
+  assert.ok(visual && visual.scanned_books === 27);
+  const nonKitColorPlates = visual.pages.filter((p) => p.visual_type === 'color_plate' && p.book_code !== 'B26');
+  assert.equal(nonKitColorPlates.length, 0, 'Robotech ads must not be classified as color_plate');
   assert.ok((visual.by_type.ad_catalog ?? 0) >= 14);
+
+  // World Atlas static bundle loads cleanly with all 23 regions and 225+ maps
+  const atlas = await staticFetchWorldAtlas();
+  assert.equal(atlas.datum.code, 'PCRS-1');
+  assert.equal(atlas.regions.length, 23);
+  assert.ok(atlas.maps.length >= 225);
 });
 
 test('staticClient shared cache is never poisoned by an aborted caller signal', async () => {

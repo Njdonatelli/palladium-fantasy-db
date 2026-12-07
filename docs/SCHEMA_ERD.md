@@ -1,10 +1,4 @@
-# Palladium Fantasy RPG Compendium — Entity Relationship Diagram
-
-**Database Engine:** SQLite 3.50+ (`PRAGMA foreign_keys = ON`, WAL mode)  
-**Normalization:** 3NF / BCNF (all 10 domain entity tables anchor directly to `book_pages.master_page`, which anchors to `sources.book_code` — plus Layer 4 Wiki Network tables & auto-amend triggers)  
-**Schema Analyzer Verification:** 23 relational tables + 2 FTS5 virtual tables (`book_pages_fts`, `entities_fts`), 335 columns, 54 indexes, **0 normalization / data-type / constraint / naming issues** (`docs/schema_analysis.json`).
-
-## Complete Entity-Relationship Diagram
+# Palladium Fantasy Database ERD
 
 ```mermaid
 erDiagram
@@ -388,5 +382,57 @@ erDiagram
         INTEGER edge_count "NOT NULL"
         INTEGER inconsistency_count "NOT NULL"
         TIMESTAMP last_rebuilt_at "NOT NULL"
+    }
+    WORLD_REGIONS {
+        TEXT slug "PK"
+        TEXT name "NOT NULL UNIQUE"
+        TEXT region_kind "NOT NULL"
+        TEXT parent_slug
+        REAL min_x_mi "NOT NULL"
+        REAL min_y_mi "NOT NULL"
+        REAL max_x_mi "NOT NULL"
+        REAL max_y_mi "NOT NULL"
+        REAL center_x_mi "NOT NULL"
+        REAL center_y_mi "NOT NULL"
+        TEXT biome "NOT NULL"
+        TEXT scale_note
+        TEXT summary "NOT NULL"
+        TEXT polygon_json "NOT NULL"
+        TEXT color_hex "NOT NULL"
+        INTEGER sort_order "NOT NULL"
+    }
+    WORLD_MAPS {
+        INTEGER id "PK"
+        TEXT slug "NOT NULL UNIQUE"
+        TEXT title "NOT NULL"
+        TEXT book_code "NOT NULL"
+        INTEGER master_page "NOT NULL"
+        TEXT master_ref "NOT NULL"
+        INTEGER src_pdf_page "NOT NULL"
+        INTEGER printed_page
+        TEXT edition "NOT NULL"
+        TEXT scale_tier "NOT NULL"
+        TEXT map_style "NOT NULL"
+        TEXT printed_scale_text
+        INTEGER is_color "NOT NULL"
+        INTEGER is_landscape "NOT NULL"
+        TEXT region_slug "NOT NULL"
+        REAL min_x_mi "NOT NULL"
+        REAL min_y_mi "NOT NULL"
+        REAL max_x_mi "NOT NULL"
+        REAL max_y_mi "NOT NULL"
+        REAL center_x_mi "NOT NULL"
+        REAL center_y_mi "NOT NULL"
+        TEXT coord_confidence "NOT NULL"
+        TEXT quad_code "NOT NULL"
+        TEXT notes
+        TEXT raw_excerpt "NOT NULL"
+        TIMESTAMP created_at "NOT NULL"
+    }
+    WORLD_MAP_LOCATIONS {
+        INTEGER id "PK"
+        TEXT map_slug "NOT NULL"
+        TEXT location_slug "NOT NULL"
+        TEXT match_kind "NOT NULL"
     }
 ```

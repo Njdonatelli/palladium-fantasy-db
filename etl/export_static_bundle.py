@@ -201,6 +201,90 @@ def main() -> None:
             encoding="utf-8",
         )
 
+    # Export World Atlas (world_regions, world_maps, world_map_locations)
+    world_maps_total = 0
+    has_world_maps = con.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='world_maps'"
+    ).fetchone()
+    if has_world_maps:
+        atlas_regions = query_dicts(con, "SELECT * FROM world_regions ORDER BY sort_order ASC, name ASC")
+        for r in atlas_regions:
+            if isinstance(r.get("polygon_json"), str):
+                try:
+                    r["polygon"] = json.loads(r["polygon_json"])
+                except json.JSONDecodeError:
+                    r["polygon"] = []
+            else:
+                r["polygon"] = []
+
+        atlas_maps = query_dicts(
+            con,
+            """
+            SELECT m.*, s.short_title AS book_short_title, s.title AS book_title,
+                   r.name AS region_name
+            FROM world_maps m
+            JOIN sources s ON s.book_code = m.book_code
+            JOIN world_regions r ON r.slug = m.region_slug
+            ORDER BY m.master_page ASC, m.slug ASC
+            """,
+        )
+        loc_links_rows = query_dicts(
+            con,
+            """
+            SELECT wml.map_slug, wml.location_slug AS slug, wml.match_kind,
+                   l.name, l.location_type
+            FROM world_map_locations wml
+            JOIN locations l ON l.slug = wml.location_slug
+            ORDER BY CASE wml.match_kind WHEN 'primary_subject' THEN 0 WHEN 'depicted' THEN 1 ELSE 2 END, l.name ASC
+            """,
+        )
+        links_by_map: dict[str, list[dict[str, Any]]] = {}
+        for lr in loc_links_rows:
+            mslug = str(lr["map_slug"])
+            links_by_map.setdefault(mslug, []).append({
+                "slug": lr["slug"],
+                "name": lr["name"],
+                "location_type": lr["location_type"],
+                "match_kind": lr["match_kind"],
+            })
+        by_tier: dict[str, int] = {}
+        by_book: dict[str, int] = {}
+        for m in atlas_maps:
+            m["is_color"] = bool(m.get("is_color"))
+            m["is_landscape"] = bool(m.get("is_landscape"))
+            m["locations"] = links_by_map.get(str(m["slug"]), [])
+            t_key = str(m["scale_tier"])
+            b_key = str(m["book_code"])
+            by_tier[t_key] = by_tier.get(t_key, 0) + 1
+            by_book[b_key] = by_book.get(b_key, 0) + 1
+
+        world_maps_total = len(atlas_maps)
+        world_atlas_payload = {
+            "datum": {
+                "code": "PCRS-1",
+                "name": "Tristine Meridian & Parallel Grid",
+                "miles_per_degree": 60,
+                "quad_size_deg": 5,
+                "quad_size_mi": 300,
+                "world_bounds_mi": {"min_x_mi": -1800, "min_y_mi": -1800, "max_x_mi": 1800, "max_y_mi": 2400},
+                "origin_note": "0°00'N, 0°00'E (0 mi E, 0 mi N) at the Lopan–Scarlet Sea Axis; 1 arcminute = 1 Palladium Mile.",
+            },
+            "summary": {
+                "regions_total": len(atlas_regions),
+                "maps_total": world_maps_total,
+                "books_with_maps": len(by_book),
+                "location_links_total": len(loc_links_rows),
+                "by_scale_tier": by_tier,
+                "by_book": by_book,
+            },
+            "regions": atlas_regions,
+            "maps": atlas_maps,
+        }
+        (OUT_DIR / "world_maps.json").write_text(
+            json.dumps(world_atlas_payload, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+
     manifest = {
         "stats": {
             "sources": len(sources),
@@ -210,6 +294,7 @@ def main() -> None:
             "rules_issues": len(issues),
             "rectifications": len(rectifications),
             "visual_pages": visual_pages_total,
+            "world_maps": world_maps_total,
             "wiki_links": wiki_meta["edge_count"],
             "wiki_inconsistencies": wiki_meta["inconsistency_count"],
             "wiki_version": wiki_meta["version_hash"],

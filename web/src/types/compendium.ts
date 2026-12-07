@@ -17,7 +17,8 @@ export type AppViewId =
   | 'dashboard'
   | EntityType
   | 'issues'
-  | 'network';
+  | 'network'
+  | 'atlas';
 
 export interface SourceBook {
   id?: number;
@@ -339,6 +340,86 @@ export interface VisualPagesCatalog {
   pages: VisualPageRecord[];
 }
 
+export interface WorldRegionRecord {
+  slug: string;
+  name: string;
+  region_kind: string;
+  parent_slug: string | null;
+  min_x_mi: number;
+  min_y_mi: number;
+  max_x_mi: number;
+  max_y_mi: number;
+  center_x_mi: number;
+  center_y_mi: number;
+  biome: string;
+  scale_note: string | null;
+  summary: string;
+  polygon: Array<[number, number]>;
+  color_hex: string;
+  sort_order: number;
+}
+
+export interface WorldMapLocationLink {
+  slug: string;
+  name: string;
+  location_type: string;
+  match_kind: string;
+}
+
+export interface WorldMapRecord {
+  id: number;
+  slug: string;
+  title: string;
+  book_code: string;
+  book_short_title: string;
+  book_title: string;
+  master_page: number;
+  master_ref: string;
+  src_pdf_page: number;
+  printed_page: number | null;
+  edition: string;
+  scale_tier: string;
+  map_style: string;
+  printed_scale_text: string | null;
+  is_color: boolean;
+  is_landscape: boolean;
+  region_slug: string;
+  region_name: string;
+  min_x_mi: number;
+  min_y_mi: number;
+  max_x_mi: number;
+  max_y_mi: number;
+  center_x_mi: number;
+  center_y_mi: number;
+  coord_confidence: string;
+  quad_code: string;
+  notes: string | null;
+  raw_excerpt: string;
+  locations: WorldMapLocationLink[];
+}
+
+export interface WorldAtlasPayload {
+  datum: {
+    code: string;
+    name: string;
+    miles_per_degree: number;
+    quad_size_deg: number;
+    quad_size_mi: number;
+    world_bounds_mi: { min_x_mi: number; min_y_mi: number; max_x_mi: number; max_y_mi: number };
+    origin_note: string;
+  };
+  summary: {
+    regions_total: number;
+    maps_total: number;
+    books_with_maps: number;
+    location_links_total: number;
+    by_scale_tier: Record<string, number>;
+    by_book: Record<string, number>;
+  };
+  regions: WorldRegionRecord[];
+  maps: WorldMapRecord[];
+}
+
 export interface DashboardStats {
   sources: number;
   book_pages: number;
@@ -347,6 +428,7 @@ export interface DashboardStats {
   rules_issues: number;
   rectifications: number;
   visual_pages?: number;
+  world_maps?: number;
   wiki_links?: number;
   wiki_inconsistencies?: number;
   wiki_version?: string;

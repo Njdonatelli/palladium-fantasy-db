@@ -34,6 +34,7 @@ CANON_CREATURES_AND_RACES: frozenset[str] = frozenset({
     "zavor", "zavors", "awk-awk", "eershee", "haghsholoth", "kaarghuzen",
     "laangaar", "siltihegh", "yaarhkaat", "baalrogs", "trogs", "manlings",
     "elvenkind", "ur-tosk", "utazni-krot", "ne'klosh", "ariel-rapere-kyn",
+    "iceborn", "eoten", "beastla", "grackyn", "wyrms",
 })
 
 # Verified Palladium Fantasy places, kingdoms, islands, cities, regions
@@ -50,6 +51,7 @@ CANON_LOCATIONS: frozenset[str] = frozenset({
     "syrefald", "ta'palladia", "terellia", "timiro", "tirr", "tomoro", "totugo",
     "troker", "tsckense", "valoris", "vergis", "vikorn", "y-oda", "yin-sloth", "yria",
     "zantos", "zy", "tohatha", "baeghag", "northmoor", "kaojin",
+    "ay-ezan", "algorian", "bizantian", "bizantians", "borich", "wrijin", "gersidi",
 })
 
 # Verified Palladium Fantasy deities, lords, legendary figures, items, spells
@@ -62,6 +64,8 @@ CANON_DEITIES_AND_LORE: frozenset[str] = frozenset({
     "shazni-kratos", "siembieda", "skyre", "sladjin", "so'bath", "succor-bemoth",
     "succor-benoth", "syth", "thoth", "tolmet", "toltanna", "utu", "vald-tegor",
     "vaspasseon", "yeahk-nark", "ilhak", "d'kal",
+    "brgg", "nar-rabium", "knights-fossar", "knight-fossar", "fossarian",
+    "necroilus", "gnagawa", "blueheart",
 })
 
 # Verified Palladium RPG classes, psionics, magic, medieval arms/armor & valid English variants
@@ -80,8 +84,11 @@ CANON_RPG_AND_MEDIEVAL: frozenset[str] = frozenset({
     "telekinetically", "goldware", "fernwoods", "summonings", "metamorphosize",
     "metamorphed", "doorless", "shearstorm", "shadesword", "animatron", "animatrons",
     "giantese", "e'dheko",
+    "waterskin", "waterskins", "bioregenerate", "speartip", "surefootedness",
+    "convincingness", "unrelatable", "unsanctified", "daringdo", "chameleonlike",
+    "multi-tendrilled", "skinbinder", "waterchanter",
     # Phonetic / pronunciation strings verified verbatim in sourcebooks
-    "mhhhuhhhhyaauhhh", "nayyyy", "mee-lahtch",
+    "mhhhuhhhhyaauhhh", "nayyyy", "mee-lahtch", "kyool",
 })
 
 ALL_CANON_TERMS: frozenset[str] = (

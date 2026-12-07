@@ -560,7 +560,7 @@ export interface NavGroup {
   items: Array<{
     id: AppViewId;
     label: string;
-    countKey?: EntityType | 'issues' | 'wiki_links';
+    countKey?: EntityType | 'issues' | 'wiki_links' | 'world_maps';
   }>;
 }
 
@@ -587,10 +587,11 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'World & Lore',
     items: [
+      { id: 'atlas', label: 'World Atlas (Maps)', countKey: 'world_maps' },
+      { id: 'locations', label: 'Gazetteer', countKey: 'locations' },
       { id: 'creatures', label: 'Bestiary', countKey: 'creatures' },
       { id: 'items', label: 'Items & Gear', countKey: 'items' },
       { id: 'deities', label: 'Deities', countKey: 'deities' },
-      { id: 'locations', label: 'Gazetteer', countKey: 'locations' },
     ],
   },
 ];
