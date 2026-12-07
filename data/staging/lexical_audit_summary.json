@@ -1,31 +1,29 @@
 {
-  "restored_truncated_fields": 32,
-  "normalized_fields": 1,
-  "toc_titles_cleaned": 0,
-  "entities_fts_rows": 2355,
+  "restored_truncated_fields": 20,
+  "normalized_fields": 0,
+  "toc_titles_cleaned": 1,
+  "entities_fts_rows": 2467,
   "before": {
     "dqs": {
       "dqs": 100.0,
       "dimensions": {
         "completeness": 99.9,
-        "consistency": 99.9,
+        "consistency": 100.0,
         "validity": 100.0,
         "uniqueness": 100.0,
         "timeliness": 100.0
       },
-      "total_rows": 2355,
-      "dirty_rows": 2,
-      "dirty_pct": 0.1,
+      "total_rows": 2467,
+      "dirty_rows": 0,
+      "dirty_pct": 0.0,
       "bad_names": 0,
       "fk_violations": 0,
-      "reocr_pages": 4389,
-      "total_pages": 4403,
-      "defects": {
-        "ocr_misspelling": 2
-      },
+      "reocr_pages": 4619,
+      "total_pages": 4633,
+      "defects": {},
       "per_table": {
         "occs": {
-          "rows": 67,
+          "rows": 69,
           "dirty_rows": 0,
           "dirty_pct": 0.0,
           "defects": {}
@@ -37,15 +35,13 @@
           "defects": {}
         },
         "creatures": {
-          "rows": 394,
-          "dirty_rows": 1,
-          "dirty_pct": 0.3,
-          "defects": {
-            "ocr_misspelling": 1
-          }
+          "rows": 399,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
         },
         "spells": {
-          "rows": 561,
+          "rows": 600,
           "dirty_rows": 0,
           "dirty_pct": 0.0,
           "defects": {}
@@ -63,27 +59,25 @@
           "defects": {}
         },
         "items": {
-          "rows": 561,
+          "rows": 567,
           "dirty_rows": 0,
           "dirty_pct": 0.0,
           "defects": {}
         },
         "deities": {
-          "rows": 68,
+          "rows": 114,
           "dirty_rows": 0,
           "dirty_pct": 0.0,
           "defects": {}
         },
         "locations": {
-          "rows": 450,
-          "dirty_rows": 1,
-          "dirty_pct": 0.2,
-          "defects": {
-            "ocr_misspelling": 1
-          }
+          "rows": 461,
+          "dirty_rows": 0,
+          "dirty_pct": 0.0,
+          "defects": {}
         },
         "rules": {
-          "rows": 32,
+          "rows": 35,
           "dirty_rows": 0,
           "dirty_pct": 0.0,
           "defects": {}
@@ -91,51 +85,261 @@
       }
     },
     "entities": {
-      "total_words": 169189,
-      "canon_lore_words": 1737,
-      "truncations_or_clips_remaining": 28,
-      "oov_lowercase_mixed_unique": 5,
-      "oov_lowercase_mixed_occ": 5,
-      "oov_lowercase_mixed_per_1k": 0.03,
-      "oov_capitalized_unique": 315,
-      "oov_capitalized_occ": 535,
+      "total_words": 191526,
+      "canon_lore_words": 1911,
+      "truncations_or_clips_remaining": 20,
+      "oov_lowercase_mixed_unique": 16,
+      "oov_lowercase_mixed_occ": 32,
+      "oov_lowercase_mixed_per_1k": 0.167,
+      "oov_capitalized_unique": 405,
+      "oov_capitalized_occ": 860,
       "top_oov_lowercase_mixed": [
         {
-          "token": "quently",
-          "count": 1,
-          "example": "creatures.giant-algor-frost-giant-b03.summary: 83 quently, most giants have retre"
+          "token": "Knights-Fossar",
+          "count": 12,
+          "example": "occs.knight-fossar-o-c-c-b24.alignment_restriction: Unprincipled alignment. Knights-Fossar are champions of good, "
         },
         {
-          "token": "in-tuitively",
-          "count": 1,
-          "example": "creatures.hydra-b04.summary: tion, the hatchling can in-tuitively use all types of magic "
+          "token": "Nar-Rabium",
+          "count": 4,
+          "example": "deities.nar-rabium-b24.name: Nar-Rabium"
         },
         {
-          "token": "commaraderie",
-          "count": 1,
-          "example": "locations.fort-brandt-b07.summary: The commaraderie between them all has be"
+          "token": "Knight-Fossar",
+          "count": 2,
+          "example": "occs.knight-fossar-o-c-c-b24.name: Knight-Fossar O.C.C."
         },
         {
-          "token": "incriminat",
-          "count": 1,
-          "example": "locations.the-valley-big-man-b12.summary: hem to fall; a piece of incriminat 58 ing evidence disappe"
+          "token": "taurs",
+          "count": 2,
+          "example": "items.giant-slayer-fang-of-the-old-ones-b24.damage: ures, including Mino218 taurs, Wolfen, Bearmen and Tr"
         },
         {
-          "token": "alry",
+          "token": "waterskin",
           "count": 1,
-          "example": "locations.syrefald-city-b14.summary: alry, and a smattering of kn"
+          "example": "occs.fossarian-warden-o-c-c-b24.starting_equipment: ack, 1D4 small sacks, a waterskin, food rations for 1D4 w"
+        },
+        {
+          "token": "chameleonlike",
+          "count": 1,
+          "example": "creatures.walking-stick-faerie-b24.bonuses_summary: vironments (special): A chameleonlike ability in which the Wa"
+        },
+        {
+          "token": "surefootedness",
+          "count": 1,
+          "example": "spells.deific-blessing-godspeed-b24.description: peed (see bonus above), surefootedness, and performs most task"
+        },
+        {
+          "token": "selfcontrol",
+          "count": 1,
+          "example": "spells.deific-blessing-protection-from-temptation-temperance-b24.description: ise personal restraint, selfcontrol, and discipline. Most p"
+        },
+        {
+          "token": "convincingness",
+          "count": 1,
+          "example": "spells.deific-blessing-rescuer-b24.description:  to evoke friendliness, convincingness, trust, intimidation, o"
+        },
+        {
+          "token": "CounterTracking",
+          "count": 1,
+          "example": "spells.deific-blessing-stealth-b24.description: , Tracking but only the CounterTracking portion of the skill to"
+        },
+        {
+          "token": "wielde",
+          "count": 1,
+          "example": "deities.abo-the-lightning-bringer-b24.priest_powers: ke with lightning). The wielde"
+        },
+        {
+          "token": "RahuMen",
+          "count": 1,
+          "example": "deities.abo-the-lightning-bringer-b24.summary: Cyclops, the four-armed RahuMen, the heroic Titans, and"
+        },
+        {
+          "token": "enig",
+          "count": 1,
+          "example": "deities.kule-b24.summary: he Cosmic Pantheon, the enig"
+        },
+        {
+          "token": "speartip",
+          "count": 1,
+          "example": "deities.ordogir-of-the-long-lance-b24.priest_powers: cred Spearpoint: A lost speartip, cast from a single pie"
+        },
+        {
+          "token": "sailant",
+          "count": 1,
+          "example": "deities.ordogir-of-the-long-lance-b24.summary: c from an unknown as164 sailant whose identity was neve"
+        },
+        {
+          "token": "unrelatable",
+          "count": 1,
+          "example": "deities.tracall-tezcat-god-of-mystery-b24.summary: theon. An important but unrelatable god to be respected and"
         }
       ],
       "top_oov_capitalized": [
+        {
+          "token": "Mandulis",
+          "count": 10,
+          "example": "deities.mandulis-the-fallen-hawk-b24.name: Mandulis, the Fallen Hawk"
+        },
+        {
+          "token": "Enkclu",
+          "count": 9,
+          "example": "deities.enkclu-the-tiger-b24.name: Enkclu the Tiger"
+        },
+        {
+          "token": "Wunja",
+          "count": 8,
+          "example": "deities.wunja-b24.name: Wunja"
+        },
+        {
+          "token": "Astunia",
+          "count": 8,
+          "example": "deities.astunia-maiden-of-the-east-b24.name: Astunia - Maiden of the East"
+        },
+        {
+          "token": "Heka",
+          "count": 8,
+          "example": "deities.heka-the-medicine-man-b24.name: Heka the Medicine Man"
+        },
+        {
+          "token": "Ryael",
+          "count": 8,
+          "example": "deities.ylandris-of-the-crescent-moon-b24.priest_powers: that Ylandris took from Ryael in a futile attempt to "
+        },
+        {
+          "token": "Fossarian",
+          "count": 7,
+          "example": "occs.knight-fossar-o-c-c-b24.xp_table_ref: C.C. or Paladin, if the Fossarian is a Paladin. Starting"
+        },
+        {
+          "token": "Kirron",
+          "count": 7,
+          "example": "deities.kirron-the-sky-king-b24.name: Kirron - The Sky King"
+        },
+        {
+          "token": "Varde",
+          "count": 7,
+          "example": "deities.varde-the-mason-b24.name: Varde the Mason"
+        },
+        {
+          "token": "Gnirbin",
+          "count": 7,
+          "example": "deities.gnirbin-the-golden-one-b24.name: Gnirbin the Golden One"
+        },
+        {
+          "token": "Ihdeza",
+          "count": 7,
+          "example": "deities.blade-maiden-ihdeza-b24.name: Blade-Maiden Ihdeza"
+        },
+        {
+          "token": "Tracall",
+          "count": 7,
+          "example": "deities.tracall-tezcat-god-of-mystery-b24.name: Tracall - Tezcat God of Mystery"
+        },
         {
           "token": "Malacite",
           "count": 6,
           "example": "items.malacite-b01.name: Malacite"
         },
         {
+          "token": "Styphon",
+          "count": 6,
+          "example": "deities.kym-nark-mar-b04.summary:  all the rest eager for Styphon, because we were suppos"
+        },
+        {
+          "token": "Loecin",
+          "count": 6,
+          "example": "deities.loecin-the-horseman-b24.name: Loecin the Horseman"
+        },
+        {
+          "token": "Odguard",
+          "count": 6,
+          "example": "deities.blekyimr-rilkyemb-the-lupine-twins-b24.summary: blemakers, a shame upon Odguard, Blekyimr and Rilkyemb "
+        },
+        {
+          "token": "Colni",
+          "count": 6,
+          "example": "deities.colni-axetree-b24.name: Colni Axetree"
+        },
+        {
+          "token": "Ordogir",
+          "count": 6,
+          "example": "deities.ordogir-of-the-long-lance-b24.name: Ordogir of the Long-Lance"
+        },
+        {
+          "token": "Ylandris",
+          "count": 6,
+          "example": "deities.ylandris-of-the-crescent-moon-b24.name: Ylandris of the Crescent Moon"
+        },
+        {
+          "token": "Ilonec",
+          "count": 6,
+          "example": "deities.ilonec-the-steambearer-b24.name: Ilonec, the Steambearer"
+        },
+        {
+          "token": "Lezari",
+          "count": 6,
+          "example": "deities.lezari-b24.name: Lezari"
+        },
+        {
+          "token": "Meleki",
+          "count": 6,
+          "example": "deities.enkclu-the-tiger-b24.summary: and legends, Enkclu and Meleki the All-Father are frie"
+        },
+        {
           "token": "Chig",
           "count": 5,
           "example": "creatures.giant-scuttle-crab-b19.horror_factor:  anybody seen wearing a Chig will have a Horror Fact"
+        },
+        {
+          "token": "Warbringer",
+          "count": 5,
+          "example": "items.invincible-warbringer-fang-of-the-old-ones-b24.name: Invincible Warbringer (Fang of the Old Ones)"
+        },
+        {
+          "token": "Kalba",
+          "count": 5,
+          "example": "deities.rurga-b04.summary: : Rurga, Cirga, Panath, Kalba, and Lista. Organizatio"
+        },
+        {
+          "token": "Daymu",
+          "count": 5,
+          "example": "deities.damu-daymu-b24.name: Damu (Daymu)"
+        },
+        {
+          "token": "Ginja",
+          "count": 5,
+          "example": "deities.ginja-b24.name: Ginja"
+        },
+        {
+          "token": "Aefyrl",
+          "count": 5,
+          "example": "deities.aefyrl-the-bronzesmith-b24.name: Aefyrl, the Bronzesmith"
+        },
+        {
+          "token": "Ertwin",
+          "count": 5,
+          "example": "deities.ertwin-warden-of-the-den-b24.name: Ertwin, Warden of the Den"
+        },
+        {
+          "token": "Skur",
+          "count": 5,
+          "example": "deities.skur-orc-god-of-drink-b24.name: Skur - Orc God of Drink"
+        },
+        {
+          "token": "Echla",
+          "count": 5,
+          "example": "deities.echla-orc-goddess-of-love-b24.name: Echla - Orc Goddess of Love"
+        },
+        {
+          "token": "Nyislad",
+          "count": 5,
+          "example": "deities.nyislad-b24.name: Nyislad"
+        },
+        {
+          "token": "Eliinak",
+          "count": 5,
+          "example": "deities.eliinak-the-true-crocodile-god-b24.name: Eliinak the True Crocodile God"
         },
         {
           "token": "Emirin",
@@ -153,186 +357,44 @@
           "example": "creatures.diatryma-b20.name: Diatryma"
         },
         {
+          "token": "Lelambac",
+          "count": 4,
+          "example": "creatures.sir-amar-lelambac-ghost-knight-b24.name: Sir Amar Lelambac (Ghost Knight)"
+        },
+        {
+          "token": "Ecago",
+          "count": 4,
+          "example": "creatures.sir-ecago-iddav-ghost-knight-b24.name: Sir Ecago Iddav (Ghost Knight)"
+        },
+        {
+          "token": "Iddav",
+          "count": 4,
+          "example": "creatures.sir-ecago-iddav-ghost-knight-b24.name: Sir Ecago Iddav (Ghost Knight)"
+        },
+        {
           "token": "Shadeshield",
           "count": 4,
           "example": "spells.shadeshield-necromancy-b18.name: Shadeshield"
-        },
-        {
-          "token": "Acba",
-          "count": 4,
-          "example": "spells.condition-ward-blind.description: ea affect. Power Words: Acba yin Keron Charm The vic"
-        },
-        {
-          "token": "Jecetri",
-          "count": 4,
-          "example": "items.jecetri-the-messenger-b18.name: Jecetri the Messenger"
-        },
-        {
-          "token": "Hrodloc",
-          "count": 4,
-          "example": "items.hrodloc-the-cleaver-b18.name: Hrodloc the Cleaver"
-        },
-        {
-          "token": "Phiscode",
-          "count": 4,
-          "example": "items.phiscode-the-cynic-b18.name: Phiscode, the Cynic"
-        },
-        {
-          "token": "Murag",
-          "count": 4,
-          "example": "items.merciless-murag-b18.name: Merciless Murag"
-        },
-        {
-          "token": "Mucklechuck",
-          "count": 4,
-          "example": "items.the-mucklechuck-b18.name: The Mucklechuck"
-        },
-        {
-          "token": "Hekestreon",
-          "count": 4,
-          "example": "items.the-hekestreon-b18.name: The Hekestreon"
-        },
-        {
-          "token": "Bloodrazor",
-          "count": 4,
-          "example": "items.bloodrazor-b16.name: Bloodrazor"
-        },
-        {
-          "token": "Vargus",
-          "count": 4,
-          "example": "items.vargus-the-beast-b16.name: Vargus, the Beast"
-        },
-        {
-          "token": "Korrigan",
-          "count": 4,
-          "example": "items.korrigan-the-soul-whip-b16.name: Korrigan, the Soul Whip"
-        },
-        {
-          "token": "Greigradamus",
-          "count": 4,
-          "example": "items.greigradamus-the-vanguard-b16.name: Greigradamus, the Vanguard"
-        },
-        {
-          "token": "Aalzaraad",
-          "count": 4,
-          "example": "items.aalzaraad-b16.name: Aalzaraad"
-        },
-        {
-          "token": "Nadaereon",
-          "count": 4,
-          "example": "items.nadaereon-b16.name: Nadaereon"
-        },
-        {
-          "token": "Wujcik",
-          "count": 4,
-          "example": "items.western-empire-b08.description: riptions By Siembieda & Wujcik Western Empire Western "
-        },
-        {
-          "token": "Kalba",
-          "count": 4,
-          "example": "deities.rurga-b04.summary: : Rurga, Cirga, Panath, Kalba, and Lista. Organizatio"
-        },
-        {
-          "token": "Koerdian",
-          "count": 4,
-          "example": "locations.koerdian-mountains-b14.name: Koerdian Mountains"
-        },
-        {
-          "token": "Tarldet",
-          "count": 4,
-          "example": "locations.the-tarldet-plains-b14.name: The Tarldet Plains"
-        },
-        {
-          "token": "Segamu",
-          "count": 4,
-          "example": "locations.mad-dogs-of-war-ore-state-b22.summary:  and clothing. Capital: Segamu (6,000: 2,000 Orcs, 3,0"
-        },
-        {
-          "token": "Shambler",
-          "count": 3,
-          "example": "creatures.maxpary-shambler-undead-b03.name: Maxpary Shambler/Undead"
-        },
-        {
-          "token": "Timrek",
-          "count": 3,
-          "example": "creatures.timrek-b03.name: Timrek"
-        },
-        {
-          "token": "Waterbat",
-          "count": 3,
-          "example": "creatures.waterbat-b03.name: Waterbat"
-        },
-        {
-          "token": "Mantus",
-          "count": 3,
-          "example": "creatures.gargoylites-b01.summary: elphegor Four demon Bee Mantus Mania Murmur Mormo Abra"
-        },
-        {
-          "token": "Lhotses",
-          "count": 3,
-          "example": "creatures.lhotse-b20.attacks_per_melee: is the absolute fastest Lhotses can move. Striking or d"
-        },
-        {
-          "token": "Iceball",
-          "count": 3,
-          "example": "spells.iceball-invocation-b18.name: Iceball"
-        },
-        {
-          "token": "Frostfire",
-          "count": 3,
-          "example": "spells.frostfire-invocation-b18.name: Frostfire"
-        },
-        {
-          "token": "Tristine",
-          "count": 3,
-          "example": "skills.history.description: liarity with the famous Tristine Chronicles."
-        },
-        {
-          "token": "Cherubot",
-          "count": 3,
-          "example": "items.cherubot-rope-b01.name: Cherubot Rope"
-        },
-        {
-          "token": "Hemitite",
-          "count": 3,
-          "example": "items.hemitite-b01.name: Hemitite"
-        },
-        {
-          "token": "Cephestrecel",
-          "count": 3,
-          "example": "items.cephestrecel-b18.name: Cephestrecel"
-        },
-        {
-          "token": "Mridlis",
-          "count": 3,
-          "example": "items.mridlis-the-foehammer-b16.name: Mridlis, the Foehammer"
-        },
-        {
-          "token": "Castlerake",
-          "count": 3,
-          "example": "items.price-b04.description:  price when it comes to Castlerake, or any of Castlerake's"
-        },
-        {
-          "token": "Highback",
-          "count": 3,
-          "example": "items.danzi-chuna-cloth-b17.description: western sections of the Highback Plains. The cotton-like"
-        },
-        {
-          "token": "Exarchs",
-          "count": 3,
-          "example": "deities.tolmet-b04.summary: Suffragans are to Exarchs as Exarchs are to pries"
-        },
-        {
-          "token": "Zandragal",
-          "count": 3,
-          "example": "deities.kym-nark-mar-b04.summary: Plenty for Zandragal, because it was all abo"
         }
       ]
     },
     "toc_entries": {
-      "oov_lowercase_mixed_unique": 0,
-      "oov_lowercase_mixed_occ": 0,
-      "top_oov_lowercase_mixed": []
+      "oov_lowercase_mixed_unique": 3,
+      "oov_lowercase_mixed_occ": 5,
+      "top_oov_lowercase_mixed": [
+        [
+          "Knights-Fossar",
+          2
+        ],
+        [
+          "Knight-Fossar",
+          2
+        ],
+        [
+          "Nar-Rabium",
+          1
+        ]
+      ]
     },
     "rules_issues": {
       "oov_lowercase_mixed_unique": 0,
@@ -345,13 +407,49 @@
       "top_oov_lowercase_mixed": []
     },
     "book_pages": {
-      "total_words": 3338862,
-      "oov_lowercase_mixed_unique": 1460,
-      "oov_lowercase_mixed_occ": 2072,
-      "oov_lowercase_mixed_per_1k": 0.621,
+      "total_words": 3548159,
+      "oov_lowercase_mixed_unique": 2137,
+      "oov_lowercase_mixed_occ": 3365,
+      "oov_lowercase_mixed_per_1k": 0.948,
       "top_oov_lowercase_mixed": [
         [
+          "Knights-Fossar",
+          147
+        ],
+        [
+          "Nar-Rabium",
+          61
+        ],
+        [
+          "vidual",
+          13
+        ],
+        [
+          "dividual",
+          12
+        ],
+        [
+          "Knight-Fossar",
+          12
+        ],
+        [
+          "acter",
+          10
+        ],
+        [
+          "sters",
+          10
+        ],
+        [
+          "cially",
+          10
+        ],
+        [
           "acba",
+          9
+        ],
+        [
+          "tals",
           9
         ],
         [
@@ -368,6 +466,10 @@
         ],
         [
           "riggings",
+          7
+        ],
+        [
+          "waterskins",
           7
         ],
         [
@@ -399,6 +501,18 @@
           7
         ],
         [
+          "rior",
+          7
+        ],
+        [
+          "imper",
+          7
+        ],
+        [
+          "vious",
+          7
+        ],
+        [
           "energization",
           6
         ],
@@ -427,11 +541,19 @@
           6
         ],
         [
+          "sions",
+          6
+        ],
+        [
           "GateFort",
           6
         ],
         [
           "Tri-Ellak",
+          6
+        ],
+        [
+          "dition",
           6
         ],
         [
@@ -443,7 +565,35 @@
           6
         ],
         [
+          "waterskin",
+          6
+        ],
+        [
+          "Nar-Rabium’s",
+          6
+        ],
+        [
+          "adventur",
+          6
+        ],
+        [
+          "DeSilca",
+          6
+        ],
+        [
+          "cipient",
+          6
+        ],
+        [
+          "ognize",
+          6
+        ],
+        [
           "rudimentaries",
+          5
+        ],
+        [
+          "derness",
           5
         ],
         [
@@ -451,104 +601,16 @@
           5
         ],
         [
-          "shapechanging",
+          "surcoat",
           5
-        ],
-        [
-          "dragonkind",
-          5
-        ],
-        [
-          "d’Fingal",
-          5
-        ],
-        [
-          "Anhur-Mykll",
-          5
-        ],
-        [
-          "cherubot",
-          5
-        ],
-        [
-          "yerselves",
-          5
-        ],
-        [
-          "La-Shalla",
-          5
-        ],
-        [
-          "negin",
-          5
-        ],
-        [
-          "Ta'Thain",
-          5
-        ],
-        [
-          "spellbooks",
-          5
-        ],
-        [
-          "Shuru-Han",
-          5
-        ],
-        [
-          "SixThree",
-          5
-        ],
-        [
-          "ThreeFive",
-          5
-        ],
-        [
-          "il'Vaas",
-          5
-        ],
-        [
-          "Nar-Rabium",
-          4
-        ],
-        [
-          "witchs",
-          4
-        ],
-        [
-          "recoveryfrom",
-          4
-        ],
-        [
-          "acter",
-          4
-        ],
-        [
-          "metamorphs",
-          4
-        ],
-        [
-          "Gluuhaug-Regult",
-          4
-        ],
-        [
-          "Serauhaug-Regult",
-          4
-        ],
-        [
-          "Telnesta-Regult",
-          4
-        ],
-        [
-          "Quel-Regult",
-          4
-        ],
-        [
-          "Quel-Gulnau",
-          4
         ],
         [
           "MercTown",
-          4
+          5
+        ],
+        [
+          "shapechanging",
+          5
         ]
       ]
     }
@@ -563,17 +625,17 @@
         "uniqueness": 100.0,
         "timeliness": 100.0
       },
-      "total_rows": 2355,
+      "total_rows": 2467,
       "dirty_rows": 0,
       "dirty_pct": 0.0,
       "bad_names": 0,
       "fk_violations": 0,
-      "reocr_pages": 4389,
-      "total_pages": 4403,
+      "reocr_pages": 4619,
+      "total_pages": 4633,
       "defects": {},
       "per_table": {
         "occs": {
-          "rows": 67,
+          "rows": 69,
           "dirty_rows": 0,
           "dirty_pct": 0.0,
           "defects": {}
@@ -585,13 +647,13 @@
           "defects": {}
         },
         "creatures": {
-          "rows": 394,
+          "rows": 399,
           "dirty_rows": 0,
           "dirty_pct": 0.0,
           "defects": {}
         },
         "spells": {
-          "rows": 561,
+          "rows": 600,
           "dirty_rows": 0,
           "dirty_pct": 0.0,
           "defects": {}
@@ -609,25 +671,25 @@
           "defects": {}
         },
         "items": {
-          "rows": 561,
+          "rows": 567,
           "dirty_rows": 0,
           "dirty_pct": 0.0,
           "defects": {}
         },
         "deities": {
-          "rows": 68,
+          "rows": 114,
           "dirty_rows": 0,
           "dirty_pct": 0.0,
           "defects": {}
         },
         "locations": {
-          "rows": 450,
+          "rows": 461,
           "dirty_rows": 0,
           "dirty_pct": 0.0,
           "defects": {}
         },
         "rules": {
-          "rows": 32,
+          "rows": 35,
           "dirty_rows": 0,
           "dirty_pct": 0.0,
           "defects": {}
@@ -635,20 +697,206 @@
       }
     },
     "entities": {
-      "total_words": 169330,
-      "canon_lore_words": 1738,
-      "truncations_or_clips_remaining": 0,
-      "oov_lowercase_mixed_unique": 0,
-      "oov_lowercase_mixed_occ": 0,
-      "oov_lowercase_mixed_per_1k": 0.0,
-      "oov_capitalized_unique": 315,
-      "oov_capitalized_occ": 536,
-      "top_oov_lowercase_mixed": [],
+      "total_words": 191843,
+      "canon_lore_words": 1912,
+      "truncations_or_clips_remaining": 4,
+      "oov_lowercase_mixed_unique": 16,
+      "oov_lowercase_mixed_occ": 32,
+      "oov_lowercase_mixed_per_1k": 0.167,
+      "oov_capitalized_unique": 405,
+      "oov_capitalized_occ": 861,
+      "top_oov_lowercase_mixed": [
+        {
+          "token": "Knights-Fossar",
+          "count": 12,
+          "example": "occs.knight-fossar-o-c-c-b24.alignment_restriction: Unprincipled alignment. Knights-Fossar are champions of good, "
+        },
+        {
+          "token": "Nar-Rabium",
+          "count": 4,
+          "example": "deities.nar-rabium-b24.name: Nar-Rabium"
+        },
+        {
+          "token": "Knight-Fossar",
+          "count": 2,
+          "example": "occs.knight-fossar-o-c-c-b24.name: Knight-Fossar O.C.C."
+        },
+        {
+          "token": "taurs",
+          "count": 2,
+          "example": "items.giant-slayer-fang-of-the-old-ones-b24.damage: ures, including Mino218 taurs, Wolfen, Bearmen and Tr"
+        },
+        {
+          "token": "waterskin",
+          "count": 1,
+          "example": "occs.fossarian-warden-o-c-c-b24.starting_equipment: ack, 1D4 small sacks, a waterskin, food rations for 1D4 w"
+        },
+        {
+          "token": "chameleonlike",
+          "count": 1,
+          "example": "creatures.walking-stick-faerie-b24.bonuses_summary: vironments (special): A chameleonlike ability in which the Wa"
+        },
+        {
+          "token": "surefootedness",
+          "count": 1,
+          "example": "spells.deific-blessing-godspeed-b24.description: peed (see bonus above), surefootedness, and performs most task"
+        },
+        {
+          "token": "selfcontrol",
+          "count": 1,
+          "example": "spells.deific-blessing-protection-from-temptation-temperance-b24.description: ise personal restraint, selfcontrol, and discipline. Most p"
+        },
+        {
+          "token": "convincingness",
+          "count": 1,
+          "example": "spells.deific-blessing-rescuer-b24.description:  to evoke friendliness, convincingness, trust, intimidation, o"
+        },
+        {
+          "token": "CounterTracking",
+          "count": 1,
+          "example": "spells.deific-blessing-stealth-b24.description: , Tracking but only the CounterTracking portion of the skill to"
+        },
+        {
+          "token": "RahuMen",
+          "count": 1,
+          "example": "deities.abo-the-lightning-bringer-b24.summary: Cyclops, the four-armed RahuMen, the heroic Titans, and"
+        },
+        {
+          "token": "kyool",
+          "count": 1,
+          "example": "deities.kule-b24.summary:  deity Kule (pronounced kyool), is said to accept all"
+        },
+        {
+          "token": "speartip",
+          "count": 1,
+          "example": "deities.ordogir-of-the-long-lance-b24.priest_powers: cred Spearpoint: A lost speartip, cast from a single pie"
+        },
+        {
+          "token": "sailant",
+          "count": 1,
+          "example": "deities.ordogir-of-the-long-lance-b24.summary: c from an unknown as164 sailant whose identity was neve"
+        },
+        {
+          "token": "man-ageable",
+          "count": 1,
+          "example": "deities.imwail-the-minotaur-b24.priest_powers: y grows or shrinks to a man-ageable size based on the wield"
+        },
+        {
+          "token": "unrelatable",
+          "count": 1,
+          "example": "deities.tracall-tezcat-god-of-mystery-b24.summary: theon. An important but unrelatable god to be respected and"
+        }
+      ],
       "top_oov_capitalized": [
+        {
+          "token": "Mandulis",
+          "count": 10,
+          "example": "deities.mandulis-the-fallen-hawk-b24.name: Mandulis, the Fallen Hawk"
+        },
+        {
+          "token": "Enkclu",
+          "count": 9,
+          "example": "deities.enkclu-the-tiger-b24.name: Enkclu the Tiger"
+        },
+        {
+          "token": "Wunja",
+          "count": 8,
+          "example": "deities.wunja-b24.name: Wunja"
+        },
+        {
+          "token": "Astunia",
+          "count": 8,
+          "example": "deities.astunia-maiden-of-the-east-b24.name: Astunia - Maiden of the East"
+        },
+        {
+          "token": "Heka",
+          "count": 8,
+          "example": "deities.heka-the-medicine-man-b24.name: Heka the Medicine Man"
+        },
+        {
+          "token": "Ryael",
+          "count": 8,
+          "example": "deities.ylandris-of-the-crescent-moon-b24.priest_powers: that Ylandris took from Ryael in a futile attempt to "
+        },
+        {
+          "token": "Tracall",
+          "count": 8,
+          "example": "deities.shadow-of-lictalon-b24.priest_powers: s are all attributed to Tracall."
+        },
+        {
+          "token": "Fossarian",
+          "count": 7,
+          "example": "occs.knight-fossar-o-c-c-b24.xp_table_ref: C.C. or Paladin, if the Fossarian is a Paladin. Starting"
+        },
+        {
+          "token": "Kirron",
+          "count": 7,
+          "example": "deities.kirron-the-sky-king-b24.name: Kirron - The Sky King"
+        },
+        {
+          "token": "Varde",
+          "count": 7,
+          "example": "deities.varde-the-mason-b24.name: Varde the Mason"
+        },
+        {
+          "token": "Gnirbin",
+          "count": 7,
+          "example": "deities.gnirbin-the-golden-one-b24.name: Gnirbin the Golden One"
+        },
+        {
+          "token": "Ihdeza",
+          "count": 7,
+          "example": "deities.blade-maiden-ihdeza-b24.name: Blade-Maiden Ihdeza"
+        },
         {
           "token": "Malacite",
           "count": 6,
           "example": "items.malacite-b01.name: Malacite"
+        },
+        {
+          "token": "Styphon",
+          "count": 6,
+          "example": "deities.kym-nark-mar-b04.summary:  all the rest eager for Styphon, because we were suppos"
+        },
+        {
+          "token": "Loecin",
+          "count": 6,
+          "example": "deities.loecin-the-horseman-b24.name: Loecin the Horseman"
+        },
+        {
+          "token": "Odguard",
+          "count": 6,
+          "example": "deities.blekyimr-rilkyemb-the-lupine-twins-b24.summary: blemakers, a shame upon Odguard, Blekyimr and Rilkyemb "
+        },
+        {
+          "token": "Colni",
+          "count": 6,
+          "example": "deities.colni-axetree-b24.name: Colni Axetree"
+        },
+        {
+          "token": "Ordogir",
+          "count": 6,
+          "example": "deities.ordogir-of-the-long-lance-b24.name: Ordogir of the Long-Lance"
+        },
+        {
+          "token": "Ylandris",
+          "count": 6,
+          "example": "deities.ylandris-of-the-crescent-moon-b24.name: Ylandris of the Crescent Moon"
+        },
+        {
+          "token": "Ilonec",
+          "count": 6,
+          "example": "deities.ilonec-the-steambearer-b24.name: Ilonec, the Steambearer"
+        },
+        {
+          "token": "Lezari",
+          "count": 6,
+          "example": "deities.lezari-b24.name: Lezari"
+        },
+        {
+          "token": "Meleki",
+          "count": 6,
+          "example": "deities.enkclu-the-tiger-b24.summary: and legends, Enkclu and Meleki the All-Father are frie"
         },
         {
           "token": "Chig",
@@ -656,9 +904,54 @@
           "example": "creatures.giant-scuttle-crab-b19.horror_factor:  anybody seen wearing a Chig will have a Horror Fact"
         },
         {
+          "token": "Warbringer",
+          "count": 5,
+          "example": "items.invincible-warbringer-fang-of-the-old-ones-b24.name: Invincible Warbringer (Fang of the Old Ones)"
+        },
+        {
           "token": "Kalba",
           "count": 5,
           "example": "deities.rurga-b04.summary: : Rurga, Cirga, Panath, Kalba, and Lista. Organizatio"
+        },
+        {
+          "token": "Daymu",
+          "count": 5,
+          "example": "deities.damu-daymu-b24.name: Damu (Daymu)"
+        },
+        {
+          "token": "Ginja",
+          "count": 5,
+          "example": "deities.ginja-b24.name: Ginja"
+        },
+        {
+          "token": "Aefyrl",
+          "count": 5,
+          "example": "deities.aefyrl-the-bronzesmith-b24.name: Aefyrl, the Bronzesmith"
+        },
+        {
+          "token": "Ertwin",
+          "count": 5,
+          "example": "deities.ertwin-warden-of-the-den-b24.name: Ertwin, Warden of the Den"
+        },
+        {
+          "token": "Skur",
+          "count": 5,
+          "example": "deities.skur-orc-god-of-drink-b24.name: Skur - Orc God of Drink"
+        },
+        {
+          "token": "Echla",
+          "count": 5,
+          "example": "deities.echla-orc-goddess-of-love-b24.name: Echla - Orc Goddess of Love"
+        },
+        {
+          "token": "Nyislad",
+          "count": 5,
+          "example": "deities.nyislad-b24.name: Nyislad"
+        },
+        {
+          "token": "Eliinak",
+          "count": 5,
+          "example": "deities.eliinak-the-true-crocodile-god-b24.name: Eliinak the True Crocodile God"
         },
         {
           "token": "Emirin",
@@ -676,181 +969,44 @@
           "example": "creatures.diatryma-b20.name: Diatryma"
         },
         {
+          "token": "Lelambac",
+          "count": 4,
+          "example": "creatures.sir-amar-lelambac-ghost-knight-b24.name: Sir Amar Lelambac (Ghost Knight)"
+        },
+        {
+          "token": "Ecago",
+          "count": 4,
+          "example": "creatures.sir-ecago-iddav-ghost-knight-b24.name: Sir Ecago Iddav (Ghost Knight)"
+        },
+        {
+          "token": "Iddav",
+          "count": 4,
+          "example": "creatures.sir-ecago-iddav-ghost-knight-b24.name: Sir Ecago Iddav (Ghost Knight)"
+        },
+        {
           "token": "Shadeshield",
           "count": 4,
           "example": "spells.shadeshield-necromancy-b18.name: Shadeshield"
-        },
-        {
-          "token": "Acba",
-          "count": 4,
-          "example": "spells.condition-ward-blind.description: ea affect. Power Words: Acba yin Keron Charm The vic"
-        },
-        {
-          "token": "Jecetri",
-          "count": 4,
-          "example": "items.jecetri-the-messenger-b18.name: Jecetri the Messenger"
-        },
-        {
-          "token": "Hrodloc",
-          "count": 4,
-          "example": "items.hrodloc-the-cleaver-b18.name: Hrodloc the Cleaver"
-        },
-        {
-          "token": "Phiscode",
-          "count": 4,
-          "example": "items.phiscode-the-cynic-b18.name: Phiscode, the Cynic"
-        },
-        {
-          "token": "Murag",
-          "count": 4,
-          "example": "items.merciless-murag-b18.name: Merciless Murag"
-        },
-        {
-          "token": "Mucklechuck",
-          "count": 4,
-          "example": "items.the-mucklechuck-b18.name: The Mucklechuck"
-        },
-        {
-          "token": "Hekestreon",
-          "count": 4,
-          "example": "items.the-hekestreon-b18.name: The Hekestreon"
-        },
-        {
-          "token": "Bloodrazor",
-          "count": 4,
-          "example": "items.bloodrazor-b16.name: Bloodrazor"
-        },
-        {
-          "token": "Vargus",
-          "count": 4,
-          "example": "items.vargus-the-beast-b16.name: Vargus, the Beast"
-        },
-        {
-          "token": "Korrigan",
-          "count": 4,
-          "example": "items.korrigan-the-soul-whip-b16.name: Korrigan, the Soul Whip"
-        },
-        {
-          "token": "Greigradamus",
-          "count": 4,
-          "example": "items.greigradamus-the-vanguard-b16.name: Greigradamus, the Vanguard"
-        },
-        {
-          "token": "Aalzaraad",
-          "count": 4,
-          "example": "items.aalzaraad-b16.name: Aalzaraad"
-        },
-        {
-          "token": "Nadaereon",
-          "count": 4,
-          "example": "items.nadaereon-b16.name: Nadaereon"
-        },
-        {
-          "token": "Wujcik",
-          "count": 4,
-          "example": "items.western-empire-b08.description: riptions By Siembieda & Wujcik Western Empire Western "
-        },
-        {
-          "token": "Koerdian",
-          "count": 4,
-          "example": "locations.koerdian-mountains-b14.name: Koerdian Mountains"
-        },
-        {
-          "token": "Tarldet",
-          "count": 4,
-          "example": "locations.the-tarldet-plains-b14.name: The Tarldet Plains"
-        },
-        {
-          "token": "Segamu",
-          "count": 4,
-          "example": "locations.mad-dogs-of-war-ore-state-b22.summary:  and clothing. Capital: Segamu (6,000: 2,000 Orcs, 3,0"
-        },
-        {
-          "token": "Shambler",
-          "count": 3,
-          "example": "creatures.maxpary-shambler-undead-b03.name: Maxpary Shambler/Undead"
-        },
-        {
-          "token": "Timrek",
-          "count": 3,
-          "example": "creatures.timrek-b03.name: Timrek"
-        },
-        {
-          "token": "Waterbat",
-          "count": 3,
-          "example": "creatures.waterbat-b03.name: Waterbat"
-        },
-        {
-          "token": "Mantus",
-          "count": 3,
-          "example": "creatures.gargoylites-b01.summary: elphegor Four demon Bee Mantus Mania Murmur Mormo Abra"
-        },
-        {
-          "token": "Lhotses",
-          "count": 3,
-          "example": "creatures.lhotse-b20.attacks_per_melee: is the absolute fastest Lhotses can move. Striking or d"
-        },
-        {
-          "token": "Iceball",
-          "count": 3,
-          "example": "spells.iceball-invocation-b18.name: Iceball"
-        },
-        {
-          "token": "Frostfire",
-          "count": 3,
-          "example": "spells.frostfire-invocation-b18.name: Frostfire"
-        },
-        {
-          "token": "Tristine",
-          "count": 3,
-          "example": "skills.history.description: liarity with the famous Tristine Chronicles."
-        },
-        {
-          "token": "Cherubot",
-          "count": 3,
-          "example": "items.cherubot-rope-b01.name: Cherubot Rope"
-        },
-        {
-          "token": "Hemitite",
-          "count": 3,
-          "example": "items.hemitite-b01.name: Hemitite"
-        },
-        {
-          "token": "Cephestrecel",
-          "count": 3,
-          "example": "items.cephestrecel-b18.name: Cephestrecel"
-        },
-        {
-          "token": "Mridlis",
-          "count": 3,
-          "example": "items.mridlis-the-foehammer-b16.name: Mridlis, the Foehammer"
-        },
-        {
-          "token": "Castlerake",
-          "count": 3,
-          "example": "items.price-b04.description:  price when it comes to Castlerake, or any of Castlerake's"
-        },
-        {
-          "token": "Highback",
-          "count": 3,
-          "example": "items.danzi-chuna-cloth-b17.description: western sections of the Highback Plains. The cotton-like"
-        },
-        {
-          "token": "Exarchs",
-          "count": 3,
-          "example": "deities.tolmet-b04.summary: Suffragans are to Exarchs as Exarchs are to pries"
-        },
-        {
-          "token": "Zandragal",
-          "count": 3,
-          "example": "deities.kym-nark-mar-b04.summary: Plenty for Zandragal, because it was all abo"
         }
       ]
     },
     "toc_entries": {
-      "oov_lowercase_mixed_unique": 0,
-      "oov_lowercase_mixed_occ": 0,
-      "top_oov_lowercase_mixed": []
+      "oov_lowercase_mixed_unique": 3,
+      "oov_lowercase_mixed_occ": 5,
+      "top_oov_lowercase_mixed": [
+        [
+          "Knights-Fossar",
+          2
+        ],
+        [
+          "Knight-Fossar",
+          2
+        ],
+        [
+          "Nar-Rabium",
+          1
+        ]
+      ]
     },
     "rules_issues": {
       "oov_lowercase_mixed_unique": 0,
@@ -863,13 +1019,49 @@
       "top_oov_lowercase_mixed": []
     },
     "book_pages": {
-      "total_words": 3338862,
-      "oov_lowercase_mixed_unique": 1460,
-      "oov_lowercase_mixed_occ": 2072,
-      "oov_lowercase_mixed_per_1k": 0.621,
+      "total_words": 3548159,
+      "oov_lowercase_mixed_unique": 2137,
+      "oov_lowercase_mixed_occ": 3365,
+      "oov_lowercase_mixed_per_1k": 0.948,
       "top_oov_lowercase_mixed": [
         [
+          "Knights-Fossar",
+          147
+        ],
+        [
+          "Nar-Rabium",
+          61
+        ],
+        [
+          "vidual",
+          13
+        ],
+        [
+          "dividual",
+          12
+        ],
+        [
+          "Knight-Fossar",
+          12
+        ],
+        [
+          "acter",
+          10
+        ],
+        [
+          "sters",
+          10
+        ],
+        [
+          "cially",
+          10
+        ],
+        [
           "acba",
+          9
+        ],
+        [
+          "tals",
           9
         ],
         [
@@ -886,6 +1078,10 @@
         ],
         [
           "riggings",
+          7
+        ],
+        [
+          "waterskins",
           7
         ],
         [
@@ -917,6 +1113,18 @@
           7
         ],
         [
+          "rior",
+          7
+        ],
+        [
+          "imper",
+          7
+        ],
+        [
+          "vious",
+          7
+        ],
+        [
           "energization",
           6
         ],
@@ -945,11 +1153,19 @@
           6
         ],
         [
+          "sions",
+          6
+        ],
+        [
           "GateFort",
           6
         ],
         [
           "Tri-Ellak",
+          6
+        ],
+        [
+          "dition",
           6
         ],
         [
@@ -961,7 +1177,35 @@
           6
         ],
         [
+          "waterskin",
+          6
+        ],
+        [
+          "Nar-Rabium’s",
+          6
+        ],
+        [
+          "adventur",
+          6
+        ],
+        [
+          "DeSilca",
+          6
+        ],
+        [
+          "cipient",
+          6
+        ],
+        [
+          "ognize",
+          6
+        ],
+        [
           "rudimentaries",
+          5
+        ],
+        [
+          "derness",
           5
         ],
         [
@@ -969,104 +1213,16 @@
           5
         ],
         [
-          "shapechanging",
+          "surcoat",
           5
-        ],
-        [
-          "dragonkind",
-          5
-        ],
-        [
-          "d’Fingal",
-          5
-        ],
-        [
-          "Anhur-Mykll",
-          5
-        ],
-        [
-          "cherubot",
-          5
-        ],
-        [
-          "yerselves",
-          5
-        ],
-        [
-          "La-Shalla",
-          5
-        ],
-        [
-          "negin",
-          5
-        ],
-        [
-          "Ta'Thain",
-          5
-        ],
-        [
-          "spellbooks",
-          5
-        ],
-        [
-          "Shuru-Han",
-          5
-        ],
-        [
-          "SixThree",
-          5
-        ],
-        [
-          "ThreeFive",
-          5
-        ],
-        [
-          "il'Vaas",
-          5
-        ],
-        [
-          "Nar-Rabium",
-          4
-        ],
-        [
-          "witchs",
-          4
-        ],
-        [
-          "recoveryfrom",
-          4
-        ],
-        [
-          "acter",
-          4
-        ],
-        [
-          "metamorphs",
-          4
-        ],
-        [
-          "Gluuhaug-Regult",
-          4
-        ],
-        [
-          "Serauhaug-Regult",
-          4
-        ],
-        [
-          "Telnesta-Regult",
-          4
-        ],
-        [
-          "Quel-Regult",
-          4
-        ],
-        [
-          "Quel-Gulnau",
-          4
         ],
         [
           "MercTown",
-          4
+          5
+        ],
+        [
+          "shapechanging",
+          5
         ]
       ]
     }

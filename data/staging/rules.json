@@ -16,7 +16,7 @@
     "master_page": "M-0050",
     "master_page_end": "M-0051",
     "raw_excerpt": "Eight Attributes (and bonuses)\nStep 2: Hit Points and S.D.C.\nStep 3: How to Determine Psionic Powers\nStep 4: Selecting a Race and Occupational Character Classes\nStep 5: Equipment and Money\nStep 6: Rounding Out One's Character\n\nStep 1:\nThe Eight Attributes\n& Attribute Bonuses\n\nThe first step in creating a character is to roll up the eight attributes: I.Q., M.E., M.A., P.S., P.P., P.E., P.B., and Spd.\n\nThe eight attributes represent your character's natural mental and physical abilities. Some of the physical skills, races, O.C.C. bonuses, and superhuman abilities will increase a character's physical attributes, so it may be wise to write them in pencil until all modifiers and bonuses are accounted for.\n\nThree six-sided dice are rolled to determine each attribute for a typical human, but some of the non-human characters may get a fewer or greater number of dice to roll. In addition to the racial character summary chart in this section, each description of the many races will indicate how many dice to roll for each attribute. For example, an orc only rolls two six-sided (2D6) dice to det",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "attribute-bonus-chart",
@@ -453,7 +453,7 @@
     "master_page": "M-0191",
     "master_page_end": null,
     "raw_excerpt": "Saving Throws Against Psionic Attacks\nPsionic attacks which assail the mind, emotions, or physiology of a person can always be fought off through the force of one's own will and mental endurance. Psionic attacks that fall into this category include empathy, empathic transmission, mind wipe, telepathy, hypnotic suggestion, and bio-manipulation. Some psionic attacks for which there is no saving throw include levitation, pyrokinesis, telekinesis, presence sense, healing touch, force field, and mind bolt. However, a parry or dodge may be appropriate in some cases, like dodging a mind bolt or telekinetic attack.\nAll saving throws are made with a 20 sided-die. Non-psionic characters must roll a 15 or higher to save vs psionic attack. Minor and Major psionic individuals must roll a 12 or higher to save. Master psionic characters, including all psychic O.C.C.s or P.C.C.s, need to roll a 10 or higher to save. Note: Be certain to add any possible bonuses from the M.E. attribute and/or any other sources of psychic protection.\n\nThe Influence of Ley Line Energy\nRange and duration are increased by",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "how-magic-works-p-p-e-sources",
@@ -472,7 +472,7 @@
     "master_page": "M-0215",
     "master_page_end": "M-0216",
     "raw_excerpt": "Magic\n\nDesign Note: Throughout this section, magic is treated as a real, existing force, complete with theories and history. This is done for dramatic purposes. We must again express that The Palladium Fantasy RPG is a purely fictional work and has absolutely no bearing on the real world!\nThe magic system of the Second Edition is reasonably simple and basically the same as those found in other popular Palladium Books RPGs, including Rifts®, Nightbane™, Beyond the Supernatural™, and Heroes Unlimited™.\n\nHow does Magic Work?\nThe basic concepts behind magic are simple. First, magic is very real. It is a natural force that has existed since the dawn of time. On Earth, it is possible that ancient humans, like the mysterious builders of Stonehenge, the pyramids, and other megaliths, understood magic and could perform great feats of magic. However, Earth humans lost the secrets of magic and turned to science. Over the generations, magic became a myth, an element in the pages of fantasy and science fiction, nothing more.\nOn the Palladium World, magic energy is very real and continues to ebb a",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "ley-lines-nexus-points-and-p-p-e",
@@ -605,6 +605,51 @@
     "master_page": "M-4422",
     "master_page_end": "M-4424",
     "raw_excerpt": "unstable” (see below for details). 67-00% the spell is “weak” (see below for details).\n\nFailure: If the spell design experiment was a failure, try figuring out another word sequence (#3). If that fails, try (#3) again. If that fails, start back from the beginning (#2), as previously described.\n\nElements of Spell Design:\n\nBenchmarking makes balanced spells. As a player or G.M., when you create a new spell, you are going to have a pretty clear idea of what precisely you want to happen, but not necessarily all the fiddly bits like range, duration, and P.P.E. The best way to do this is to “benchmark” the spell, which means you compare it to a similar spell and figure out what equivalent level it is, what similar features (range, etc.) it should have, and so on. Damage and P.P.E. cost are your best measuring stick for determining the level of a new spell and its P.P.E. cost.\n\nFiguring out a spell’s level and P.P.E. cost. In general, spell level represents complexity, while P.P.E. cost represents spell power. While there are a couple oddball spells for every spell level, most spells of a c",
+    "megaverse_leak_flag": 0
+  },
+  {
+    "slug": "perception-rolls-2nd-edition-core-rule-b24",
+    "name": "Perception Rolls (2nd Edition Core Rule)",
+    "rule_category": "skills",
+    "summary": "Perception Rolls to figure out clues, follow trails, and find the target of his wrath or means to satisfy his hunger, only it is never enough or is replaced by a new hunger. +1 on initiative, +1 to strike, +1 to roll with punch/fall/impact, +1 to save vs poison and Mind Control, impervious to possession, +30% to save vs coma/death, and is ruthless and relentless in his quest. Skills: Prowl 75%, Surveillance 70%, Track Humanoids 65% (+10% when it is the target of revenge), and Concealment 60%.",
+    "mechanics_json": null,
+    "body_text": "Perception Rolls to figure out clues, follow trails, and find the target of his wrath or means to satisfy his hunger, only it is never enough or is replaced by a new hunger. +1 on initiative, +1 to strike, +1 to roll with punch/fall/impact, +1 to save vs poison and Mind Control, impervious to possession, +30% to save vs coma/death, and is ruthless and relentless in his quest. Skills: Prowl 75%, Surveillance 70%, Track Humanoids 65% (+10% when it is the target of revenge), and Concealment 60%. Hero Slayer: This dark Blessing fuels the recipient’s disdain and revulsion of heroes. It is more than brute strength and endurance, it includes being ruthless and without mercy, and encourages torture and other acts of cruelty. Bonuses: +2 to Perception Rolls to recognize heroes of good alignment, fatigues at half the usual rate and recovers twice as fast, also recovers Hit Points, S.D.C., P.P.E. and I.S.P. twice as quickly, +1 one melee attack, +1D6 to damage the forces of good and light with all attacks be it by fist or weapon and whether the opponent is mortal, a creature of magic, or supernatural being. Note: If a mage, the damage bonus applies to spells as well as physical attacks, and the magic user enjoys a +10 P.P.E. bonus for the duration of the Blessing. Same for psychics, but they get +10 I.S.P. The same for Clergy, but they get +6 P.P.E., and a +10% bonuses that their god hears and answers their prayers. Skills/Abilities: Lore: Religion 80%, Lore: Demons & Monsters 75%, and Lore: Magic 70%. Perception Rolls The Perception Roll first appeared in the Nightbane® RPG as a means to simulate the five senses – sight, hearing, smell, taste, and touch – and situations requiring a character to notice something. It is a fun tool the G.M. can use to determine whether a.",
+    "book_code": "B24",
+    "src_pdf_page": 208,
+    "printed_page": 207,
+    "master_page": "M-4669",
+    "master_page_end": "M-4670",
+    "raw_excerpt": "Bonuses: Driven by hate provides +3 on Perception Rolls to \nfigure out clues, follow trails, and find the target of his wrath or \nmeans to satisfy his hunger, only it is never enough or is replaced \nby a new hunger. +1 on initiative, +1 to strike, +1 to roll with \npunch/fall/impact, +1 to save vs poison and Mind Control, imper-\nvious to possession, +30% to save vs coma/death, and is ruthless \nand relentless in his quest.\nSkills: Prowl 75%, Surveillance 70%, Track Humanoids 65% \n(+10% when it is the target of revenge), and Concealment 60%.\nHero Slayer: This dark Blessing fuels the recipient’s disdain \nand revulsion of heroes. It is more than brute strength and endur-\nance, it includes being ruthless and without mercy, and encour-\nages torture and other acts of cruelty.\nBonuses: +2 to Percep",
+    "megaverse_leak_flag": 0
+  },
+  {
+    "slug": "champions-of-the-gods-game-mechanics-b24",
+    "name": "Champions of the Gods (Game Mechanics)",
+    "rule_category": "gm_guidance",
+    "summary": "Champion of the Gods. To those few, but special people, the lost gods may communicate through signs and omens, dreams and visions. They may go so far as to give a hero, Champion, or someone they believe has a special destiny, a Blessing, or provide an artifact or a Holy Weapon for a holy quest – or more likely the knowledge of where to find such a treasure. The Fading and Forgotten gods are also more likely to respond to the prayers of their.",
+    "mechanics_json": null,
+    "body_text": "Champion of the Gods. To those few, but special people, the lost gods may communicate through signs and omens, dreams and visions. They may go so far as to give a hero, Champion, or someone they believe has a special destiny, a Blessing, or provide an artifact or a Holy Weapon for a holy quest – or more likely the knowledge of where to find such a treasure. The Fading and Forgotten gods are also more likely to respond to the prayers of their Champions, Priests, and newly recruited worshipers in a time of need, especially if it advances the deity’s own agenda or it will help to rekindle his memory in the hearts and minds of mortals. Unless there is someone telling people myths and legends about the deity, and singing his praises in story, poems, and songs, it is nearly impossible to recruit new followers or remind the world of his existence. The only way for a deity or a pantheon of gods to be reborn in the realm of mortals is for that being to be rediscovered, acknowledged and worshiped by the people of that world. And not by a small group of people, but tens of thousands or millions, or billions are even better. The challenge becomes how is that possible when a god is already forgotten, or worshiped by a tiny handful of devotees. It is a feat made all the more difficult in a world where technology is primitive and communication is mainly limited to word of mouth. Difficult, but not impossible. This is where a Champion of the Gods comes into play. A Forgotten god needs a hero to do great things in his name and to shout his name for all to hear. A traveling salesman to spread the word and display great feats of heroism and the miraculous so that people are wowed and seek to learn more about the deity who, through his Champion, has come to help them. Champion of the Gods.",
+    "book_code": "B24",
+    "src_pdf_page": 77,
+    "printed_page": 76,
+    "master_page": "M-4538",
+    "master_page_end": "M-4544",
+    "raw_excerpt": "in a noticeable way and to search for a Champion of the Gods. \nTo those few, but special people, the lost gods may communi-\ncate through signs and omens, dreams and visions. They may \ngo so far as to give a hero, Champion, or someone they believe \nhas a special destiny, a Blessing, or provide an artifact or a Holy \nWeapon for a holy quest – or more likely the knowledge of where \nto find such a treasure. The Fading and Forgotten gods are also \nmore likely to respond to the prayers of their Champions, Priests, \nand newly recruited worshipers in a time of need, especially if \nit advances the deity’s own agenda or it will help to rekindle his \nmemory in the hearts and minds of mortals. Unless there is some-\none telling people myths and legends about the deity, and singing \nhis praises in story",
+    "megaverse_leak_flag": 0
+  },
+  {
+    "slug": "deific-curses-removing-a-curse-b24",
+    "name": "Deific Curses & Removing a Curse",
+    "rule_category": "magic",
+    "summary": "Curses While the Gods of Light and most deities do not usually lash out at people — the gods are usually very subtle and almost invisible, leaving people to the fates of their own making — some of the Gods of Darkness are petty and vindictive, while others are pranksters who like to cause trouble for mortals. Just as beneficent gods can bestow a Blessing, a god, especially a dark god, may curse those who provoke them or earn their ire. Such.",
+    "mechanics_json": null,
+    "body_text": "Curses While the Gods of Light and most deities do not usually lash out at people — the gods are usually very subtle and almost invisible, leaving people to the fates of their own making — some of the Gods of Darkness are petty and vindictive, while others are pranksters who like to cause trouble for mortals. Just as beneficent gods can bestow a Blessing, a god, especially a dark god, may curse those who provoke them or earn their ire. Such deities may make the lives of the mortals to whom they take a disliking, and especially servants whom they consider to be a disappointment, failure, or traitor, miserable and tormented via a curse. Such curses are usually limited to the deity’s Champions, allies, servants, minions, priests, and elite worshipers who annoy or fail them, not innocent bystanders, common worshipers, noble heroes, or even enemies — UNLESS such heroes humiliate and disrespect the god in person, right to his or her face. A curse may also be inflicted upon any character who comes into direct physical contact with an evil and hostile god, or to someone who attempts to engage a god in any kind of psionic link or magical communion. Opening oneself up to the wicked deity for any reason, even something as simple as trying to read a deity’s mind or the performance of a Mind Bond, let alone a foolish attempt to mentally possess, charm, dominate, or control a deity, even his avatar, can result in receiving a curse. No saving throw when opened and connected to a deity. Note: Demon and Deevil Lords are considered dark gods, as are Alien Intelligences and Vampire Intelligences. Duration of a Curse Duration of a Simple Curse: 2D6+24 hours. The dark god or trickster deity just wants to lash out, make a point, or have a little cruel fun, so the curse lasts for only 2D6+24.",
+    "book_code": "B24",
+    "src_pdf_page": 90,
+    "printed_page": 89,
+    "master_page": "M-4551",
+    "master_page_end": "M-4554",
+    "raw_excerpt": "Curses\nWhile the Gods of Light and most deities do not usually lash \nout at people — the gods are usually very subtle and almost invis-\nible, leaving people to the fates of their own making — some of \nthe Gods of Darkness are petty and vindictive, while others are \npranksters who like to cause trouble for mortals. Just as benefi-\ncent gods can bestow a Blessing, a god, especially a dark god, \nmay curse those who provoke them or earn their ire. Such deities \nmay make the lives of the mortals to whom they take a disliking, \nand especially servants whom they consider to be a disappoint-\nment, failure, or traitor, miserable and tormented via a curse.\nSuch curses are usually limited to the deity’s Champions, al-\nlies, servants, minions, priests, and elite worshipers who annoy \nor fail them, not",
     "megaverse_leak_flag": 0
   }
 ]

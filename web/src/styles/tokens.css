@@ -2414,3 +2414,421 @@ textarea {
     overflow: visible;
   }
 }
+
+/* ============================================================================
+   CREATURE RAPID STAT & COMBAT-READY GENERATORS
+   ============================================================================ */
+
+.creature-gen-panel {
+  margin: 18px 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.creature-gen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-folio);
+}
+
+.creature-gen-tabs {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.creature-gen-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.creature-gen-tab:hover {
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.creature-gen-tab.active {
+  background: var(--accent-prussian);
+  border-color: var(--accent-prussian);
+  color: #ffffff;
+}
+
+.creature-gen-sub {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.creature-gen-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+}
+
+.creature-gen-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.creature-gen-field .select-field {
+  height: 30px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+}
+
+.creature-gen-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  padding-bottom: 4px;
+  cursor: pointer;
+}
+
+.creature-gen-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.creature-gen-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.creature-gen-card,
+.creature-combat-card {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-folio);
+  padding: 11px 12px;
+}
+
+.creature-combat-card.status-bloodied {
+  border-color: #d97706;
+  background: #fffbeb;
+}
+
+.creature-combat-card.status-incapacitated {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.creature-combat-card.status-dead {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+  opacity: 0.72;
+}
+
+.creature-gen-card-head,
+.creature-combat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+
+.creature-combat-title,
+.creature-combat-quick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.combat-init-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-prussian);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.combat-status-pill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  border: 1px solid var(--border-hairline);
+}
+
+.combat-status-pill.status-active {
+  background: var(--status-verified-tint);
+  color: #144d33;
+}
+
+.combat-status-pill.status-bloodied {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.combat-status-pill.status-incapacitated,
+.combat-status-pill.status-dead {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.creature-pool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.creature-pool-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+}
+
+.creature-pool-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.creature-pool-cell strong {
+  font-size: 1.05rem;
+  color: var(--ink-primary);
+}
+
+.creature-pool-formula {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.creature-attr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 6px;
+}
+
+.creature-attr-cell {
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+}
+
+.creature-attr-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.creature-attr-key {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.creature-attr-val {
+  font-size: 0.96rem;
+  color: var(--accent-prussian);
+}
+
+.creature-attr-formula {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.creature-attr-bonus {
+  font-size: 0.71rem;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+.creature-gen-note {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.creature-round-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  padding: 4px 2px;
+}
+
+.combat-mod-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 6px 9px;
+  margin-bottom: 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 0.77rem;
+  color: var(--ink-secondary);
+}
+
+.combat-trackers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.combat-tracker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.combat-tracker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 118px;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.combat-bar {
+  flex: 1 1 90px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border-hairline);
+  overflow: hidden;
+}
+
+.combat-bar-fill {
+  height: 100%;
+  transition: width 150ms ease;
+}
+
+.combat-bar-fill.hp {
+  background: #b91c1c;
+}
+
+.combat-bar-fill.sdc {
+  background: var(--accent-prussian);
+}
+
+.combat-tracker-btns {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.combat-mini-btn {
+  padding: 2px 6px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.combat-mini-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.combat-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.combat-ar-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.combat-mini-input {
+  width: 78px !important;
+  height: 28px !important;
+  padding: 2px 6px !important;
+  font-size: 0.76rem !important;
+}
+
+.combat-attack-btns {
+  display: inline-flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.combat-attack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid var(--accent-prussian-border);
+  border-radius: var(--radius-sm);
+  background: var(--accent-prussian-tint);
+  color: var(--accent-prussian);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.combat-attack-chip:hover {
+  background: var(--accent-prussian);
+  color: #ffffff;
+}
+
+.combat-last-note {
+  margin-top: 7px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.76rem;
+  color: var(--ink-primary);
+}

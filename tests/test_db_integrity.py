@@ -185,19 +185,19 @@ class TestPopulatedDatabase(unittest.TestCase):
             "SELECT COUNT(*) FROM book_pages_fts"
         ).fetchone()[0]
 
-        self.assertEqual(sources, 23)
-        self.assertEqual(dividers, 23)
-        self.assertEqual(content_pages, 4403)
-        self.assertEqual(pages, 4426)
-        self.assertEqual(tocs, 3801)
-        self.assertEqual(fts_pages, 4426)
+        self.assertEqual(sources, 24)
+        self.assertEqual(dividers, 24)
+        self.assertEqual(content_pages, 4633)
+        self.assertEqual(pages, 4657)
+        self.assertEqual(tocs, 4000)
+        self.assertEqual(fts_pages, 4657)
 
     def test_master_page_continuity(self) -> None:
         min_mp, max_mp, cnt = self.conn.execute(
             "SELECT MIN(master_page), MAX(master_page), COUNT(*) FROM book_pages"
         ).fetchone()
         self.assertEqual(min_mp, 35)
-        self.assertEqual(max_mp, 4460)
+        self.assertEqual(max_mp, 4691)
         self.assertEqual(cnt, max_mp - min_mp + 1)
 
     def test_megaverse_leak_flags_well_formed(self) -> None:

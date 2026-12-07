@@ -184,7 +184,7 @@ test('Live HTTP API: /api/v1/wiki/status, /network, /inconsistencies, and enrich
     const statusRes = await fetch(`${baseUrl}/api/v1/wiki/status`);
     assert.equal(statusRes.status, 200);
     const status = await statusRes.json();
-    assert.equal(status.node_count, 2355);
+    assert.equal(status.node_count, 2467);
     assert.ok(status.edge_count > 4000);
     assert.equal(status.version_hash.length, 16);
 
@@ -192,7 +192,7 @@ test('Live HTTP API: /api/v1/wiki/status, /network, /inconsistencies, and enrich
     assert.equal(netRes.status, 200);
     const net = await netRes.json();
     assert.equal(net.subject_groups.length, 8);
-    assert.equal(net.nodes.length, 2355);
+    assert.equal(net.nodes.length, 2467);
     assert.ok(net.edges.length > 4000);
     assert.equal(status.edge_count, net.edges.length, 'wiki/status and wiki/network edge_count must match');
     assert.equal(net.meta.edge_count, net.edges.length);
@@ -244,7 +244,7 @@ test('Static bundle: wiki_network.json matches live DB parity', () => {
   const data = JSON.parse(fs.readFileSync(p, 'utf8'));
   const manifest = JSON.parse(fs.readFileSync(mp, 'utf8'));
   assert.equal(data.subject_groups.length, 8);
-  assert.equal(data.nodes.length, 2355);
+  assert.equal(data.nodes.length, 2467);
   assert.ok(data.edges.length > 4000);
   assert.equal(manifest.stats.wiki_links, data.edges.length, 'manifest.stats.wiki_links must match wiki_network.json');
   assert.equal(manifest.stats.wiki_version, data.meta.version_hash);

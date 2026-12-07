@@ -21,6 +21,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from etl.load_staging_to_sqlite import (  # noqa: E402
     ENUM_DEFAULTS,
+    FOREIGN_QUARANTINE_PAGES,
     load_page_lookup,
     load_table_staging,
     parse_master_page,
@@ -132,11 +133,12 @@ class TestEtlCore(unittest.TestCase):
                         f"{table}[{idx}] ({rec.get('name')}) raw_excerpt is not verbatim substring of {mref}",
                     )
 
-                    if bp_leak == 1:
+                    self.assertIn(rec.get("megaverse_leak_flag"), (0, 1))
+                    if bp_src is not None and (bp_book, int(bp_src)) in FOREIGN_QUARANTINE_PAGES:
                         self.assertEqual(
                             rec.get("megaverse_leak_flag"),
                             1,
-                            f"{table}[{idx}] ({rec.get('name')}) on leaked page {mref} must have megaverse_leak_flag=1",
+                            f"{table}[{idx}] ({rec.get('name')}) on foreign quarantine page {mref} must have megaverse_leak_flag=1",
                         )
 
     def test_enum_and_check_constraints(self) -> None:

@@ -27,6 +27,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from etl.load_staging_to_sqlite import (  # noqa: E402
     ENUM_DEFAULTS,
+    FOREIGN_QUARANTINE_PAGES,
     load_page_lookup,
     load_table_staging,
 )
@@ -118,11 +119,14 @@ class TestEtlWorld(unittest.TestCase):
 
                 leak = rec.get("megaverse_leak_flag")
                 self.assertIn(leak, (0, 1))
-                if bp["megaverse_leak_flag"] == 1:
+                if (
+                    bp["src_pdf_page"] is not None
+                    and (bp["book_code"], int(bp["src_pdf_page"])) in FOREIGN_QUARANTINE_PAGES
+                ):
                     self.assertEqual(
                         leak,
                         1,
-                        f"{table}[{idx}] ({rec['name']}) missed page megaverse_leak_flag=1",
+                        f"{table}[{idx}] ({rec['name']}) missed foreign quarantine page megaverse_leak_flag=1",
                     )
 
     def test_enum_and_numeric_constraints(self) -> None:

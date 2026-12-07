@@ -677,7 +677,7 @@
     "master_page": "M-0204",
     "master_page_end": null,
     "raw_excerpt": "Astral Projection\nRange: Self\nDuration: 5 minutes per level of experience.\nI.S.P.: 8\nThrough intense concentration/meditation (4D4 minutes of preparation), the psychic can free his mind, or inner self, from his physical body. This psychic inner self is the astral body, a whitish, transparent, ghostly image of the character's physical form. A long silver thread or cord connects the astral body with its physical self. If the cord is severed, the character is likely to die of sudden shock as body and soul are torn asunder. There is only a 30% chance the astral self can locate its physical body without the silver umbilical cord (roll best 2 out of 3).\nThe physical body lapses into a coma-like trance when the astral self has left it. In this state the body is completely helpless. It can not walk, move or think; it's completely catatonic. Meanw",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "clairvoyance",
@@ -697,7 +697,7 @@
     "master_page": "M-0204",
     "master_page_end": null,
     "raw_excerpt": "Clairvoyance\nRange: Self; although the image could pertain to people or places thousands of miles away.\nDuration: 6D6 melee rounds.\nI.S.P.: 4\nBase Skill: 58%+2% per level of experience.\nClairvoyance enables the psychic to see or feel glimpses of the possible future. This is achieved through meditation or intense concentration in which the clairvoyant thinks about a particular person, event or place. Add +5% to the base skill if the person involved is a friend or loved one. Clairvoyance is unpredictable and cannot be turned on and off like a light bulb. Sometimes it works (if the roll is under the base skill) and sometimes it does not (when the roll is above the base skill).\n\n168",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "commune-with-animals",
@@ -1477,6 +1477,6 @@
     "master_page": "M-0214",
     "master_page_end": null,
     "raw_excerpt": "Pyrokinesis\nRange: Varies\nDuration: Varies\nI.S.P.: Varies\n\nPyrokinesis is a psychic power that gives a character the power to manipulate fire.\n\n1. Fire Resistant: The psychic can endure great heat and fire with minimal ill effect. Damage is reduced by half. Magic fires do full damage. Range: Self. Duration: 5 minutes per level of experience. I.S.P.: 2.\n\n2. Spontaneous Combustion: The ability to create a spark that will ignite combustible material, such as paper, old rags, dry grass, gasoline, hot coals, etc. Note: Human hair should not be considered a combustible material. This is a slow fire, starting with a tiny spark and grows. Initially, it is not a roaring blaze. Range: Can be ignited up to 30 feet away (9 m). Duration: Instant combustion; the fire will last and spread until it is put out or there is nothing to burn. I.S.P.: 2.\n\n3. F",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   }
 ]

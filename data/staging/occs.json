@@ -316,7 +316,7 @@
     "master_page": "M-0125",
     "master_page_end": "M-0126",
     "raw_excerpt": "Palladin O.C.C.\nAlignments: A palladin can be of any alignment; good, selfish, or evil. However, most palladins are principled, scrupulous, or aberrant (evil, but with a code of honor). These characters usually live by the letter of the Code of Chivalry, but even good palladins can be self-righteous, arrogant or snobbish and condescending. Just because a character is good doesn't mean he or she doesn't have foibles and idiosyncrasies. Diabolic, miscreant and anarchist palladins are comparatively uncommon, but they do exist. These treacherous and cruel warriors have little regard for life, disregard the Code of Chivalry, and engage in acts of deceit, betrayal, revenge, torture, and murder. They are sometimes considered anti-palladins; even aberrant palladins view these villains with contempt and revulsion.\nAttributes required: I.Q. 10, P.S. 12, P.P. 12, P.E. 10\nO.C.C. Skills:\nDance (+10%)",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "ranger-o-c-c",
@@ -651,7 +651,7 @@
     "master_page": "M-0143",
     "master_page_end": "M-0144",
     "raw_excerpt": "Wizard O.C.C. Skills & Abilities:\n\nRecognize enchantment: Just as a doctor can recognize flu symptoms and disease, the wizard can recognize the influence of magic that charms, hypnotizes, or otherwise causes mind control (including trances, domination, compulsion, quest, etc.). This ability also includes identifying magic sickness, curses, the effects of faerie food and faerie magic, and supernatural or magic possession. Illusions, metamorphosis, and psionic powers do not count as enchantment. Base Skill: 35% +5% per level of experience.\n\nRecognize magic: The wizard has a certain percentage chance to recognize a magic item by shape, inscription, magic symbols or intuition (gut feeling). It's important to understand that while the character may know something has magical properties, he does not know what powers the item may have or how to use it. Base Skill: 20% +5% per level of experienc",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "warlock-o-c-c",
@@ -689,7 +689,7 @@
     "master_page": "M-0147",
     "master_page_end": "M-0148",
     "raw_excerpt": "Warlock O.C.C.\nAlignment: Any. Although the elemental forces to which the warlock is linked may be very chaotic and freewheeling, the character can be any alignment. Remember, the concept of alignments and laws are unfathomable to true elementals who are generally of an anarchist alignment.\nAttribute Requirements: I.Q. 6 or higher, M.E. 10 to choose one elemental force, or I.Q. 12 and M.E. 14 to choose two elemental forces.\nO.C.C. Skills:\nSpeaks two additional languages (+10%)\nLiterate in one language of choice (+10%)\nLore: Demon & Monster (+10%)\nLore: Faerie Folk (+5%)\nLand Navigation (+10%)\nWilderness Survival (+10%)\nW.P.: Select two of choice.\nHand to Hand: Basic\n\n111",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "witch-o-c-c",
@@ -1567,7 +1567,7 @@
     "master_page": "M-1963",
     "master_page_end": "M-1964",
     "raw_excerpt": "GLADIATOR\n\nGladiators are trained fighters. They learn all the warfare skills of soldiers, mercenaries and assassins. Yet they are also entertainers. Fighting in the arena has to be done with style; sword strokes aren't just accurate, they're also dramatic. The gladiator must be able to kill on cue, and has to be able to make it look funny, tragic or difficult according to the script. Sometimes the gladiator must act like an incompetent fool, killing the opponent only by accident or dumb luck. Other times it must look like a desperate battle, difficult and dangerous, even when the result is really already decided.\n\nCertain stage tricks are used to make everyone look good. Skins filled with animal blood are used to fake serious injuries, and every gladiator knows how to make a wound that looks serious, but is actually relatively harmless. Gladiators must also train with a variety of arms",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "actor-o-c-c-b09",
@@ -1781,7 +1781,7 @@
     "master_page": "M-2475",
     "master_page_end": "M-2476",
     "raw_excerpt": "tezcat person approaches the statue, it comes to life; identical to the Guardian Stones found in Adventures on the High Seas on page 43. Only priests are not attacked.\n\nTezcat Warrior\nOptional Player Character\n\nO.C.C.: Mercenary fighter/warrior, ranger, thief or assassin, but reduce the character's selection of elective skills by two.\nO.C.C. Jungle Skills: Tezcat warriors have the following skills in addition to their chosen O.C.C.: Hunting, wilderness survival (+10%), fashion tools (+5%), and use poison (+10%), plus the special skill of making and reading tezcat totem poles (35% plus 5% per level of experience).\nAlignments: Any, but most are selfish or evil.\nAttributes: The number of six-sided dice are designated: I.Q. 2D6+2, M.E. 2D6, M.A. 2D6, P.S. 3D6, P.P. 4D6, P.E. 3D6, P.B. 2D6, Spd. 3D6\nHit Points: Standard (N.P.C.: P.E.+20), A.R.: 4\nHorror Factor: 10\nP.P.E. (for Rifts or BTS): 3",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "tezcat-shaman-priest-o-c-c-b13",
@@ -1811,7 +1811,7 @@
     "master_page": "M-2476",
     "master_page_end": "M-2477",
     "raw_excerpt": "Tezcat Shaman & Priest O.C.C.\n\nThe following stats are for the classic tezcat tribal shaman. A traditional priest, druid, healer or mind mage can also be considered a shaman but he does not have the skills listed as follows.\nAlignments: Any, but most are selfish or evil.\nAttribute Requirements: I.Q. 9, M.E. 9 or higher, a high M.A. and P.P. are also helpful but not required.\nHit Points: Standard +10 points (N.P.C.: P.E.+30), A.R.: 4\nHorror Factor: 12,\nP.P.E. (for Rifts or BTS): 6D6X2, plus 8 per level of experience.\nNatural & Special Abilities: Nightvision 30 ft (9 m ), they are very agile, and good climbers.\nAttacks Per Melee: (As an N.P.C.) Two by bite doing 1D4 points of damage or claws doing 1D4 points of damage or by weapon or magic.\nMagic: See special abilities\nPsionics: Standard\nAverage Life Span: 65 years\nExperience Level of NPCs: The shaman is 1D4+4; the average priest 1D6.\nBeyo",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "nomadic-tribesman-o-c-c-b13",
@@ -2332,7 +2332,7 @@
     "master_page": "M-4405",
     "master_page_end": "M-4406",
     "raw_excerpt": "levels 1-3, but must always be offensive/combat in nature. Remember: A Priest is NOT a practitioner of magic. He does not understand how magic works, cannot learn new spells, and his P.P.E. base is less than true Men of Magic.\nO.C.C. Penalties for Warrior Priests: Reduce the skill bonuses of all O.C.C. Skills by half. Reduce the number of O.C.C. Related Skills by half and no skill bonuses apply. No Secondary Skills are available. Loses all Knowledge & Abilities of the Priest, except for Exorcism, Turn Dead and Spell Casting! Does not have the Healing Touch. Furthermore, reduce the Warrior Priest's rate of success with Special Prayers by half!\nSame modifications for Warrior Priests of Darkness except they also keep their Demon Familiar and get it one level sooner.\nScholar Priests. Many Priests devote themselves to the pursuit and preservation (and sometimes the concealment or hoarding) of",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "forsaken-mage-o-c-c-b23",
@@ -2369,7 +2369,7 @@
     "master_page": "M-4431",
     "master_page_end": "M-4432",
     "raw_excerpt": "Forsaken Mage O.C.C.\nAlignment: Any, but lean toward good and selfish.\nAttribute Requirements: I.Q. 10 or higher; a high P.E. is also recommended but is not a requirement.\nO.C.C. Skills:\nHorsemanship: General or Swimming (+10%)\nLanguages: Native Tongue at 90% plus one language of choice (+12%).\nLiteracy: One of choice (+8%).\nLore: Magic (+10%)\nLore: One of choice (+10%).\nMathematics: Basic (+10%)\nW.P.: One of choice.\n\n68",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "half-wizard-o-c-c-b23",
@@ -2408,6 +2408,62 @@
     "master_page": "M-4435",
     "master_page_end": "M-4436",
     "raw_excerpt": "symbols or intuition (gut feeling). It is important to understand that while the character may know something has magical properties, he does not know what powers the item may have or how to use it. Base Skill: 15% +5% per level of experience.\n\nTeach Spells: A Half Wizard may teach what he knows to others, including teaching the spells he knows to a Forsaken Mage or young apprentices. However, extreme caution and discretion is used.\n\n8. Magic Bonuses: Same as the Wizard: +1 to save vs magic at levels 3, 6, 9, 12 and 15 of his chosen, non-magical occupation; +3 to save vs Horror Factor (this may be in addition to any bonus from his profession).\n\nSpell Strength is the number others must save against when the character casts a spell, but since the Half Wizard stopped practicing magic at Level One, his Spell Strength is 12 and it does not improve with experience in his chosen, non-magical oc",
+    "megaverse_leak_flag": 0
+  },
+  {
+    "slug": "knight-fossar-o-c-c-b24",
+    "name": "Knight-Fossar O.C.C.",
+    "category": "men_of_arms",
+    "alignment_restriction": "Principled, Scrupulous, or Unprincipled alignment. Knights-Fossar are champions of good, and while some may become embittered over the years (Anarchist or Aberrant), there are few Anarchist or evil knights among the Order.",
+    "attribute_requirements": "I.Q. 9, P.S. 10, P.P. 12 and P.E. 9 or higher.",
+    "racial_restrictions": null,
+    "base_sdc": null,
+    "base_ppe": null,
+    "base_isp": null,
+    "hand_to_hand": "Expert, which can be changed to Hand to Hand: Martial Arts or Assassin (if evil) for the cost of one O.C.C. Related Skill.",
+    "occ_skills_json": [],
+    "occ_related_skills_note": "Select two other skills from the Communication skill category and five other skills at level one, plus select one additional skill at levels three, six, nine and twelve. All new skills start at level one proficiency. Communications: Any (+10%). Domestic.",
+    "secondary_skills_note": "The character also gets to select four Secondary Skills from the previous list at level one, and one additional skill at levels five, ten and fifteen. These are additional areas of knowledge that do not get the advantage of the bonus.",
+    "special_abilities_json": [],
+    "starting_equipment": "The Knights-Fossar use a variety of techniques to grant themselves stealth and secrecy, from simple tricks like basic camouflage, to soft-soled boots and wrapped armor to muffle sound, to enchantments that quiet their horses’ hooves. Their most potent magic, however, has been.",
+    "starting_money": null,
+    "xp_table_ref": "As per the Knight and Noble O.C.C. or Paladin, if the Fossarian is a Paladin. Starting",
+    "is_npc_only": 0,
+    "summary": "Knight-Fossar O.C.C. “Blessed is the blade that cuts down evil in any guise, and blessed is the hand that wields it. We are servants of the gods, and no king may command us. For the Titan! For the Garden! For the Glass Keep! For all that is good!” The Knights-Fossar and the Fossarian Wardens are not a standing army nor a police force. They have only taken to the field as a whole a few times in their entire history, and for centuries they operated completely in the shadows, with no formal connection to even the Imperial Court of Lopan, which functions as one of their patrons. They do not answer to a king or queen. That makes the Order of the Knights-Fossar one of the few independent combat forces in the world that is not a pirate or mercenary company, and not directly under the supervision and control of a.",
+    "book_code": "B24",
+    "src_pdf_page": 116,
+    "printed_page": 115,
+    "master_page": "M-4577",
+    "master_page_end": "M-4579",
+    "raw_excerpt": "Knight-Fossar O.C.C.\n“Blessed is the blade that cuts down evil in any guise, and \nblessed is the hand that wields it.\nWe are servants of the gods, and no king may command us. \nFor the Titan! For the Garden! For the Glass Keep! For all that \nis good!”\nThe Knights-Fossar and the Fossarian Wardens are not a stand-\ning army nor a police force. They have only taken to the field as \na whole a few times in their entire history, and for centuries they \noperated completely in the shadows, with no formal connection \nto even the Imperial Court of Lopan, which functions as one of \ntheir patrons. They do not answer to a king or queen. That makes \nthe Order of the Knights-Fossar one of the few independent com-\nbat forces in the world that is not a pirate or mercenary company, \nand not directly under the",
+    "megaverse_leak_flag": 0
+  },
+  {
+    "slug": "fossarian-warden-o-c-c-b24",
+    "name": "Fossarian Warden O.C.C.",
+    "category": "optional",
+    "alignment_restriction": "Any good alignment or Unprincipled. The Fossarians are pious men and women who seek to serve the gods and others before themselves, even if some are more.",
+    "attribute_requirements": "I.Q. 11 or higher, P.S. 10; a high M.A. and M.E. are helpful but not necessary.",
+    "racial_restrictions": null,
+    "base_sdc": null,
+    "base_ppe": null,
+    "base_isp": null,
+    "hand_to_hand": "Basic can be selected for the cost of one O.C.C. Related Skill, Expert for the cost of two, or Martial Arts for the cost of three O.C.C. Related Skills.",
+    "occ_skills_json": [],
+    "occ_related_skills_note": "Select five other skills at level one, plus select one additional skill at levels 3, 6, 9, and 12. All new skills start at level one proficiency. Communications: Any (+10%). Domestic: Any. Espionage: Forgery (+10% to recognize forgeries), only. Horsemanship.",
+    "secondary_skills_note": "The character also gets to select two Secondary Skills from the previous list at level one, and one additional skill at levels three, six and nine. These are additional areas of knowledge that do not get the advantage of the bonus listed.",
+    "special_abilities_json": [],
+    "starting_equipment": "One weapon for each W.P., two sets of clothing, a pair of boots, hat, belt, bedroll, backpack or satchel, one large sack, one medium sack, 1D4 small sacks, a waterskin, food rations for 1D4 weeks, 1D4 sticks of charcoal, 2D4 sticks of graphite (for writing and drawing), two crow.",
+    "starting_money": null,
+    "xp_table_ref": "As per Knight and Noble O.C.C. Starting",
+    "is_npc_only": 0,
+    "summary": "Fossarian Warden O.C.C. “Every mystery has its source, every myth its grain of truth. If we must question the gods themselves in order to make reason of the world, then the Garden is the place to start.” The Fossarian Wardens are the scholars and mystics who study the Garden of the Gods and try to make some sense of its supernatural properties. These men and women are explorers and skilled thinkers who have made their way to the Garden from a thousand different origins, some drawn to Lopan by divine providence, some by their own curiosity, and some actively recruited by the Knights-Fossar. Often found copying and combing through texts at the Solarium, Wardens are tasked with putting together some kind of time 119 well as their past history with the other gods and the various races of the world. To this end.",
+    "book_code": "B24",
+    "src_pdf_page": 119,
+    "printed_page": 118,
+    "master_page": "M-4580",
+    "master_page_end": "M-4582",
+    "raw_excerpt": "Fossarian Warden O.C.C.\n“Every mystery has its source, every myth its grain of truth. If \nwe must question the gods themselves in order to make reason of \nthe world, then the Garden is the place to start.”\nThe Fossarian Wardens are the scholars and mystics who \nstudy the Garden of the Gods and try to make some sense of its \nsupernatural properties. These men and women are explorers and \nskilled thinkers who have made their way to the Garden from a \nthousand different origins, some drawn to Lopan by divine provi-\ndence, some by their own curiosity, and some actively recruited \nby the Knights-Fossar.\nOften found copying and combing through texts at the Solari-\num, Wardens are tasked with putting together some kind of time",
     "megaverse_leak_flag": 0
   }
 ]

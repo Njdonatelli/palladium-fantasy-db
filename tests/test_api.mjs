@@ -203,16 +203,16 @@ test('Live DB: stats, sources, verbatim pages, and FTS5 search', async () => {
     const statsRes = await fetch(`${ctx.baseUrl}/api/v1/stats`);
     assert.equal(statsRes.status, 200);
     const stats = await statsRes.json();
-    assert.equal(stats.sources, 23);
-    assert.equal(stats.book_pages, 4426);
-    assert.equal(stats.toc_entries, 3801);
+    assert.equal(stats.sources, 24);
+    assert.equal(stats.book_pages, 4657);
+    assert.equal(stats.toc_entries, 4000);
     assert.ok(stats.megaverse_leaks > 0);
     assert.equal(typeof stats.counts.spells, 'number');
 
     const sourcesRes = await fetch(`${ctx.baseUrl}/api/v1/sources`);
     assert.equal(sourcesRes.status, 200);
     const sources = await sourcesRes.json();
-    assert.equal(sources.items.length, 23);
+    assert.equal(sources.items.length, 24);
     assert.equal(sources.items[0].code, 'B01');
 
     const sources1eRes = await fetch(`${ctx.baseUrl}/api/v1/sources?edition=1e`);
@@ -235,7 +235,7 @@ test('Live DB: stats, sources, verbatim pages, and FTS5 search', async () => {
     assert.equal(p2.master_page, 36);
     assert.equal(p2.prev_master_page, 35);
 
-    const pLastRes = await fetch(`${ctx.baseUrl}/api/v1/pages/M-4460`);
+    const pLastRes = await fetch(`${ctx.baseUrl}/api/v1/pages/M-4691`);
     assert.equal(pLastRes.status, 200);
     const pLast = await pLastRes.json();
     assert.equal(pLast.next_master_page, null);
@@ -261,7 +261,7 @@ test('Live DB: stats, sources, verbatim pages, and FTS5 search', async () => {
       const visRes = await fetch(`${ctx.baseUrl}/api/v1/visual-pages`);
       assert.equal(visRes.status, 200);
       const vis = await visRes.json();
-      assert.equal(vis.scanned_books, 23);
+      assert.equal(vis.scanned_books, 24);
       assert.ok(vis.visual_pages_total > 400);
       assert.ok(Array.isArray(vis.pages) && vis.pages.length === vis.visual_pages_total);
     } finally {

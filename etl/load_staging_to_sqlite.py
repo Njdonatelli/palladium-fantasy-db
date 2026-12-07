@@ -23,6 +23,18 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = PROJECT_ROOT / "data" / "palladium_fantasy.db"
 STAGING_DIR = PROJECT_ROOT / "data" / "staging"
 
+# Pages confirmed to be non-Palladium-Fantasy foreign material (e.g., B16 p.5-6
+# Nightbane Quick Find TOC mis-scans). Canon Palladium Fantasy pages that merely
+# contain parenthetical "Compatible with Rifts" / M.D.C. / Megaverse conversion
+# sidebars remain tracked on book_pages.megaverse_leak_flag without quarantining
+# canon Palladium Fantasy entities.
+FOREIGN_QUARANTINE_PAGES: frozenset[tuple[str, int]] = frozenset(
+    {
+        ("B16", 5),
+        ("B16", 6),
+    }
+)
+
 # Exact schema column specs per entity table (excluding id and created_at)
 TABLE_COLUMNS: dict[str, list[str]] = {
     "occs": [
@@ -573,7 +585,10 @@ def load_table_staging(
             suffix += 1
         seen_slugs.add(slug)
 
-        leak_flag = 1 if (int(bool(rec.get("megaverse_leak_flag", 0))) or bp_leak) else 0
+        is_foreign_page = (
+            bp_src is not None and (bp_book, int(bp_src)) in FOREIGN_QUARANTINE_PAGES
+        )
+        leak_flag = 1 if (int(bool(rec.get("megaverse_leak_flag", 0))) or is_foreign_page) else 0
         if leak_flag:
             leaked += 1
 

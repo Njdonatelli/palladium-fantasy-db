@@ -414,7 +414,11 @@ class TestLiveWikiNetworkIntegrity(unittest.TestCase):
         ).fetchone()
         self.assertIsNotNone(snap)
         self.assertEqual(len(snap[0]), 16)
-        self.assertEqual(snap[1], 2355)
+        total_entities = sum(
+            self.conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in wne.ENTITY_TABLES
+        )
+        self.assertEqual(snap[1], total_entities)
+        self.assertGreaterEqual(snap[1], 2467)
         self.assertGreater(snap[2], 4000)
         entity_edges = self.conn.execute(
             "SELECT COUNT(*) FROM entity_crossrefs "

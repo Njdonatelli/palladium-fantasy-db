@@ -35,7 +35,7 @@
     "master_ref": "M-0741",
     "master_page_end": null,
     "raw_excerpt": "Monsters\n\nAcid Lizard\n\nAcid lizards appear to be a small, harmless looking, green lizards with black and red patches of color behind their head. They are not aggressive and, in the wild, usually try to run away from predators or humanoid captors. However, acid lizards will fiercely defend their nests and attack when they feel cornered or threatened. This has made them a favored pet of merchants and bankers who will place one or two inside a box or drawer of valuables to protect them. When the container is opened, the lizard immediately reacts as if its nest is being invaded. Anybody putting their hand inside or trying to brush the defiant, hissing lizard out of the way, will get bitten and injected with burning acid!\n\nOnce disturbed, they are very quick, easily dodging most blows or attemp",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "adram-b03",
@@ -73,7 +73,7 @@
     "master_ref": "M-0741",
     "master_page_end": null,
     "raw_excerpt": "rom head to tail tip.\nWeight: 1-3 pounds (0.45 to 1.4 kg).\n\nAdram\n\nThe exact nature and origin of this weird creature is a complete mystery. It is probably the product of some ancient, misbegotten enchantment or from a strange alien world. At any rate, this black skinned humanoid is a sight to behold and has beguiled many an unwary traveler. The Adram has a human-like body, the head of a horse, clawed hands and feet, and a great fan of peacock feathers.\n\nThe creature is the epitome of vanity and arrogance, strutting about, feathers all unfurled, with head held high so that all may delight in its splendor. The odd beast that it is, the Adram is completely harmless as long as it is not ridiculed, laughed at or mocked in any way; which can be difficult, for it is hardly the beauty and gracefu",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "bearman-b03",
@@ -111,7 +111,7 @@
     "master_ref": "M-0744",
     "master_page_end": null,
     "raw_excerpt": "igent beings is legendary. Everybody knows to give a cranky Bearman a wide berth. Their dislike for others is only occasionally overcome by their desire to get drunk in some small town.\n\nFor all their antisocial behavior, Bearmen are not particularly aggressive. Most are loners and just want to be left alone to do as they please. They rarely attack anyone without reason (although being pestered or insulted may be cause enough) and even more rarely join forces with kings, mercenaries, or bandits looking for conquest or trouble. The typical Bearman wanders the Great Northern Wilderness and lives off the land as a hunter/trapper/ranger, although some become mercenaries or take up a life as an adventurer or other occupation.\n\nBearmen are very blunt creatures and say what's on their minds with",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "beast-dragon-b03",
@@ -149,7 +149,7 @@
     "master_ref": "M-0745",
     "master_page_end": null,
     "raw_excerpt": "Beast Dragon\n\nThis weird, three headed monstrosity is not a true dragon, but gets its name from its large, dragon-like body, tail and one of its serpentine heads. Each of its terrible heads is a different animal: lion, antelope and serpent. No such creature existed until the end of the great dwarf/elf wars, thus it is believed that one side or the other conjured the monsters. Neither elf nor dwarf has ever taken credit.\n\nBeast Dragons are extremely aggressive, ill-tempered creatures of low intelligence and wicked intent. They are extremely territorial and once the monster has laid claim to a particular area it will never leave unless forced away, captured or slain. Beast Dragons are especially fond of ancient ruins, caves, tall hills and mountains in any climate. The horrible creatures pos",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "black-jelly-b03",
@@ -186,18 +186,25 @@
     "slug": "boogie-men-b03",
     "name": "Boogie-Men",
     "creature_type": "monster",
-    "alignment": "Considered anarchist or evil; magic predator.",
+    "alignment": "Any, but almost always evil.",
     "attributes_json": {
-      "Spd": "2"
+      "IQ": "1D6+1",
+      "ME": "2D6",
+      "MA": "1D6",
+      "PS": "3D6",
+      "PP": "3D6",
+      "PE": "4D6",
+      "PB": "2D6",
+      "Spd": "4D6"
     },
-    "hit_points": "20 per pint of liquid or 80 per gallon!",
-    "sdc": "Not applicable.",
-    "natural_ar": "10",
-    "ppe": "Not applicable, although the glob radiates as magic.",
+    "hit_points": "P.E. number plus 1D6 per level of experience.",
+    "sdc": "1D6x10",
+    "natural_ar": "None; needs armor for additional protection.",
+    "ppe": "2D6",
     "isp": null,
-    "horror_factor": "15",
+    "horror_factor": "12",
     "attacks_per_melee": "Four, regardless of experience level or hand to hand combat training.",
-    "damage_summary": "Does 1D6 damage every melee round it is in contact with skin. A large black Jelly glob that covers half the body does 5D6 damage per round and one that covers the entire body does 1D6x10 damage per round!",
+    "damage_summary": "Claws/punches do 1D4 points damage or bite does 1D6, or by weapons. Favorite weapons include ice picks, clubs, small swords and daggers.",
     "bonuses_summary": "+2 on initiative when attacking in the dark or from behind, +2 to dodge, and +4 to save vs all poisons.",
     "magic_psionics_summary": "Magic: None | Psionics: None; not truly alive.",
     "habitat": "Old cities and large towns worldwide.",
@@ -363,7 +370,7 @@
     "master_ref": "M-0756",
     "master_page_end": null,
     "raw_excerpt": "Centaur\n\nThere are ancient records on this race of half-man, half-horse that go back thousands of years. Their origin is lost to antiquity. If their numbers continue to dwindle, they may soon be lost as well.\n\nCentaurs live on the open plains in tribes of 40 to 60. They are nomadic people who dislike staying in any one place longer than a season. Although they are good craftsmen, they rarely have access to a proper hearth or tools. Because of this, they will sometimes visit other, more settled, peoples and trade some of their work for a chance to use a smithy. However, many have been captured, enslaved or slain at the hands of unscrupulous people. Centaurs cannot live in captivity. Even a week in chains will kill their spirit and weaken them (reduce hit points and S.D.C. by half). By the e",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "chimera-b03",
@@ -401,7 +408,7 @@
     "master_ref": "M-0757",
     "master_page_end": null,
     "raw_excerpt": "Chimera\n\nThe Chimera is another mystical beast that is part lion, part goat, and part dragon. It is commonly found in the Yin-Sloth Jungles and the Western Empire, and occasionally the Land of the South Winds, Timiro, Old Kingdom, and as far as the Eastern Territory.\n\nThese maleficent predators are said to have been the accidental creation of a Summoner who attempted to call a powerful creature. He described what he wanted as, “The strength of a lion, the vileness of a goat and the breath of a dragon.” The appearance of the Chimera is said to have been such a surprise that the Summoner became its first victim.\n\nAlignment: Evil.\n\nThe Eight Attributes: The number of six-sided dice are designated. I.Q. 1D6 (animal predator), M.E. 1D6, M.A. 1D6, P.S. 5D6 (never less than 20), P.P. 4D6 (never l",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "devil-diggers-b03",
@@ -477,7 +484,7 @@
     "master_ref": "M-0759",
     "master_page_end": null,
     "raw_excerpt": "Drakin\n\nThe Drakin are featherless, bird-like creatures with great leathery wings and tearing claws. Despite their animal appearance, they are intelligent, cunning beings who have exhibited a startling affection for humans, elves, and Wolfen. Many a ranger or trapper has returned from the north with tales of how a Drakin appeared out of nowhere to save him from the jaws of a bear, or other antagonist. For this reason the Drakin are also called \"Luck Birds\" and it's said that even sighting one will bring good fortune (which sounds great, but isn't true).\n\nDrakin are gentle, loving beings that put their family and freedom above all else. Almost always of good alignment, they will come to the aid of most intelligent creatures whenever that being is endangered. Other than hunting, the Luck Bir",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "dragondactyl-b03",
@@ -515,7 +522,7 @@
     "master_ref": "M-0760",
     "master_page_end": null,
     "raw_excerpt": "ee Rifts® Conversion Book (one) for full conversion notes.\n\nDragondactyl\nDragondactyls are like demonic versions of the pegasus: a flying horse, but with large leather wings, a serpent's tail, and clawed feet. According to legend, the Nine Elven Lords of old, as well as mages of incredible power, tamed and rode these powerful beasts as mighty war horses. While reputed to have once roamed the plains of the Old Kingdom in vast herds, Dragondactyls are extremely rare and found almost exclusively in the lower regions of the Old Kingdom mountain range, Baalgor mountain range and Land of the Damned. Although tales about these creatures trickle in from time to time, none are believed to have been captured and tamed for over a hundred years.\nEncounters in the wild can be harrowing if an attempt is",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "dwarvling-b03",
@@ -553,7 +560,7 @@
     "master_ref": "M-0762",
     "master_page_end": null,
     "raw_excerpt": "he creatures are mega-damage nightmares with 4D6x10 M.D.C.\n\nDwarvlings\n\nDwarvlings generally look like ugly, twisted or demonic dwarves. In reality, they are evil little shapechangers more akin to goblins and, some say, the mystical Faerie Folk. They are short, robust people with dark hair and beards, pointed ears, great noses, and tiny horns protruding at the hairline. Dwarvlings are the proverbial fashion plates, usually garbed in frills, capes, plumed hats, jewelry, dress armor and brightly colored garments.\n\nUntil recent years, they were believed to have become extinct, yet over the last two decades they've been popping up in the Land of the South Winds and Timiro Kingdom. Rumors have it that the conniving kings of the Land of the South Winds have struck a pact with the foul creatures,",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "dragon-wolf-b03",
@@ -591,7 +598,7 @@
     "master_ref": "M-0763",
     "master_page_end": null,
     "raw_excerpt": "t likely to find the Splugorth to be attractive employers.\n\nDragon Wolf\n\nThe Dragon Wolf is not a true dragon, but so named because of its scaly serpent's tail, great leather wings, and supernatural abilities. Although many believe the great beasts' origin lay in magic, none know for certain.\n\nDragon Wolves, although cunning, tough, and treacherous, are surprisingly playful and enjoy interfering in the affairs of men. They derive great pleasure from adventure, intrigue, and the manipulation of others. Even a character who seems to be an ally should be viewed with suspicion, for they are masters of deception, have their own secret agenda and usually value their own life above all else.\n\nAlignment: Any, but usually selfish.\nThe Eight Attributes: The number of six-sided dice are designated. I",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "eandroth-young-b03",
@@ -667,7 +674,7 @@
     "master_ref": "M-0767",
     "master_page_end": null,
     "raw_excerpt": "s unconscious, tipping off anybody who knows anything about Eandroth that they are under heat point attack and should move. There is no I.S.P. cost to using the heat point.\nAverage Life Span: 30 years; those that live past 30 years become rogues and set off for decades of wandering. A rogue can live for hundreds of years.\nHabitat: Extreme desert and hot grasslands. They are most common to the Baalgor Wastelands and areas of the Old Kingdom. In recent years, one particular tribe has migrated to the Land of the South Winds (Silonar in tow) where they seem to be prospering.\nLanguages: Dragonese/Elf\nEnemies: None\nAllies: None\nSize: 4½-5 feet (1.4 to 1.5 m)\nWeight: 75-135 pounds (34 to 61 kg).\nNotes: They are always interested in trading for scale or splint armor. Weapons of choice are knives (",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "eandroth-female-rogue-b03",
@@ -705,7 +712,7 @@
     "master_ref": "M-0767",
     "master_page_end": null,
     "raw_excerpt": "s unconscious, tipping off anybody who knows anything about Eandroth that they are under heat point attack and should move. There is no I.S.P. cost to using the heat point.\nAverage Life Span: 30 years; those that live past 30 years become rogues and set off for decades of wandering. A rogue can live for hundreds of years.\nHabitat: Extreme desert and hot grasslands. They are most common to the Baalgor Wastelands and areas of the Old Kingdom. In recent years, one particular tribe has migrated to the Land of the South Winds (Silonar in tow) where they seem to be prospering.\nLanguages: Dragonese/Elf\nEnemies: None\nAllies: None\nSize: 4½-5 feet (1.4 to 1.5 m)\nWeight: 75-135 pounds (34 to 61 kg).\nNotes: They are always interested in trading for scale or splint armor. Weapons of choice are knives (",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "emirin-b03",
@@ -781,7 +788,7 @@
     "master_ref": "M-0769",
     "master_page_end": null,
     "raw_excerpt": "in are rarely found in the deep south or west.\n\nEntities\nAn entity is a supernatural energy being that is invisible to the human eye. Consequently, many entities are regarded as ghosts, spirits, wraiths, and similar non-corporal apparitions. There are five major types of entities, each uniquely different from the others. All are potential psychic energy (P.P.E.) vampires. They are:\nThe Poltergeist\nThe Syphon or Trapped Entity\nHaunting Entity\nTectonic Entity\nPossessing Entity.\n\nPoltergeist\nThe poltergeist, known as the mischievous spirit, is a wild, wandering, supernatural force with a minuscule intelligence. The odd little energy beings fly about, looking for a good source of potential psychic energy to feed upon. Consequently, they are most frequently found along ley lines and at nexus po",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "entity-syphon-b03",
@@ -810,7 +817,7 @@
     "master_ref": "M-0771",
     "master_page_end": null,
     "raw_excerpt": "those who can see the invisible can see a poltergeist. The entity appears either as a glowing energy sphere or as a sort of energy jellyfish with tendrils of energy hanging from the main body of the sphere.\nNote: As a psionic vampire, a poltergeist draws on the I.S.P. of the people around it to perform its psychic feats. If there is no I.S.P. available (or used up), the creature will draw on the people's and animal's P.P.E. One P.P.E. point is converted into four I.S.P.\n\nSyphon Entity\nThe syphon is an evil entity that inhabits inanimate objects. Immediately upon inhabiting an object the entity is trapped, forever imprisoned, until the object is destroyed. Such creatures inhabiting dead trees and rocks and are sometimes mistaken for elementals and Faerie Folk. The syphon is also responsibl",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "entity-haunting-b03",
@@ -870,7 +877,7 @@
     "master_ref": "M-0774",
     "master_page_end": null,
     "raw_excerpt": "An evil or vengeful persona will compel the entity to react in kind. It will erroneously see living humans as the persons of its disdain and attempt to extract its vengeance or inflict its evil on each and every person who dares to invade its domain. This means if the deceased was an axe murderer, so is the ghost. If the memory it has absorbed is hatred, the ghost will be hateful and potentially deadly. Fortunately, these ghosts will always leave hints as to their intentions and motives.\n\nGhosts of a good alignment, on the other hand, are not overtly hostile, but will scare the dickens out of a person with sudden appearances, moans, groans, sobbing, singing, whispers, footsteps, floating objects, icy touches and so on. The entity does not mean to scare anybody, it's just perpetually relivi",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "entity-possessing-b03",
@@ -937,7 +944,7 @@
     "master_ref": "M-0777",
     "master_page_end": null,
     "raw_excerpt": "by a Summoner, demon or deevil lord, Old One, or evil god.\n\nEye Killer\n\nEye Killers are ugly creatures with the body of a serpent, dog-like front legs, and an owl-like head with large black eyes. It is from the eyes that these terrible creatures kill. Although more intelligent than an animal, it is low compared to humans. The creature is an animal predator that feeds on other, smaller animals and (for reasons unknown) regards humanoids, from goblin to elf, as their natural enemies. As such, the Eye Killer always attacks them whenever they are encountered, with or without provocation. The beast's main weapon is its psionic powers. The monster will usually kill or incapacitate its foe with psionics and then rip out its throat or stomach. The serpentine creatures often ally themselves with in",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "bogies-b03",
@@ -975,7 +982,7 @@
     "master_ref": "M-0783",
     "master_page_end": null,
     "raw_excerpt": "ts® Conversion Book (One) for complete descriptions.\n\nBogie\nBogies are tiny, malignant forces of mayhem with spindly, black, insect-like bodies and stand 8 inches tall (roughly 0.25 m). Ugly and ill tempered, they enjoy tricking travelers by leading them into swamps, quicksand, or other dangers. They also love to scare and terrorize people by making frightening noises and eerie images. Bogies collect gold, gems, spoiled food, good ale, beer, or wine (able to drink a full gallon before passing out).\nBogies live anywhere, from grasslands and forests to swamps, but always prefer a place that looks odd, mysterious, or frightening. Their lairs can be found under rotting logs, hollow trees, and animal burrows. Despite their maleficent mischief, bogies are loyal and downright defensive of the gen",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "brownies-b03",
@@ -1013,7 +1020,7 @@
     "master_ref": "M-0783",
     "master_page_end": null,
     "raw_excerpt": "nd sweet cakes. They also enjoy cream, milk, wine and beer.\nBrownies stand one foot (0.3 m) tall, with long hair (fur) covering their entire body except for their cute round faces, hands and large feet. Usually naked, they also like to wear old (never new) clothes and big floppy hats. Besides the usual habitats of faerie folk, Brownies can be found living in hollow trees, stumps, under porches and in wells.\nAlignment: Lean toward all good.\nAttributes: The number of six-sided dice to roll is as indicated. I.Q. 2D6+1, M.E. 2D6, M.A. 3D6+2, P.S. 2D6+2, P.P. 3D6, P.E. 2D6, P.B. 3D6+2 (minimum of 10), Spd. 4D6 running.\nSize: One to two feet tall (0.3 to 0.6 m) and weighs 1D4x10 pounds.\nNatural A.R.: 6\nHit Points: P.E. x4\nS.D.C.: 4D6\nHorror Factor: 9\nNatural Abilities: Nightvision 90 ft (27.4 m)",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "dead-moon-hag-b03",
@@ -2075,7 +2082,7 @@
     "master_ref": "M-0805",
     "master_page_end": null,
     "raw_excerpt": "quently, most giants have retreated to remote and inhospitable wilderness regions.\n\nTrue giants can be found anywhere throughout the known world, but are most commonly encountered and found in greatest numbers in the mountainous regions of the Old Kingdom, Baalgor Wastelands, Timiro, Great Northern Wilderness and the hilly, remote regions of the Eastern Territory (northern half).\n\nThe Isle of the Cyclops and the Islands of the Four Sisters have been an independent kingdom populated by the Cyclops and other monster races for thousands of years. They have managed to prosper because the Cyclops have avoided campaigns into human or elven dominated lands and have supported a number of Western Empire Kings throughout history. See Palladium RPG Book III for more details about this and other islan",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "giant-cyclops-lords-of-lightning-b03",
@@ -2113,7 +2120,7 @@
     "master_ref": "M-0807",
     "master_page_end": null,
     "raw_excerpt": "s and physical skills, (3D6x100 on Rifts® Earth, making the giant an equivalent mega-damage creature with limited M.D.; every 100 S.D.C. equals one M.D.C.).\nAverage P.P.E.: 1D6x10 plus P.E. attribute number or by magic O.C.C.\nO.C.C.s (Palladium): Any, without restriction, although most lean toward men of arms.\nSkill Notes and Bonus: All Cyclops speak Troll/Giantese and Western Human. About 40% are literate in Elven and/or Western or other language.\n\n86",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "giant-jotan-earth-giant-b03",
@@ -2151,7 +2158,7 @@
     "master_ref": "M-0808",
     "master_page_end": null,
     "raw_excerpt": "apons.\nHorror Factor: 12\nPhysical appearance: Olive skinned giants with one large eye in the center of the head and usually long dark hair. Cyclops prefer to wear Roman style togas and clothing made of fine silk. They also love to wear gold and gem bracelets, necklaces and jewelry.\nHeight: 14 to 18 feet (4.2 to 5.5 m); 14 feet +1D4 additional feet.\nWeight: 600 to 1000 pounds (270 to 450 kg)\nAverage Life Span: 600 years, but some have lived to 1000!\nNatural Abilities: Superior physical strength and endurance. Nightvision 60 ft (18.3 m; can see in total darkness), good over-all vision and hearing, impervious to lightning/electricity (including magic electricity; no damage) and resistant to all other forms of energy except kinetic energy (all others, including lasers, inflict half damage).\nTh",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "giant-gigantes-b03",
@@ -2227,7 +2234,7 @@
     "master_ref": "M-0811",
     "master_page_end": null,
     "raw_excerpt": "Phobia\n78-91 Neurosis\n92-00 Affective disorder\n\nNimro, Fire Giants\n\nThe Nimro are the legendary fire giants of the south. The volcanic Mount Nimro and Mount Nimrod are both named after the fire giants, and also serve as the base of their fledgling kingdom of giants. Like so many others, they resent elves, dwarves and humans. The Nimro sometimes rule over villages of humans or other races and have been known to gather and command small armies of orcs, goblins, and occasionally, ogres and other giants. They are especially friendly with the Jotan.\n\nNimro are clever schemers, good strategists, surprisingly organized and socially active with other giants, including trolls and ogres. The Baalgor Nimro dream of establishing a kingdom of giants where they and their kind can live in relative peace",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "giant-titans-warriors-b03",
@@ -2338,19 +2345,28 @@
     "slug": "grimbor-b03",
     "name": "Grimbor",
     "creature_type": "monster",
-    "alignment": "Not applicable.",
-    "attributes_json": null,
-    "hit_points": "Near indestructible.",
-    "sdc": "Inapplicable",
-    "natural_ar": "15",
-    "ppe": "None",
+    "alignment": "Any, but usually good or selfish.",
+    "attributes_json": {
+      "IQ": "1D6+3",
+      "ME": "2D6",
+      "MA": "3D6+2",
+      "PS": "5D6",
+      "PP": "2D6",
+      "PE": "5D6",
+      "PB": "2D6",
+      "Spd": "1D6+1"
+    },
+    "hit_points": "P.E. +20 in addition to 2D6 per level of experience.",
+    "sdc": "1D6x50",
+    "natural_ar": "6; tough leathery hide.",
+    "ppe": "2D6",
     "isp": null,
-    "horror_factor": "14",
-    "attacks_per_melee": null,
-    "damage_summary": "The victims of Green Mold take 1D4 points of damage daily as the mold slowly feeds on its host body. Furthermore, the person's natural healing is negated, as the character slowly wastes away.",
-    "bonuses_summary": null,
+    "horror_factor": "15",
+    "attacks_per_melee": "Four",
+    "damage_summary": "Bite inflicts 2D4 points of damage, punch 2D6 +P.S. damage bonus or by weapon +P.S. bonus.",
+    "bonuses_summary": "+6 to damage (in addition to P.S. damage bonus), +1 to parry, +2 to pull punch, +3 to save vs horror factor.",
     "magic_psionics_summary": "Magic: Not applicable | Psionics: Not applicable",
-    "habitat": "Anywhere",
+    "habitat": "Dense jungles; common to the Yin-Sloth Jungles and the Floenry Isles.",
     "size_length": null,
     "vulnerabilities": null,
     "summary": "Once the 93 victim is completely covered, the mold stops growing and can be touched without consequence by other living creatures. However, green mold germinates every two or three weeks in which it again becomes infectious.",
@@ -2437,7 +2453,7 @@
     "master_ref": "M-0819",
     "master_page_end": null,
     "raw_excerpt": "eapons and technology. They are often mistaken for demons.\n\nGruunor\nThe Gruunor is a giant, segmented insect that lives in dark, subterranean dwellings such as caves, ruins, and abandoned tunnels. They have two heads, one real and one false one in the rear, so predators and prey can't tell which end is which. The front, real head can deal a vicious bite, while the false head in the tail has a retractable stinger. The Grunnor is an aggressive predator that will attack any mammal, including humanoids. They are also quite stupid and will attack without regard to the size, power or number of its prey. If the prey proves too difficult or dangerous, the monster will curl up into a ball, its natural body protecting it against most attacks. Its soft underbelly which is only visible when it rears u",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "gryphon-b03",
@@ -2512,7 +2528,7 @@
     "master_ref": "M-0821",
     "master_page_end": null,
     "raw_excerpt": "from its attacks and the adult has five attacks per melee.\n\nHarpies\n\nHarpies appear as giant half-woman, half-bird creatures who smell of decay and defecation, and hate everything that is good or beautiful. Often without the slightest provocation, they senselessly attack and destroy attractive things, from people and flowers to temples, statues and gardens.\nAlthough no religion admits to it, it is believed that Harpies were the creation of one of the gods. Legend has it that a high priest, vexed at a petty crime, called down a great curse. The god irritated and vengeful, responded with a plague of Harpies. They have been a pox on the world ever since. They torture and kill for pleasure and can not be reasoned with or befriended, for they are the embodiment of envy and hatred. There is a se",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "hopper-b03",
@@ -2776,7 +2792,7 @@
     "master_ref": "M-0835",
     "master_page_end": null,
     "raw_excerpt": "0 and inflict M.D. from their attacks; they are very rare.\n\nManticore\n\nThis unusual beast has the hulking body of a lion, a barbed, poisonous tail, and an ugly human face. Manticore are cruel, fearsome predators who stalk and slay humanoids, large mammals, like deer and cattle, and other human-sized animals. They are cruel and vicious killers known to destroy human life and slaughter entire herds of animals for sheer pleasure. They have been known to ally themselves with evil forces to help destroy or harm humans, elves, and other pretty humanoids. Fortunately, Manticore are quite uncommon.\nThe Manticore are solitary creatures, avoiding their own kind except to mate. A mature, 20 year old female will give birth to one or two cubs as often as every three years, although most bear young once",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "maxpary-b03",
@@ -2843,7 +2859,7 @@
     "master_ref": "M-0838",
     "master_page_end": null,
     "raw_excerpt": "ts@ Conversion Book (one).\nMaxpary Mushrooms\nFood Mushrooms: (Brown with White Spots) Will provide a\ntasty and complete meal.\nWaming Mushrooms: (Pink-Spotted, Brown Puffers) When\ndisturbed, they release clouds of spores. Unless a save is made\nvs magic, the victims will be seized by uncontrollable choking\nfor 3D6 minutes. Victims of choking see all combat bonuses, attacks per melee, and speed reduced by half; skill performance by\n75%!\nHealing Mushrooms: (Red with White Spots) Each mushroom eaten will heal ID6 points of damage, hit points or S.D.C.\nSpeed Mushrooms: (Blue with White Spots) Anyone eating\nthis mushroom will double their attacks pe",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "melech-b03",
@@ -2910,7 +2926,7 @@
     "master_ref": "M-0841",
     "master_page_end": null,
     "raw_excerpt": "Minotaur\n\nMinotaurs have the head of a bull and the body of a human with dark skin and blazing yellow-orange eyes. They are usually seen alone or in pairs, living in small bands or tribes of 4D6. The Palladium Minotaurs have taken to living in underground complexes in remote parts of the world. Although they have become fairly adept at digging tunnels and underground construction, most seem to prefer taking over abandoned dwarven or kobold tunnel and city complexes as well as other types of subterranean habitats, including natural caves and man-made dungeons. Many are quite skilled at constructing traps and pits in the tunnels of their subterranean homes.\n\nMinotaurs were probably wandering vegetarians at one point and still tend to be a bit nomadic. Fifty percent are vegetarians but even t",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "mummy-immortalus-b03",
@@ -3129,7 +3145,7 @@
     "master_ref": "M-0847",
     "master_page_end": null,
     "raw_excerpt": "s and kicks. See Rifts® Conversion Book (one) for details.\n\nRatling\n\nRatlings are found only in the subterranean depths of large and ancient cities, ruins and slums of the Western Empire and, to a much lesser degree, the Baalgor Wastelands. Their existence is an embarrassment to the Western Empire, so their true numbers and degree of infestation are kept quiet and played down. Consequently very few city dwellers outside the Western Empire know much about Ratlings. To be honest, even the Western Empire has no idea how many of these nocturnal, subterranean creatures exist under their cities. They have conducted purges that have slaughtered tens of thousands annually and have enslaved over 250,000, but fear there could be as many as two million free, living under their nation (there are easil",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "rock-crawlers-b03",
@@ -3281,7 +3297,7 @@
     "master_ref": "M-0852",
     "master_page_end": null,
     "raw_excerpt": "No Palladium scarecrows are known to exist on Rifts Earth.\n\nScorpion Devil\n\nA hideous, bellowing mammal with a large, tearing maw and poisonous stinger. The creature is not a devil or demon, but is so named because of its grotesque appearance and evil disposition.\nDespite its large red eyes, the Scorpion Devil is extremely nearsighted and unable to see clearly beyond three or four feet (0.9 to 1.2 m). However, the vicious predator has an almost supernatural sense of smell and hearing and can find its prey in total darkness. The monster is terribly bold, attacking creatures four times its size. Thus, they will feed on anything from rodents to humans. Fortunately, they usually attack humanoids only when no other prey is available and when they feel threatened. However, Scorpion Devils are ve",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "serpent-rat-b03",
@@ -3467,7 +3483,7 @@
     "master_ref": "M-0857",
     "master_page_end": null,
     "raw_excerpt": "sorrow. They are the most cunning and evil of their kind.\n\nSilonar\n\nThe Silonar is a theropod dinosaur-like, warm-blooded animal with massive, powerful hind legs and tiny front arms. They are indigenous to the Palladium world and are used by the Eandroth as riding animals and watchdogs. Males are covered in small gold scales with brown and reddish-brown markings and the occasional hint of green or blue. The underbelly is a creamy tan or whitish grey color. Females are roughly the same size but have light, dull green, or grey-green, scales with gold and brown markings. Both have dark red (almost black) eyes. The males also have a tiny pair of bone horns on the tip of their nose while the females have a similar bony outcropping on the top of their head (3-6 small horns forming a ridge down",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "spectre-b03",
@@ -3504,7 +3520,7 @@
     "master_ref": "M-0859",
     "master_page_end": null,
     "raw_excerpt": "Spectre\n\nPrimitive people often believe the Spectre to be a horrific ghost, but in reality it is a wraith-like, supernatural being of pure energy. Spectres assume a humanoid shape and glow with crackling energy that gives them an eerie illumination and ghostly appearance. They are a malignant alien force that is the embodiment of evil, content to wander the world inflicting pain and misery upon intelligent life forms.\n\nThey cannot be harmed by the weapons of man, not even mega-damage weapons, but are vulnerable to magic and psionics. Spectres rarely use hand-held weapons, never wear armor, and have no desire for wealth or power.\n\nThese energy beings are known to many worlds, but rarely gather in large numbers nor work well in large groups. They are comparatively uncommon, usually solitary",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "sphinx-b03",
@@ -3542,7 +3558,7 @@
     "master_ref": "M-0860",
     "master_page_end": null,
     "raw_excerpt": "g M.D. ones). Only magic and psionics inflict full damage.\n\nSphinx\n\nThe Sphinx is a mysterious creature that is part lion, part eagle, and part human. Like dragons, they are quite intelligent and study magic, history, and cultures. In addition, most are lovers of expensive food, wine, and art. They are found throughout the world, but are particularly common in the Old Kingdom, the Island of the Cyclops and southern hemisphere.\nThe Sphinx is a holy symbol for many religions, including the Cult of the Great One, the Cult of Set, the Death Cults, the Church of Light, the Church of Light and Dark, the Church of the Seven Waters, the Church of Taut, the Sect of Bes, and the Red God. In the great temple complexes of these churches there is usually an enclosure for a living Sphinx, although most",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "suckers-b03",
@@ -3579,7 +3595,7 @@
     "master_ref": "M-0861",
     "master_page_end": null,
     "raw_excerpt": "oints and supernatural strength that inflicts Mega-Damage.\n\nSuckers\nSuckers are large bat-like creatures with adhesive suction fingers and toes, and a large mouth. The suction parts are especially effective in clinging to smooth surfaces, such as flesh and metal. The fingers and toes also have retractable claws, specifically for imbedding into materials for a firmer grip. The claws are not used for slashing or attacks.\nExceptionally stupid creatures, Suckers tend to attach themselves to anything that moves, incapacitating it, and then attempting to suck its blood. It doesn't matter that the thing it may be attached to is protected in chain or plate armor, is an elemental, golem, robot or dragon — if it moves, it's attacked. Yet even if it can't actually bite and drink its prey's blood, the",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "sun-devil-b03",
@@ -3725,7 +3741,7 @@
     "master_ref": "M-0866",
     "master_page_end": null,
     "raw_excerpt": "ga-Damage™ being with 1D4x100 M.D.C. and a lust for power.\n\nTangle Vine\n\nThis is a giant, so-called man-eating plant. Actually, Tangle Vine feeds on any large mammal, from coyote and wild pigs to deer and humanoids. The Tangle Vine ensnares its victim with a dozen tendrils, often strangling its prey. Once entangled, the prey is slowly dragged into the center of the plant where it is slowly dissolved with powerful enzymes. It takes approximately three days to completely devour a small animal and six or seven days to completely devour a large animal. During that time, the plant is docile and does not attack again until its previous prey is completely digested.\n\nAlignments: Considered anarchist or evil.\nAttributes: Do not apply as normal, so they aren't listed. The vine's tendrils are equal t",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "tezcat-b03",
@@ -3914,7 +3930,7 @@
     "master_ref": "M-0871",
     "master_page_end": null,
     "raw_excerpt": "ises are rarely to the death. They accumulate NO treasure.\n\nUnicorn\nA beautiful (P.B. 24), delicate, horse-like creature with a long silver horn in the center of its head, a billy goat beard, and cloven hooves. The unicorn is a creature of magic common to several worlds including Palladium and Earth. The legend of the pure virgin is, in part, true. Unicorns are psychic sensitives and of good alignment. They can automatically sense the presence of good and evil and are skittish about contact with humanoids in general. Consequently, they hate and avoid evil and selfish forces. Only creatures of an innocent nature and of a very good alignment are allowed close to them. A unicorn will automatically help or protect creatures of a very good alignment (scrupulous and principled) and will often pl",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "waterbat-b03",
@@ -3952,7 +3968,7 @@
     "master_ref": "M-0873",
     "master_page_end": null,
     "raw_excerpt": "Waterbat\n\nThe Waterbat is a giant, manta ray type creature found in the cooler ocean waters to the north. It is also found in the south as well, usually among the Kreel-Lok. They are mild mannered creatures of surprising intellect and psionic prowess. They are content with wandering the oceans, studying life, and enjoying its splendors. Natural philosophers, they delight in engaging in philosophical postulations with any intelligent creature, whether it be the surface creatures or those from under the waves. They have no society and can be found traveling alone, with 2D4 fellow Waterbats, or some other underwater creature. Note: The name Waterbat is what humans call them.\nAlignments: Any, but usually selfish or good.\nThe Eight Attributes: The number of six-sided dice are designated: I.Q. 4",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "waternix-b03",
@@ -4065,7 +4081,7 @@
     "master_ref": "M-0876",
     "master_page_end": null,
     "raw_excerpt": "ties are Mega-Damage creatures with supernatural strength.\n\nWing Tips\n\nThese bizarre beings appear to be nothing more than a pair of iridescent, feathered wings attached to a fuzzy center. They are usually a radiant yellow-gold or bright, light blue or pink. They are frisky, graceful flyers of amazing speed and skill.\n\nPlayful, sensitive little beings, they hate sadness and pain and always attempt to dispel it whenever it is discovered. Mating habits are unknown. They worship no gods, use no weapons or armor, and accumulate no treasure. They fight, using psionics, only to protect themselves or another good creature, and never kill unless there is no other recourse. Generally, Wing Tips are encountered in small groups of 2 to 12.\n\n155",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "worm-of-taut-blow-worms-b03",
@@ -4102,7 +4118,7 @@
     "master_ref": "M-0877",
     "master_page_end": null,
     "raw_excerpt": "alley) on Earth. A Mega-Damage™ creature with 3D6+2 M.D.C.\n\nWorms of Taut\n\nThe Worms of Taut are considered to be demons from the deepest pits of hell, but in actuality, they are supernatural monsters from another dimension. The belief that they are demons is given credibility in that they can be summoned with a circle of summon lesser beings (or demons). To summon them in this fashion, a poisonous snake must be sacrificed and the name of the specific “type” of demon worm written in its blood. The Worms of Taut can also be summoned with a circle of summon serpents (see Palladium RPG), but only if the circle is drawn in the blood of a dead demon worm. On most worlds, the demon worms must be within the geographic area to be summoned by the serpent circle, but even this minor Palladium summon",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "worm-of-taut-fire-worms-b03",
@@ -4139,7 +4155,7 @@
     "master_ref": "M-0878",
     "master_page_end": null,
     "raw_excerpt": "Blow worms attack by spitting, or blowing, out a great glob of mucus-like slime up to 60 feet (18.3 m) away. This thick, slimy glob measures about 18 feet (1.8 m) in diameter, engulfs its prey and smothers it. Once the victim appears to be smothered, the worm swallows it whole.\nAlignment: Considered anarchist; attacks only to feed or when provoked.\nAttributes: Animal attributes are very consistent and offer a smaller range of attribute variation. I.Q. Very low animal intelligence, M.E. 1D6, M.A. 1D6, P.S. 4D6+30, P.P. 1D6+10, P.E. 2D6+18, P.B. 1D6, Spd 2D6\nHit Points: 3D4x10\nS.D.C.: 3D4x10\nNatural A.R.: 7\nHorror Factor: 14\nP.P.E.: 2D4\nNatural Abilities: The Blow Worm is virtually blind, but has an excellent sense of smell and the head is encircled by dozens of special motion receptors that",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "worm-of-taut-nippers-b03",
@@ -4176,7 +4192,7 @@
     "master_ref": "M-0879",
     "master_page_end": null,
     "raw_excerpt": "yers' market is generally very small and a seller of a Fire Worm may find no buyers at all or get a fraction of the going price.\nAverage Life Span: 260 years.\nEnemies: None\nAllies: None; tolerated by the other Worms of Taut.\nHabitat: Infrequently found throughout the world as the result of being summoned by men of magic. They are best suited to hot and dry climates, but also seem to do well in the Yin-Sloth Jungles where they thrive. Fire Worms die quickly in cold environments.\nSize: 3 feet (0.9 m) long.\nWeight: 15 pounds (6.8 kg)\nNotes: 1D4 fire worms may be encountered at any given time. They tend to be very aggressive and jumpy, striking out at anything that moves or that invades its domain. Fire worms enjoy dry, rocky terrain the best. Fortunately, they don't seem to flourish in most p",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "worm-of-taut-serpent-beast-b03",
@@ -4214,7 +4230,7 @@
     "master_ref": "M-0881",
     "master_page_end": null,
     "raw_excerpt": "This is a large and, perhaps, the most hideous of all the Worms of Taut. The creature has a 25 foot (7.6 m) long serpent's body with four stubby legs and an ugly human-like head. The savagery of the Serpent Beast is legendary. They are reputed to kill any living creature that invades their territory or disturbs their sleep. Although only slightly more intelligent than a predatory animal, this terrible monster kills for sheer pleasure, deriving great enjoyment in slaying humanoids. Although the Serpent Beast has no need for magic or gold, it often collects such items because these things are coveted by humanoids. Some even use them to lure unsuspecting humans to their doom.\n\nThe Serpent Beast is believed to be immortal, but this is a misconception, as they are mortal creatures of flesh an",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "worm-of-taut-tomb-worms-b03",
@@ -4251,7 +4267,7 @@
     "master_ref": "M-0882",
     "master_page_end": null,
     "raw_excerpt": "roll of a natural 20 to strike always means that the demon worm has spit acid directly into the victim's eyes, resulting in the following:\n1-44 Vision impaired temporarily (2D6 days); victim is - 2 to strike (only).\n45-80 No damage if eyes are washed out immediately.\n81-98 Permanently impaired vision; - 2 to strike.\n99-00 Permanently blind; -9 to strike, parry and dodge.\nBonuses: +3 to strike and on initiative, +6 to dodge, and +8 to save vs horror factor. The dodge is like a parry and does not use a melee action because of the snake's quickness.\nAverage Life Span: 220 years.\nMagic: None\nPsionics: None\nValue: 200-400 gold for alchemical purposes.\nHabitat: Infrequently found throughout the world as the result of being summoned by various men of magic. Survives well in any environment excep",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "worm-of-taut-tri-fang-b03",
@@ -4288,7 +4304,7 @@
     "master_ref": "M-0882",
     "master_page_end": null,
     "raw_excerpt": "roll of a natural 20 to strike always means that the demon worm has spit acid directly into the victim's eyes, resulting in the following:\n1-44 Vision impaired temporarily (2D6 days); victim is - 2 to strike (only).\n45-80 No damage if eyes are washed out immediately.\n81-98 Permanently impaired vision; - 2 to strike.\n99-00 Permanently blind; -9 to strike, parry and dodge.\nBonuses: +3 to strike and on initiative, +6 to dodge, and +8 to save vs horror factor. The dodge is like a parry and does not use a melee action because of the snake's quickness.\nAverage Life Span: 220 years.\nMagic: None\nPsionics: None\nValue: 200-400 gold for alchemical purposes.\nHabitat: Infrequently found throughout the world as the result of being summoned by various men of magic. Survives well in any environment excep",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "yema-b03",
@@ -4317,7 +4333,7 @@
     "master_ref": "M-0883",
     "master_page_end": null,
     "raw_excerpt": "ome a mega-damage creature on Rifts Earth, with 4D6 M.D.C.\n\nYema\n\nThe Yema is a race of extinct flying reptiles from the Palladium world that have been mysteriously transformed into undead zombies of destruction. Once animated, they become a fearsome and powerful supernatural creature, usually controlled by a supernatural monster or evil wizard. Yema, no matter how animated or alive they may seem, have no will of their own. They obey only the commands of their controlling master. The mage who controls a Yema must be extremely careful, because the undead creature obeys all orders blindly. For example, ordering a Yema to cast spells must be done by carefully naming the\n\n162",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "zavor-b03",
@@ -4346,7 +4362,7 @@
     "master_ref": "M-0886",
     "master_page_end": null,
     "raw_excerpt": "Mega-Damage creature on Rifts Earth, with P.E.+100 M.D.C.\n\nZavor\n\nThe Zavor are strange little humanoids of low intellect and uncanny power, for they are completely invulnerable to magic. This includes all passive magic such as charm, globe of silence, sense evil, cloud of slumber, mesmerism, tongues, blind, mute, etc. Even an immobilize spell will be shrugged off without the slightest hindrance or ill effect.\nMagic weapons or magic energy attacks, such as rune swords, paralysis bolt, call lightning, fire ball, wall of fire, river of lava (all are magic fires) and so on, will split the zavor into two identical creatures with equal abilities, hit points, and memory! Likewise, physical punches, kicks, claws, bites, and breath attacks from creatures of magic, including the za, loogaroo, sphi",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "common-toad-b03",
@@ -9537,7 +9553,7 @@
     "master_ref": "M-0990",
     "master_page_end": null,
     "raw_excerpt": "re not common to the Palladium World.\n\nAlphabetical Listing\nBasilisk | Kukulcan\nChiang-Ku | Lo-Dox Dragon Turtle\nCockatrice | Night Stalker\nFire Dragon | Serpent of the Wind\nGreat Horned Dragon | Thunder Lizard\nHydra, Seven Headed | Ultucan\nIce Dragon | Wooly Dragon\n\nBasilisk\n\nBasilisk are comparatively small, wingless dragons famous for their nefarious plots and manipulation of others to achieve their goals. Most (90%) are incredibly greedy and wicked creatures who lust for power and wealth. Basilisks are often the secret masters of despot lords and puppet kings. They are extremely cunning and treacherous to the point that most other dragons shun them. This is also due in part to the Basilisks’ insane jealousy toward their more powerful cousins. Although Basilisks are “true” dragons, they",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "chiang-ku-dragon-b04",
@@ -9566,7 +9582,7 @@
     "master_ref": "M-0992",
     "master_page_end": null,
     "raw_excerpt": "r stats are fundamentally the same.\n\nChiang-Ku™ Dragon\n\nThe Chiang-Ku dragon is extremely rare on the Palladium World. Earthlings will recognize it as a Chinese dragon with a long serpentine body with triangular shaped, emerald green scales, two short forearms and one to two pairs of short legs; the feet have three toes. The head is slender and angular, and can look reptilian/dragon-like or a bit more lion-like; all have whiskers on their chin and a mouth filled with sharp teeth. The tail has no special feature or abilities.\n\nThe Chiang-Ku are said to be the wisest of all dragons and masters of magic. They are also said to be the most experienced dimensional travelers and are constantly exploring other worlds and investigating (and often helping) alien people. All Chiang-Ku have a high reg",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "cockatrice-b04",
@@ -9624,7 +9640,7 @@
     "master_ref": "M-0995",
     "master_page_end": null,
     "raw_excerpt": "affect.\nNote: All other stats are fundamentally unchanged.\n\nFire Dragon\n\nFire Dragons appear as massive, reptilian creatures with powerful limbs, a vaguely humanoid shape, large bat-like wings, and a long tail. Fin-like structures of varying size run along the spine from the back of the head to mid-way down the tail. The head is reptilian, with large eyes and ears and sharp, crooked teeth. The body is covered in fine, red scales that vary from shades of crimson to alizarin. Fire dragons are among the most prolific in the study and use of magic — many are Wizards or worse. They are also the most likely to use human technology and like to wear jewelry and other “human” equipment. In fact, most find the “machines of men” interesting and useful. However, even high-tech gadgets are not consider",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "great-horned-dragon-b04",
@@ -9653,7 +9669,7 @@
     "master_ref": "M-0997",
     "master_page_end": null,
     "raw_excerpt": ": 6D6 M.D.\n\nNote: All other stats are basically unchanged.\n\nGreat Horned Dragon\nThe Great Horned Dragon is the most feared and powerful of all known dragons of the Palladium World. The great beast towers 30 to 50 feet (9 to 15.2 m) tall and has expansive wings. The head, neck and spine (down to its tail tip) are covered with horns or wicked looking spines of varying sizes, and the oldest dragons will even have spines protruding from the arms of their wings. Skin colors vary widely from light green to golden and orange.\nMost adults are masters of the mystic arts and versed in two types of magic and engage in scholarly studies when not off adventuring or exploring the Megaverse. They enjoy the company of humans above all others (for reasons unknown), with Elves\n\n27",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "hydra-b04",
@@ -9682,7 +9698,7 @@
     "master_ref": "M-1000",
     "master_page_end": null,
     "raw_excerpt": "atchling: 1D4x100+50. Note: All other stats are unchanged.\n\nHydra\n\nThe seven headed Hydra is one of the most famous and feared dragons of the Palladium World. The savage monster-dragon is even feared and shunned by its own kind. Like the mighty Wooly Dragon, the Hydra is an aggressive predator with a comparatively low intelligence, but great cunning and physical power. They are vicious, wicked tempered beasts who delight in slaughtering and devouring humanoids, and enjoy fighting and killing other dragons. Hydras will sometimes associate with other evil beings, especially evil Faerie Folk and Necromancers. While they may associate with demon, deevils, and other evil supernatural beings, the Hydra never trusts them and would prefer to fight them in a battle to the death in a test of its sup",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "ice-dragon-b04",
@@ -9711,7 +9727,7 @@
     "master_ref": "M-1003",
     "master_page_end": null,
     "raw_excerpt": "inflict mega-damage.\nNote: All other stats are unchanged.\n\nIce Dragon\nThe majestic ice dragon can be any shade of blue, from light to dark with white highlights. These dragons once held great power in the Palladium world and commanded large tribes/troops of Orcs, Goblins, and Wolfen. At one time, long ago, Ice Dragons were worshipped by Wolfen and are still regarded with the greatest respect. The feeling is apparently mutual because Ice Dragons are known to be especially fond of Wolfen (nobody likes Coyles) and frequently aid the various clans, especially in war and espionage. At least three dragons are advisors to kings/clan chiefs and are treated like royalty. Surprisingly, these honored dragons appear to be completely loyal to their Wolfen allies and will do everything in their power t",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "kukulcan-b04",
@@ -9740,7 +9756,7 @@
     "master_ref": "M-1004",
     "master_page_end": null,
     "raw_excerpt": "0 M.D. points every five minutes, and ice breath: 5D6 M.D.\n\nKukulcan\n\nThe Kukulcan, also known as the Serpent Bird, is the symbol of light and healing. They are usually gentle, peaceful creatures of the wind who protect the weak and innocent. The Kukulcan visit the Palladium World frequently and are especially fond of the Eastern and Northern Wilderness. This is a small, elegant dragon who appears as a beautiful, nine foot (2.7 m) long serpent with thin arms, bird-like head and legs and brightly colored plumage of gold, silver, and bright blue with white highlights.\n\nThe Kukulcan are particularly fond of both Elves and humans and often take on their guise to walk among them. They will aid or protect any good creatures from evil or injustice, especially against evil supernatural beings, but",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "lo-dox-dragon-b04",
@@ -9769,7 +9785,7 @@
     "master_ref": "M-1006",
     "master_page_end": null,
     "raw_excerpt": "ral beings.\nNote: All other stats are basically unchanged.\n\nLo-Dox Dragon\nThe Lo-Dox Dragon is also known as the Dragon Turtle because it appears to be a giant turtle with wings! However, the appearance of the Lo-Dox is deceptive. What looks like the top of a turtle's shell is really a thick hide of tough skin and cartilage. The dragon does not have a bottom shell-piece nor can it retract any part of its body like turtles can into their shell. A pair of huge, black feathered wings grow from the top of the body, behind the neck. The Lo-Dox's stubby tail and short, thick legs only add to its turtle-like appearance. The neck is thick and long, ending in a broad, round head with small, bright green eyes, pug-nose and whiskers protruding from the lip, chin and cheeks. The skin color is typicall",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "night-stalker-dragon-b04",
@@ -9827,7 +9843,7 @@
     "master_ref": "M-1010",
     "master_page_end": null,
     "raw_excerpt": "sealed vehicles. P.S. is considered supernatural strength.\n\nSerpent of the Wind\nSerpents of the Wind are long, thin, snake-like serpents with a long, thin tail, talon-like hands and feet, reptilian head, dark eyes, and crowned with a pair of small, thin horns. The dragon's skin is typically the color of copper, red-brown, or brown, with black or dark fins along its spine.\nThey are greedy, conniving schemers, the perpetrators of dark deeds and the masters of subterfuge. These serpents hoard gold, silver, gems, and magic. Woe to the person who owns an item craved by a Serpent of the Wind for they will not rest until that item is theirs. They are unrelenting in the pursuit of their goals and will do absolutely anything without conscience or regard for life to achieve their ends. This insane g",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "thunder-lizard-b04",
@@ -9856,7 +9872,7 @@
     "master_ref": "M-1012",
     "master_page_end": null,
     "raw_excerpt": "l strength.\nNote: All other stats are basically unchanged.\n\nThunder Lizards\n\nThunder lizards are large wingless, emerald green and gold reptilian dragons that once dominated the Old Kingdom of the Palladium World. Today they are multi-dimensional adventurers and avid practitioners of magic. Most thunder lizards are of a good alignment and are protectors of the innocent and downtrodden. Several are known to ride with knights and palladins of the Timiro and Bizantium Kingdoms. According to legend, to see one is considered a sign of good luck. To honestly befriend one is to have earned a friend for life.\nThunder lizards adore Elves (have been allies for eons) and like humans, but they respect all creatures who strive to be the best they can be. Thunder lizards put a great deal of stock into t",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "ultucan-dragon-b04",
@@ -9914,7 +9930,7 @@
     "master_ref": "M-1017",
     "master_page_end": null,
     "raw_excerpt": "vehicles.\n\nNote: All other stats are basically unchanged.\n\nWooly Dragon\n\nThese furry giants are the Neanderthals of dragonkind; huge, powerful predators who live by instinct as much as skill and learning. The Wooly Dragon is a giant dinosaur-like dragon rippling with muscles and primeval fury. Its scaly body is covered in fine body hair, the neck and base of the skull topped with a wild, heavy mane, and tufts of fur trailing down its spine and tail. Body hair is tan or reddish brown with a darker colored mane. Unlike most dragons, the Wooly Dragons possess absolutely no magic powers, have a comparatively low intelligence, and are incapable of flight.\n\nThe mighty Wooly Dragons are cranky predators that prey on other large animals. They are extremely territorial, mean tempered and aggressiv",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "minor-earth-elemental-b04",
@@ -9943,7 +9959,7 @@
     "master_ref": "M-1025",
     "master_page_end": null,
     "raw_excerpt": "Note: Minor Earth Elementals are independent beings similar\nto Elemental Intelligences. Whether these minor Elementals are\nyoung intelligences or simply smaller, less powerful versions of\ntheir greater cousins remains unknown.\nThe Elemental Intelligence\nA Major Elemental is a fragmented essence of a larger and\nmore powerful Elemental Intelligence. This fragment can be sent\nto and exist in the world of men without the entire Elemental intelligence completely entering that dimension. The intelligence\ncan fragment half its essence to create a major elemental force in\na different dimension, thereby coexisting in two worlds simultaneously. When th",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "minor-earth-tree-plant-elemental-b04",
@@ -9972,7 +9988,7 @@
     "master_ref": "M-1026",
     "master_page_end": null,
     "raw_excerpt": ".\nPsionics: None\n\nEarth-Tree\nor Plant Elemental\nTypically a Minor Elemental or essence of an Elemental Intelligence that possesses a tree or plant life to form its living body. The plants are often distorted to look like a giant, humanoid, tree or plant monster. Favorite plant types include thorns, vines and trees, or a combination of them. When the elemental essence leaves its body, the plants revert to normal, although transplanted from their original location.\nAlignment: Generally considered anarchist.\nAttributes of Note: I.Q. 5 (1D4+4 if an Elemental intelligence), P.S. 2D6+24 (2D6+30 if an Elemental intelligence), P.P. 1D6+16 (1D6+20 if an Elemental intelligence), Spd 6D6+16\nSize: Typically 10-20 feet (3 to 6 m) tall if a Minor Elemental. 25-50 feet (7.6 to 15.2 m) if an Elemental Int",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "minor-earth-lava-elemental-b04",
@@ -10001,7 +10017,7 @@
     "master_ref": "M-1028",
     "master_page_end": null,
     "raw_excerpt": "gence: All Earth Warlock spells levels 1-8!\nPsionics: None\n\nMinor Earth-Lava Elemental\nSome Minor Earth Elementals assume the form of lava in humanoid shape, thinly encrusted with a cooler outer shell. This Elemental appears as a dark grey or black humanoid with red or\n\norange lava glowing from its chest, mouth and eyes (if any). Tiny cracks and fractures across the body also glow red like tiny veins filled with boiling hot blood.\nAlignment: Generally considered anarchist or miscreant.\nAttributes of Note: I.Q. 4, P.S. 2D6+24, P.P. 1D6+14, Spd 6D6+10\nSize: Typically 8-12 feet (2.4 to 3.6 m) tall.\nWeight: One or two tons. None as an energy being.\nNatural A.R.: 16\nHit Points: 6D6x10\nS.D.C.: 3D6x10; Note: On Rifts Earth the creature is a mega-damage structure with 1D6x100+200 M.D.C.\nP.P.E.: 1D",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "minor-earth-mud-mound-elemental-b04",
@@ -10030,7 +10046,7 @@
     "master_ref": "M-1029",
     "master_page_end": null,
     "raw_excerpt": "nents need 14 or higher to save).\nPsionics: None\n\nMud Mound\nMinor Earth Elemental\n\nThe Mud Mound is a Minor Earth Elemental who always assumes the physical form of a massive mound of walking mud and goo. The Mud Mound does not have the hard hitting power of the traditional earth/stone elemental, but has its own charm and abilities.\n\nAlignment: Generally considered anarchist or miscreant.\nAttributes of Note: I.Q. 5, P.S. 2D6+20, P.P. 1D6+14, Spd 4D6+10\nSize: Typically 6-12 feet (1.8 to 3.6 m) tall.\nWeight: 1000 pounds (450 kg) to one ton. None as an energy being.\n\n59",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "major-earth-elemental-b04",
@@ -10059,7 +10075,7 @@
     "master_ref": "M-1030",
     "master_page_end": null,
     "raw_excerpt": "s 14 (opponents need 14 or higher to save).\nPsionics: None\n\nMajor Earth Elemental\n\nA major Earth Elemental is a fragmented essence of an Elemental Intelligence and possesses great physical and magical power. It typically appears as a giant walking mound of packed dirt, clay or rock with a distinctly humanoid form.\n\nAlignment: Generally considered anarchist or miscreant.\nAttributes of Note: I.Q. 5, P.S. 4D6+46, P.P. 1D6+20, Spd 3D4x10\nSize: Typically 20-50 feet (6 to 15.2 m) tall.\nWeight: 60-150 tons. None as an energy being.\nNatural A.R.: 16\nHit Points: 6D6x100+600\nS.D.C.: 2D4x1000; Note: On Rifts Earth the creature is a mega-damage structure with 3D6x1000 M.D.C.\nP.P.E.: 4D6x100\nHorror Factor: 16\nNatural Abilities: Impervious to poison, chemicals, drugs, and disease. Does not breathe air.",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "minor-air-elemental-b04",
@@ -10088,7 +10104,7 @@
     "master_ref": "M-1031",
     "master_page_end": null,
     "raw_excerpt": "nsformation.\nPsionics: None\n\nAir Elementals\n\nAir Elemental (Minor)\nAppears as a white, light blue, or yellow vaporous cloud, often with one or two sparkling eyes and a large, toothless maw. May also appear as a mini-tornado/whirlwind or take a humanoid shape that looks quite ghost-like and eerie looking because they lack human body features and musculature, glow, and have strange eyes.\nAlignment: Generally considered anarchist.\nAttributes of Note: I.Q. 4, P.S. 2D6+24, P.P. 1D6+16, Spd 3D6x10\n\nSize: Typically 8-12 feet (2.4 to 3.6 m) tall.\nWeight: 600-1000 pounds (272-450 kg). None as an energy being.\nNatural A.R.: 16\nHit Points: 4D6x10\nS.D.C.: 4D6x10; Note: On Rifts Earth the creature is a mega-damage structure with 1D6x100 M.D.C.\nP.P.E.: 1D4x100\nHorror Factor: 12\n\n61",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "major-air-elemental-b04",
@@ -10117,7 +10133,7 @@
     "master_ref": "M-1032",
     "master_page_end": null,
     "raw_excerpt": "s 14 (opponents need 14 or higher to save).\nPsionics: None\n\nMajor Air Elemental\n\nA Major Air Elemental is a fragmented essence of an Elemental Intelligence and possesses great physical and magical power. It typically appears as a collection of wind, clouds, vapor and/or electricity swirling around a single giant eye with the cosmos (stars) reflected in it, even during the day. 1D4+1 mini tornadoes serve as its arms and hands.\n\nAlignment: Generally considered anarchist or miscreant.\nAttributes of Note: I.Q. 1D4+3, P.S. 4D6+40, P.P. 1D6+24, Spd. 200 mph (321.8 km)\nSize: Typically 30-50 feet (9 to 15.2 m) tall.\nWeight: Not applicable. None as an energy being.\nNatural A.R.: See natural abilities; impervious to most attacks.\nHit Points: 6D6x100\nS.D.C.: 2D4x1000; Note: On Rifts Earth the creatur",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "minor-fire-elemental-b04",
@@ -10146,7 +10162,7 @@
     "master_ref": "M-1033",
     "master_page_end": null,
     "raw_excerpt": "on rain, and summon storm.\nPsionics: None\n\nFire Elementals\n\nMinor Fire Elemental\n\nAppears as a walking mass or pillar of fire, sometimes with a vaguely humanoid appearance and/or with a face or facial features appearing and disappearing in the flickering fire.\n\nAlignment: Generally considered anarchist.\nAttributes of Note: I.Q. 5, P.S. 2D6+12, P.P. 1D6+16, Spd 6D6+40\nSize: Typically 8-12 feet (2.4 to 3.6 m) tall.\nWeight: Not applicable. None as an energy being.\nNatural A.R.: 13\nHit Points: 5D6x10\nS.D.C.: 3D6x10; Note: On Rifts Earth the creature is a mega-damage structure with 1D6x100 M.D.C.\nP.P.E.: 1D4x100\nHorror Factor: 14\nNatural Abilities: Can control itself from automatically setting fire to any combustibles it touches, but this requires concentration (-1 on attacks per melee and -1 o",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "major-fire-elemental-b04",
@@ -10175,7 +10191,7 @@
     "master_ref": "M-1034",
     "master_page_end": null,
     "raw_excerpt": "Fire Elemental (Major)\n\nA huge walking mass or pillar of fire, sometimes with vaguely humanoid appearance and/or with a face or facial features appearing and disappearing in the flickering fire.\nAlignment: Generally considered anarchist.\nAttributes of Note: I.Q. 1D4+4, P.S. 2D6+22, P.P. 1D6+20, Spd 6D6+60\nSize: Typically 20-40 feet (6 to 12.2 m) tall.\nWeight: Not applicable. None as an energy being.\nNatural A.R.: 15\nHit Points: 6D6x100\nS.D.C.: 1D6x1000; Note: On Rifts Earth the creature is a mega-damage structure with 2D4x1000 M.D.C.\nP.P.E.: 3D6x100\nHorror Factor: 14\nNatural Abilities: Can control itself from automatically setting fire to any combustibles it touches, but this requires concentration (-1 on attacks per melee and -1 on initiative). Impervious to fire, heat, poison, drugs, and",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "minor-water-elemental-b04",
@@ -10204,7 +10220,7 @@
     "master_ref": "M-1035",
     "master_page_end": null,
     "raw_excerpt": "Water Elementals\n\nMinor Water Elementals\nTypically appears as a fountain or walking wall of water with a vaguely humanoid shape and often with one or two crystalline blue eyes and gaping opening for a mouth.\nAlignment: Generally considered miscreant.\nAttributes of Note: I.Q. 5, P.S. 2D6+20, P.P. 1D6+15, Spd 1D6x10+10 on dry land, double in or under water.\nSize: Typically 8-12 feet (2.4 to 3.6 m) tall.\nWeight: One ton. None as an energy being.\nNatural A.R.: 13\nHit Points: 5D6x10\nS.D.C.: 3D6x10; Note: On Rifts Earth the creature is a mega-damage structure with 1D6x100+50 M.D.C.\nP.P.E.: 1D6x100\nHorror Factor: 12\nNatural Abilities: Impervious to normal weapons (they slosh right through the thing), ocean depths/pressure, poison, chemicals, drugs, and disease. Does not breathe air. Resistant to",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "minor-water-ice-elemental-b04",
@@ -10233,7 +10249,7 @@
     "master_ref": "M-1036",
     "master_page_end": null,
     "raw_excerpt": "14 (opponents need 14 or higher to save).\n\nPsionics: None\n\nMinor Ice Elemental\n\nA Water Elemental that assumes the bipedal shape of an ice monster — typically with sharp, ice dagger claws and large icicle teeth. A constant cloud of mist seems to surround or emanate from the ice monster like an icicle in a hot room. This manifestation gives the Water Elemental greater strength, A.R. and S.D.C. but a bit less mobility than the fluid creature of water.\n\nAlignment: Generally considered miscreant,\nAttributes of Note: I.Q. 4, P.S. 2D6+26, P.P. 1D6+13, Spd 1D4x10+10 on dry land, +20 in or under water.\nSize: Typically 8-12 feet (2.4 to 3.6 m) tall.\nWeight: One ton. None as an energy being.\nNatural A.R.: 15\nHit Points: 6D6x10\nS.D.C.: 5D6x10; Note: On Rifts Earth the creature is a mega-damage struc",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "major-water-elemental-b04",
@@ -10262,7 +10278,7 @@
     "master_ref": "M-1037",
     "master_page_end": null,
     "raw_excerpt": "Major Water Elemental\nA Major Water Elemental is a fragment from an Elemental\nIntelligence. The creature can be a pillar or wall of flowing\nwater, a lumbering creature of ice, or a bizarre collection of sea\ncreatures molded into a body; the latter seems to be a favorite. It\nis interesting to note that the sea creatures are covered in a sheet\nof flowing water, as if contained in a force field in the shape of a\nhumanoid. When the Major Elemental is done with them, they\nare redeposited into water where they return, usually, uninjured,\nto their normal lives.\nAlignment: Generally considered anarchist.\nAttributes of Note: I.Q. ID4+4, P.S. 3D6+44, P",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "alien-intelligences-b04",
@@ -10291,7 +10307,7 @@
     "master_ref": "M-1039",
     "master_page_end": null,
     "raw_excerpt": "restoration, remove curse, and heal wounds.\nPsionics: None\n\nAlien Intelligences\n\nBy Kevin Siembieda\n\nThroughout the universe there are forces and life forms far different than anything we know. There are creatures of magic like dragons, sphinxes, Bug Bears, and Faerie Folk, elemental entities, so-called angels, demons, deevils and supernatural beings who call themsevles gods and solicit worshipers. Some are highly intelligent, others predatory monsters and some, demonically evil. Many are incredibly powerful, but there are dimensional beings who are even more alien and powerful. Forces that have visited the Palladium World (and others) many times throughout its history. Forces that many priests, scholars and sorcerers claim to be (comparatively) weaker cousins to the dreaded Old Ones. Thes",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "possession-b04",
@@ -10320,7 +10336,7 @@
     "master_ref": "M-1044",
     "master_page_end": null,
     "raw_excerpt": "elligence and any life essence extensions of the creature.\n\nPossession\nEntities and greater supernatural beings, such as Alien Intelligences, can possess people or animals. These are always malignant, evil forces which seek to hurt or toy with mortal humanoids (they usually cannot possess other supernatural beings or creatures of magic). The foul creatures are actually able to transfer all or part of their evil life essence into another living being and completely dominate it. The possessing force is so strong that it can suppress the victim's own consciousness and controls the body like a diabolical puppet master. In most cases, possession is the only way the creature can anchor itself in the physical world of mortals for more than 24 hours.\n\nThe Act of Possession\nA supernatural being is",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "spirit-of-light-cherru-b04",
@@ -10358,7 +10374,7 @@
     "master_ref": "M-1048",
     "master_page_end": null,
     "raw_excerpt": "ficult to distinguish any features and nearly blinding. The Spirits of Light are best distinguished by the size and color of their light. Cheruu are the smallest and glow with a bright white-blue light. Seraph and Ariel are roughly the same size but the Seraph radiates a bright yellow-red and the Ariel, a whitish yellow. The Tharsis is the largest of the four and glows with a radiant green. In the Astral Plane, they seem to be twice as powerful (P.S., Spd., hit points, S.D.C., and P.P.E. are doubled, and +3 to horror/awe factor)! All attributes are supernatural.\n\nCheruu\n\nThe Cheruu are Spirits of air and have come to symbolize compassion and strength in tolerance. Their physical manifestation is that of tiny, three foot tall beings who resemble an infant or young child (around the age of t",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "spirit-of-light-seraph-b04",
@@ -10396,7 +10412,7 @@
     "master_ref": "M-1048",
     "master_page_end": null,
     "raw_excerpt": "ficult to distinguish any features and nearly blinding. The Spirits of Light are best distinguished by the size and color of their light. Cheruu are the smallest and glow with a bright white-blue light. Seraph and Ariel are roughly the same size but the Seraph radiates a bright yellow-red and the Ariel, a whitish yellow. The Tharsis is the largest of the four and glows with a radiant green. In the Astral Plane, they seem to be twice as powerful (P.S., Spd., hit points, S.D.C., and P.P.E. are doubled, and +3 to horror/awe factor)! All attributes are supernatural.\n\nCheruu\n\nThe Cheruu are Spirits of air and have come to symbolize compassion and strength in tolerance. Their physical manifestation is that of tiny, three foot tall beings who resemble an infant or young child (around the age of t",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "spirit-of-light-ariel-b04",
@@ -10434,7 +10450,7 @@
     "master_ref": "M-1049",
     "master_page_end": null,
     "raw_excerpt": "e.\nAllies: Other angels and champions of good.\nRifts® Note: Spirits of Light can appear on any world in any dimension. M.D.C.: 500 on Rifts Earth and bio-regenerates 6D6 M.D. every four melees/one minute.\n\nAriel\nSpirit of Earth and Preservation\nThe Ariel are Spirits of earth and have come to symbolize nobility of spirit, quiet courage, and raw power. Their physical manifestation is usually that of a tall, powerfully built male rippling with muscles under his golden skin (less than 15% appear as females). Their hair is usually long and flowing, and said to be the color of the sun, as are their huge feathered wings. The Ariel's eyes are green with sparkles of yellow. Usually clad in a simple loincloth they wear a golden or silver helmet and armlets.\nLike the earth element they represent, the",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "spirit-of-light-tharsis-b04",
@@ -10471,7 +10487,7 @@
     "master_ref": "M-1051",
     "master_page_end": null,
     "raw_excerpt": "e.\nAllies: Other angels and champions of good.\nRifts® Note: Spirits of Light can appear on any world in any dimension. M.D.C.: 660 on Rifts Earth and bio-regenerates 6D6 M.D. every four melees/one minute.\n\nTharsis\nThe Tharsis, also known as “the Avenging Angels”, and “wingless angels,” are gentle creatures who abhor unnecessary violence and suffering. However they cannot tolerate brutality, torture and sadistic carnage and will search out and eliminate those who engage in such action with blood-chilling relentlessness (hence one reason for their reputation as “avenging”). It is said that the Tharsis can look into the very soul of man, monster and the gods themselves. Where the angel sees no remorse, lies, and joy learned from the suffering of others, they strike without mercy — believing t",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "ramen-b04",
@@ -10508,7 +10524,7 @@
     "master_ref": "M-1110",
     "master_page_end": null,
     "raw_excerpt": "can be called his minions, with the exceptions of his loyal Ramen and fire and air Elementals. He will also consider working with any creature of a good alignment championing a just cause. He is generally attracted to other supernatural beings, the Spirits of Light, elementals, ancient dragons and powerful creatures of magic.\n\nUraeus: The closest thing that Ra has to a \"pet\" is his divine cobra, a supernatural creature that can be dispatched across the dimensions as an assassin. It is considered a supernatural creature with the ability to physically travel in the astral plane, and has a poison that affects even the gods. 2D6 from bite plus 1D4x10 damage from venom for 3D4 melee rounds.\n\nGryphon Messengers. Ra can summon 2D6 Griffins as messengers (see Monsters & Animals, pages 99-100).\n\nRa",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "phoenix-b04",
@@ -10545,7 +10561,7 @@
     "master_ref": "M-1119",
     "master_page_end": null,
     "raw_excerpt": "never uses weapons.\n\nArmor: None.\n\nAlliances & Allies: The Phoenixi, Isis and the Gods of Light.\n\nEnemies: Primarily Set and Anubis. She tends to view most evil supernatural creatures as potential enemies, but is more tolerant of them than many gods.\n\nVulnerabilities and Weaknesses: Weapons of pure iron and rune weapons do double damage.\n\nObliviousness. Bennu would simply rather not know about a lot of things. As she sees it, ignorance is bliss and if she doesn't know about trouble she won't feel compelled to get involved. For that reason she keeps to herself and tries to ignore trouble.\n\nTechnology: Bennu is essentially indifferent to most technology, unless it concerns psionics in some way.\n\nRifts® Earth: She would just as soon avoid it (way too much trouble). M.D.C.: 14,000.\n\nMinions:",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "tautons-b04",
@@ -10574,7 +10590,7 @@
     "master_ref": "M-1123",
     "master_page_end": null,
     "raw_excerpt": "aksasha, or modest numbers (2D6) of lesser demons (or 2D6+1 Tautons).\n\nGargoyles, Gargoyle Lords and Gargoyle Mages: One of the few gods who has a major presence among the Gargoyles', Set is worshipped in the far west of the Gargoyles northern continent (in the geographical equivalent of the Land of the Damned). The Gargoyles in the region do not follow any of the Demon Lords, and view Set as their primary deity. Set can summon them, in virtually any quantity, whenever he likes.\n\nThe Jinn: Among Set's favorite minions are the Jinn, also from Hades. He can summon them at any time (2D4 in number), to be used in combat, as servants, or to deliver messages. Another thing that Set likes to do is send Jinn to those mortals that he most wants to corrupt. Arranging for the Jinn to be \"released\" (a",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "gargoylites-b01",
@@ -10611,7 +10627,7 @@
     "master_ref": "M-0349",
     "master_page_end": null,
     "raw_excerpt": "Demons\n\nSub-Demons\nGargoylites\nGurgoyles\nGargoyles\nGargoyle Lords\nGargoyle Mage\n\nLesser Demons\nAlu\nAquatics\nBanshee\nCouril\nGhouls/Nasu\nLabassu\nLasae\nMares\nShedim\nSuccubus/Incubus\n\nGreater Demons\nBaal-rog\nDemon Locust\nGallu\nJinn\nMagots\nNight Owls\nRaksasha\nVampire\n\nLords of Hades\nModeus, Lord of Hades\nAndras, Marquis of Hades\nRabdos the Strangler\nKubera-Loe(Wealth)\nMictla the Devourer\nSuccor-Bemoth (jealo\nCharun\nAbdul-Ra\nBelphegor\nFour demon Bee\nMantus\nMania\nMurmur\nMormo\nAbrasax\n\nNote: The following section contains brief stats on evil supernatural beings known as demons, from a dimension known as Hades (among other names). More detailed descriptions may be presented in future books. All demons and deevils are intended as villainous Non-Player Characters (NPCs). All have supernatural strengt",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "gargoyle-lords-b01",
@@ -11280,7 +11296,7 @@
     "master_ref": "M-0361",
     "master_page_end": null,
     "raw_excerpt": "torture. Night owls are quiet, observant, and treacherous.\n\nRaksasha\nThe Shape Shifter\nOne of the most rare and powerful demons of Hades is the raksasha. The creature's natural form is that of a large, black skinned humanoid, with claw-like nails and the head of a feline, usually a lion or tiger. The raksasha are generally arrogant, cunning creatures with a lust for power. They enjoy toying with all lesser beings, including their fellow demons and supernatural monsters, but humans are particularly intriguing because of their resourcefulness and variety. Still, most raksasha tend to underestimate humans and most other races whom the raksasha considers to be inferior.\nThe shape shifters are attracted by power and therefore, to the political arena where they can influence the fate of nations.",
-    "megaverse_leak_flag": 1
+    "megaverse_leak_flag": 0
   },
   {
     "slug": "devilkins-b01",
@@ -12860,6 +12876,187 @@
     "master_ref": "M-4257",
     "master_page_end": null,
     "raw_excerpt": "in, say, blood-soaked clothing, do no damage to the host).\n\nKaarghuzen/\nGiant Beaver\nSize: Body: 6-8 feet (1.8 to 2.4 m) long, plus a 24-36 inch (0.6 to 0.9 m), flat tail.\nWeight: 180-300 pounds (81 to 135 kg).\nHit Points: 4D6+20. S.D.C.: 3D6+10.\nAttacks Per Melee: Two.\nDamage: Bite does 2D6 points of damage, tail swat or claws 2D6+4 damage.\nBonuses: +2 to strike and +1 to dodge (+6 to dodge underwater).\nNatural Abilities: Swim 90%, dive 24 feet (7.3 m), hold breath for 18-30 minutes, and nightvision 100 feet (30.5 m).\nSpeed: 6 on land or 18 in the water.\nAverage Life Span: 12-30 years.\nValue: Fur: 150 gold.\nHabitat: Rivers, lakes, streams and swamps; anywhere there is a combination of running water and trees.\nRange: Great Northern Wilderness, but particularly common around the northern la",
+    "megaverse_leak_flag": 0
+  },
+  {
+    "slug": "guardian-faerie-b24",
+    "name": "Guardian Faerie",
+    "creature_type": "faerie",
+    "alignment": null,
+    "attributes_json": null,
+    "hit_points": null,
+    "sdc": null,
+    "natural_ar": null,
+    "ppe": null,
+    "isp": null,
+    "horror_factor": null,
+    "attacks_per_melee": null,
+    "damage_summary": null,
+    "bonuses_summary": null,
+    "magic_psionics_summary": null,
+    "habitat": "The Garden of the Gods (Island of Lopan)",
+    "size_length": null,
+    "vulnerabilities": null,
+    "summary": "Guardian Faerie and",
+    "book_code": "B24",
+    "src_pdf_page": 28,
+    "printed_page": 27,
+    "master_page": 4489,
+    "master_page_end": 4492,
+    "master_ref": "M-4489",
+    "raw_excerpt": "Among them the rarest and most shy, like the Guardian Faerie \nand Walking Stick Faerie, both of which are believed to exist \nonly on Lopan and perhaps in remote mountain valleys in the \nGreat Northern Mountains and a few secluded woodlands in the \nGreat Northern Wilderness.\nThe most ancient of the Fading and Forgotten deities are found \nwithin the depths of the overgrown Primeva, which has served as \na sort of hidden cemetery of lost gods for millennia, waiting to \nbe rediscovered and unveiled. Yet even here there is a sense of \nwild, untamed beauty and wonder. Statues of ancient gods peek \nout from among tall grass and leafy trees, or from their wrappings \nof vines or carpets of moss, so overgrown with flora that it is dif-\nficult to tell where the structure ends and the forest begins.\nTh",
+    "megaverse_leak_flag": 0
+  },
+  {
+    "slug": "walking-stick-faerie-b24",
+    "name": "Walking Stick Faerie",
+    "creature_type": "faerie",
+    "alignment": "Typically Unprincipled or Anarchist, but there are the occasional good and evil Walking Stick Faeries.",
+    "attributes_json": {
+      "IQ": "2D6+5",
+      "ME": "2D6",
+      "MA": "2D6+3",
+      "PS": "1D6+1",
+      "PP": "2D6+12",
+      "PE": "2D6+3",
+      "PB": "2D6+10 (minimum of 17)",
+      "Spd": "running and leaping through tree branches and underbrush 2D6+50 or 40 mph (64 km) and often in terrain where"
+    },
+    "hit_points": "2D6+45; Faeries are magical beings and tough for their size. Walking Stick Faeries are among the toughest.",
+    "sdc": "2D6+20 (+12 for Elders).",
+    "natural_ar": "10 (11 for Elders).",
+    "ppe": "1D6x100 and can draw on ambient P.P.E. in the Garden and along ley lines.",
+    "isp": null,
+    "horror_factor": "9 Natural Abilities: When motionless or prowling very slowly they are virtually.",
+    "attacks_per_melee": "Three hand to hand attacks per melee or two using magic.",
+    "damage_summary": null,
+    "bonuses_summary": "+2 on Perception Rolls, +1 to parry and dodge, +4 to roll with punch/fall/impact, and +2 to save vs magic. Magic Spells: Animate Object, Blinding Flash, Calling, Chameleon, Charm, Concealment, Detect Concealment, and Tongues. Blend with Plant Environments (special): A chameleonlike ability in which the Walking Stick Faerie can magically transform the leaves on its head and shoulders to match the exact type of tree, bush, or plant it is hiding on, as well as change the coloration of the leaves and their skin to blend in with most any foliage, trees, and brush, no matter the environment or season.",
+    "magic_psionics_summary": null,
+    "habitat": "The Garden of the Gods (Island of Lopan)",
+    "size_length": "6-8 inches tall (15 to 22.3 cm) and weigh 10-16 ounces (0.3 to 0.45 kg). The Elders are 20% thicker, taller and heavier, +2 to P.S. but 20%.",
+    "vulnerabilities": null,
+    "summary": "Walking Stick Faerie By Charles Walton Jr. and Kevin Siembieda Walking Stick Faeries, also known as Tree Faeries, are arboreal beings. They are the only Faeries without wings, but can leap an astonishing 15 feet (4.6 m) across and 10 feet (3 m) up. They run across tree branches and leap from limb to limb with the agility of monkeys from the Yin-Sloth Jungles, performing acrobatics and gymnastics at breakneck speed and can survive a fall of a hundred feet (30.5 m) with ease. Whenever desired, Walking Stick Faeries can blend into their surroundings by becoming motionless. Their stick-like appearance and ability to sprout any type of leaves makes them look like just another branch or twig of a tree or bush and nearly impossible to see. This ability to blend in seamlessly with bushes and.",
+    "book_code": "B24",
+    "src_pdf_page": 32,
+    "printed_page": 31,
+    "master_page": 4493,
+    "master_page_end": null,
+    "master_ref": "M-4493",
+    "raw_excerpt": "Walking Stick Faerie\nBy Charles Walton Jr. and Kevin Siembieda\nWalking Stick Faeries, also known as Tree Faeries, are ar-\nboreal beings. They are the only Faeries without wings, but can \nleap an astonishing 15 feet (4.6 m) across and 10 feet (3 m) up. \nThey run across tree branches and leap from limb to limb with the \nagility of monkeys from the Yin-Sloth Jungles, performing acro-\nbatics and gymnastics at breakneck speed and can survive a fall \nof a hundred feet (30.5 m) with ease. Whenever desired, Walk-\ning Stick Faeries can blend into their surroundings by becoming \nmotionless. Their stick-like appearance and ability to sprout any \ntype of leaves makes them look like just another branch or twig of \na tree or bush and nearly impossible to see. This ability to blend \nin seamlessly with bu",
+    "megaverse_leak_flag": 0
+  },
+  {
+    "slug": "sir-amar-lelambac-ghost-knight-b24",
+    "name": "Sir Amar Lelambac (Ghost Knight)",
+    "creature_type": "undead",
+    "alignment": "Diabolic.",
+    "attributes_json": {
+      "IQ": "23",
+      "ME": "21",
+      "MA": "ster Vam-",
+      "PS": "33 (Supernatural)",
+      "PP": "26",
+      "PE": "22",
+      "PB": "24",
+      "Spd": "24"
+    },
+    "hit_points": "205.",
+    "sdc": "67. Vampire Bio-Regeneration.",
+    "natural_ar": "12",
+    "ppe": "40",
+    "isp": "163 Disposition: Cool, calm and calculating, but burns inside with a lust for power and recognition. Cunning, patience and the ability to see the big picture are three of his.",
+    "horror_factor": "14",
+    "attacks_per_melee": "Six.",
+    "damage_summary": "Fights tooth and claw, or may use a weapon, magic, or psionics. Bite Attack – 3D6+6 (not to turn an opponent into a vampire) Punch, Restrained – 1D6 Punch or Claw Strike, Full Strength – 5D6+18 Power Punch/Claw Strike – 1D6x10+18 but counts as two melee attacks. Kick, Full Strength – 5D6+18",
+    "bonuses_summary": "+3 on initiative, +8 to strike, +9 to parry, +8 to dodge, +7 to pull punch, impervious to all forms of mind control, magic sleeps and paralysis, impervious to most ordinary weapons, impervious to normal fire and cold, and +5 to save vs Horror Factor.",
+    "magic_psionics_summary": null,
+    "habitat": "The Garden of the Gods (Island of Lopan)",
+    "size_length": null,
+    "vulnerabilities": null,
+    "summary": "Sir Amar Lelambac Sir Amar Lelambac is the Master Vampire who created the other two Secondary Vampires who serve him. He is a brilliant strategist and tactician, a planner with keen insight on human behavior, and leads the campaign to free Muareota with relentless resolve. His vampire abilities to control and manipulate others to get what he desires have only improved over centuries of practice, even if it is only for 5-7 days a month. He is truly the mastermind behind the vampires’ operations on Lopan, and if anyone can find a way to release the dark god Muareota, it is he. Sir Lelambac is a monster with a mission. All his life his superior mind and talents were never appreciated and he was always held back and thwarted by those envious of him. At least, that’s the way he sees it. The.",
+    "book_code": "B24",
+    "src_pdf_page": 104,
+    "printed_page": 103,
+    "master_page": 4565,
+    "master_page_end": 4566,
+    "master_ref": "M-4565",
+    "raw_excerpt": "Sir Amar Lelambac\nSir Amar Lelambac is the Master Vampire who created the \nother two Secondary Vampires who serve him. He is a brilliant \nstrategist and tactician, a planner with keen insight on human be-\nhavior, and leads the campaign to free Muareota with relentless \nresolve. His vampire abilities to control and manipulate others to \nget what he desires have only improved over centuries of prac-\ntice, even if it is only for 5-7 days a month. He is truly the mas-\ntermind behind the vampires’ operations on Lopan, and if anyone \ncan find a way to release the dark god Muareota, it is he.\nSir Lelambac is a monster with a mission. All his life his supe-\nrior mind and talents were never appreciated and he was always \nheld back and thwarted by those envious of him. At least, that’s \nthe way he s",
+    "megaverse_leak_flag": 0
+  },
+  {
+    "slug": "lady-breineta-tarnim-ghost-knight-b24",
+    "name": "Lady Breineta Tarnim (Ghost Knight)",
+    "creature_type": "undead",
+    "alignment": "Aberrant evil.",
+    "attributes_json": {
+      "IQ": "20",
+      "ME": "17",
+      "MA": "24",
+      "PS": "25 (Supernatural)",
+      "PP": "21",
+      "PE": "18",
+      "PB": "15",
+      "Spd": "17"
+    },
+    "hit_points": "130.",
+    "sdc": "57.",
+    "natural_ar": "10",
+    "ppe": "30",
+    "isp": "95 Disposition: A natural leader with a good head for strategies and tactics, Brei is bold and confident, even haughty and arrogant. In combat she is deadly and merciless, bold.",
+    "horror_factor": "12",
+    "attacks_per_melee": "Four.",
+    "damage_summary": "Fights tooth and claw, or may use a weapon, magic, or psionics. Bite Attack – 2D6+3 (not to turn opponent into a vampire) Punch, Restrained – 1D6 Punch or Claw Strike, Full Strength – 3D6+10 Power Punch/Claw Strike – 5D6+10, but counts as two melee attacks. Kick, Full Strength – 3D6+10",
+    "bonuses_summary": "+2 on initiative, +4 to strike, +5 to parry, +5 to dodge, +3 to pull punch, impervious to all forms of mind control, magic sleeps and paralysis, impervious to most ordinary weapons, impervious to normal fire and cold, and +3 to save vs Horror Factor.",
+    "magic_psionics_summary": null,
+    "habitat": "The Garden of the Gods (Island of Lopan)",
+    "size_length": null,
+    "vulnerabilities": null,
+    "summary": "Lady Breineta Tarnim A Western Noble and something of a maverick, Sir Tarnim, as she prefers to be addressed, is one of a few, rare females in the world who is an actual trained knight, not just awarded an honorary position of knight and allowed to ride with her male counterparts. It is a title and rank that was earned, not bought, and that makes her proud and cocky. When the visor of her helmet is down, her skills and fighting acumen are such that her opponents never know this knight is of the “weaker sex.” A term she abhorred, so she delights in being the best of the best, and enjoys defeating and besting male knights, warriors and louts whenever the opportunity present itself. And that was before she gained the Supernatural Strength and powers of a vampire. In life, she was what.",
+    "book_code": "B24",
+    "src_pdf_page": 106,
+    "printed_page": 105,
+    "master_page": 4567,
+    "master_page_end": 4568,
+    "master_ref": "M-4567",
+    "raw_excerpt": "Lady Breineta Tarnim\nA Western Noble and something of a maverick, Sir Tarnim, \nas she prefers to be addressed, is one of a few, rare females in \nthe world who is an actual trained knight, not just awarded an \nhonorary position of knight and allowed to ride with her male \ncounterparts. It is a title and rank that was earned, not bought, and \nthat makes her proud and cocky. When the visor of her helmet \nis down, her skills and fighting acumen are such that her oppo-\nnents never know this knight is of the “weaker sex.” A term she \nabhorred, so she delights in being the best of the best, and enjoys \ndefeating and besting male knights, warriors and louts whenever \nthe opportunity present itself. And that was before she gained the \nSupernatural Strength and powers of a vampire.\nIn life, she was",
+    "megaverse_leak_flag": 0
+  },
+  {
+    "slug": "sir-ecago-iddav-ghost-knight-b24",
+    "name": "Sir Ecago Iddav (Ghost Knight)",
+    "creature_type": "undead",
+    "alignment": "Miscreant evil.",
+    "attributes_json": {
+      "IQ": "17",
+      "ME": "18",
+      "MA": "19",
+      "PS": "30 (Supernatural)",
+      "PP": "20",
+      "PE": "19",
+      "PB": "9",
+      "Spd": "28"
+    },
+    "hit_points": "151 107",
+    "sdc": "82",
+    "natural_ar": null,
+    "ppe": "110 Disposition: A skilled warrior who likes to throw his weight around, bully others, and is given to violent outbursts. He lusts for battle and killing, and is happy to fight.",
+    "isp": "110. Magic Items: The Axe of Nyrravi, a magic weapon conjured by the Elves during the Elf-Dwarf War and is a family heirloom. How his family got possession of this weapon is a matter of questionable circumstance and is part of the family’s secret and seldom spoken of history.",
+    "horror_factor": "12",
+    "attacks_per_melee": "Four.",
+    "damage_summary": "Fights tooth and claw, or may use a weapon, magic, or psionics. Bite Attack – 3D6+6 (not to turn an opponent into a vampire) Punch, Restrained – 1D6 Punch or Claw Strike, Full Strength – 5D6+18 Power Punch/Claw Strike – 1D6x10+18 but counts as two melee attacks. Kick, Full Strength – 5D6+18",
+    "bonuses_summary": "+3 on initiative, +4 to strike, +3 to parry, +3 to dodge, +2 to pull punch, impervious to all forms of mind control, magic sleeps and paralysis, impervious to most ordinary weapons, impervious to normal fire and cold, and +5 to save vs Horror Factor.",
+    "magic_psionics_summary": null,
+    "habitat": "The Garden of the Gods (Island of Lopan)",
+    "size_length": null,
+    "vulnerabilities": null,
+    "summary": "Sir Ecago Iddav Sir Ecago Iddav was a hulking brute of a man who lived for combat and victory even before he died and rose reborn as a Secondary Vampire. Raised in the Eastern Territory, he grew up with a chip on his shoulder and an agenda to prove he and his family deserved their noble status as much as any Timiro, Western Empire, or Old Kingdom family with a long lineage. For Ecago, that proof came on the field of battle. The man has always been a bully and becoming a vampire has only exacerbated his contempt for lesser beings. Which is most people, mortals and otherwise. He is the least patient of the trio and the most discontent with being such a powerful being trapped on Lopan. When there is a fight to be had and people to kill, it is Sir Iddav who is sent to dispatch them. Not.",
+    "book_code": "B24",
+    "src_pdf_page": 107,
+    "printed_page": 106,
+    "master_page": 4568,
+    "master_page_end": 4569,
+    "master_ref": "M-4568",
+    "raw_excerpt": "Sir Ecago Iddav\nSir Ecago Iddav was a hulking brute of a man who lived for \ncombat and victory even before he died and rose reborn as a Sec-\nondary Vampire. Raised in the Eastern Territory, he grew up with \na chip on his shoulder and an agenda to prove he and his family \ndeserved their noble status as much as any Timiro, Western Em-\npire, or Old Kingdom family with a long lineage. For Ecago, that \nproof came on the field of battle.\nThe man has always been a bully and becoming a vampire has \nonly exacerbated his contempt for lesser beings. Which is most \npeople, mortals and otherwise. He is the least patient of the trio \nand the most discontent with being such a powerful being trapped \non Lopan. When there is a fight to be had and people to kill, it is \nSir Iddav who is sent to dispatch the",
     "megaverse_leak_flag": 0
   }
 ]

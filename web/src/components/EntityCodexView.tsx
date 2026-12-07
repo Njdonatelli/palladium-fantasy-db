@@ -24,6 +24,7 @@ import type {
   WikiNetworkPayload,
 } from '../types/compendium';
 import { CitationBadge } from './CitationBadge';
+import { CreatureGeneratorsPanel } from './CreatureGeneratorsPanel';
 import { ForceGraphCanvas } from './ForceGraphCanvas';
 import { StructuredProse } from './StructuredProse';
 import { parseAttributesStrip } from '../utils/structuredText';
@@ -766,9 +767,18 @@ export function EntityCodexView({
               </div>
             )}
 
-            {(activeProseSections.length >= 2 || attrStrip.length > 0) && (
+            {(activeProseSections.length >= 2 || attrStrip.length > 0 || entityType === 'creatures') && (
               <nav className="section-jump-bar" aria-label="Quick-jump entry sections">
                 <span className="section-jump-label">Jump:</span>
+                {entityType === 'creatures' && (
+                  <button
+                    type="button"
+                    className="section-jump-chip"
+                    onClick={() => scrollToFolioSection('folio-generators')}
+                  >
+                    Stat &amp; Combat Generators
+                  </button>
+                )}
                 {visibleStats.length > 0 && (
                   <button
                     type="button"
@@ -853,6 +863,8 @@ export function EntityCodexView({
                 </div>
               </div>
             )}
+
+            {entityType === 'creatures' && <CreatureGeneratorsPanel creature={detail} />}
 
             {(() => {
               const folioLinkedTracker = new Set<string>();
