@@ -30,6 +30,8 @@ import {
   staticFetchWikiNetwork,
   staticFetchWikiStatus,
   staticFetchWorldAtlas,
+  staticGetBasemapImageUrl,
+  staticGetMapImageUrl,
 } from './staticClient';
 
 const API_BASE = '/api/v1';
@@ -371,10 +373,12 @@ export async function fetchWorldAtlas(signal?: AbortSignal): Promise<WorldAtlasP
 }
 
 export function getMapImageUrl(slug: string, size: 'thumb' | 'full' = 'full'): string {
+  if (IS_STATIC) return staticGetMapImageUrl(slug, size);
   return `${API_BASE}/maps/${encodeURIComponent(slug)}/image?size=${size}`;
 }
 
 export function getBasemapImageUrl(basemapId: string): string {
+  if (IS_STATIC) return staticGetBasemapImageUrl(basemapId);
   return `${API_BASE}/maps/basemaps/${encodeURIComponent(basemapId)}`;
 }
 

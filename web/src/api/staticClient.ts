@@ -18,6 +18,7 @@ import type {
   WikiNetworkPayload,
   WikiNetworkStatus,
   WorldAtlasPayload,
+  WorldBasemapMeta,
 } from '../types/compendium';
 
 type RectificationRecord = NonNullable<CompendiumEntity['rectifications']>[number];
@@ -743,12 +744,40 @@ export async function staticFetchWikiInconsistencies(
   });
 }
 
+export function staticGetMapImageUrl(slug: string, size: 'thumb' | 'full' = 'full'): string {
+  const dir = size === 'thumb' ? 'thumbs' : 'full';
+  return `${DATA_BASE}/map_images/${dir}/${encodeURIComponent(slug)}.webp`;
+}
+
+export function staticGetBasemapImageUrl(basemapId: string): string {
+  return `${DATA_BASE}/map_images/basemaps/${encodeURIComponent(basemapId)}.webp`;
+}
+
 export async function staticFetchWorldAtlas(_signal?: AbortSignal): Promise<WorldAtlasPayload> {
   if (!worldAtlasPromise) {
-    worldAtlasPromise = loadJson<WorldAtlasPayload>('world_maps.json').catch((err) => {
-      worldAtlasPromise = null;
-      throw err;
-    });
+    worldAtlasPromise = Promise.all([
+      loadJson<WorldAtlasPayload>('world_maps.json'),
+      loadJson<{ rendered_images?: number; basemaps?: WorldBasemapMeta[] }>('map_images/manifest.json').catch(
+        () => null,
+      ),
+    ])
+      .then(([atlas, imgManifest]) => {
+        if (imgManifest && ((imgManifest.rendered_images ?? 0) > 0 || (imgManifest.basemaps?.length ?? 0) > 0)) {
+          return {
+            ...atlas,
+            map_images: {
+              available: true,
+              count: imgManifest.rendered_images ?? 0,
+              basemaps: Array.isArray(imgManifest.basemaps) ? imgManifest.basemaps : [],
+            },
+          };
+        }
+        return atlas;
+      })
+      .catch((err) => {
+        worldAtlasPromise = null;
+        throw err;
+      });
   }
   return worldAtlasPromise;
 }
