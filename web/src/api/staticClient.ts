@@ -5,6 +5,7 @@ import type {
   EditionFilter,
   EngineMode,
   EntityType,
+  MapImageSize,
   EntityWikiGroupTag,
   PaginatedResponse,
   RulesIssue,
@@ -744,13 +745,17 @@ export async function staticFetchWikiInconsistencies(
   });
 }
 
-export function staticGetMapImageUrl(slug: string, size: 'thumb' | 'full' = 'full'): string {
-  const dir = size === 'thumb' ? 'thumbs' : 'full';
+export function staticGetMapImageUrl(slug: string, size: MapImageSize = 'full'): string {
+  const dir = size === 'thumb' ? 'thumbs' : size;
   return `${DATA_BASE}/map_images/${dir}/${encodeURIComponent(slug)}.webp`;
 }
 
 export function staticGetBasemapImageUrl(basemapId: string): string {
   return `${DATA_BASE}/map_images/basemaps/${encodeURIComponent(basemapId)}.webp`;
+}
+
+export function staticGetBasemapTileUrl(basemapId: string, z: number, col: number, row: number): string {
+  return `${DATA_BASE}/map_images/tiles/${encodeURIComponent(basemapId)}/${z}/${col}_${row}.webp`;
 }
 
 export async function staticFetchWorldAtlas(_signal?: AbortSignal): Promise<WorldAtlasPayload> {

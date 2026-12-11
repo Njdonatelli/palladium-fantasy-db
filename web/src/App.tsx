@@ -240,6 +240,13 @@ export function App() {
     [commitNavigation],
   );
 
+  const handleOpenAtlasMap = useCallback(
+    (mapSlug: string, label: string) => {
+      commitNavigation(makeLocation('atlas', mapSlug, 'codex', label));
+    },
+    [commitNavigation],
+  );
+
   const handleJumpToIssue = useCallback(
     (issueCode: string) => {
       commitNavigation(makeLocation('issues', issueCode, 'codex', issueCode));
@@ -376,6 +383,7 @@ export function App() {
             sources={sources}
             selectedSlug={selectedSlug}
             onSelectSlug={handleSelectSlug}
+            onOpenAtlasMap={handleOpenAtlasMap}
             onNavigateEntity={handleNavigateEntity}
             onOpenPage={setPageDrawerTarget}
             onTestSkillInCalculator={activeView === 'skills' ? handleTestSkillInCalculator : undefined}

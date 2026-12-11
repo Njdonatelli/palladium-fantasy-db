@@ -283,7 +283,7 @@ function readMapImagesMetadata(mapImagesDir: string): {
 function sendMapWebpFile(
   res: http.ServerResponse,
   mapImagesDir: string,
-  subdir: 'thumbs' | 'full' | 'basemaps',
+  subdir: 'thumbs' | 'mid' | 'full' | 'basemaps',
   id: string,
   headOnly: boolean,
 ): void {
@@ -471,6 +471,24 @@ function handleApiRoute(
     return;
   }
 
+  if (resource === 'maps' && parts.length === 7 && parts[3] === 'tiles') {
+    const basemapId = decodeSegment(parts[4]);
+    const z = decodeSegment(parts[5]);
+    const tile = decodeSegment(parts[6]);
+    if (!SAFE_IMAGE_ID_RE.test(basemapId) || !/^\d{1,2}$/.test(z) || !/^\d{1,3}_\d{1,3}$/.test(tile)) {
+      throw new StoreError(400, 'INVALID_TILE', 'Tile path must be <basemap>/<z>/<col>_<row>.');
+    }
+    const tilePath = path.resolve(mapImagesDir, 'tiles', basemapId, z, `${tile}.webp`);
+    if (!tilePath.startsWith(path.resolve(mapImagesDir) + path.sep) || !fs.existsSync(tilePath)) {
+      sendJson(res, 404, { error: 'Tile not found', code: 'NOT_FOUND' }, headOnly);
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400' });
+    if (headOnly) res.end();
+    else fs.createReadStream(tilePath).pipe(res);
+    return;
+  }
+
   if (resource === 'maps' && parts.length === 5 && parts[3] === 'basemaps') {
     const basemapId = decodeSegment(parts[4]);
     sendMapWebpFile(res, mapImagesDir, 'basemaps', basemapId, headOnly);
@@ -480,10 +498,10 @@ function handleApiRoute(
   if (resource === 'maps' && parts.length === 5 && parts[4] === 'image') {
     const slug = decodeSegment(parts[3]);
     const rawSize = (qp.get('size') ?? 'full').trim().toLowerCase();
-    if (rawSize !== 'thumb' && rawSize !== 'full') {
-      throw new StoreError(400, 'INVALID_IMAGE_SIZE', 'size must be "thumb" or "full".');
+    if (rawSize !== 'thumb' && rawSize !== 'mid' && rawSize !== 'full') {
+      throw new StoreError(400, 'INVALID_IMAGE_SIZE', 'size must be "thumb", "mid" or "full".');
     }
-    sendMapWebpFile(res, mapImagesDir, rawSize === 'thumb' ? 'thumbs' : 'full', slug, headOnly);
+    sendMapWebpFile(res, mapImagesDir, rawSize === 'thumb' ? 'thumbs' : rawSize, slug, headOnly);
     return;
   }
 

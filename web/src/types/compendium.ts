@@ -392,6 +392,9 @@ export interface WorldMapRecord {
   center_x_mi: number;
   center_y_mi: number;
   coord_confidence: string;
+  /** How the footprint size was derived: measured from the printed scale bar, or estimated. */
+  footprint_source?: 'printed_scale' | 'tier_estimate' | 'legacy';
+  labels?: MapPlateLabel[];
   quad_code: string;
   notes: string | null;
   raw_excerpt: string;
@@ -412,6 +415,23 @@ export interface WorldBasemapMeta {
     max_y_mi: number;
   };
   attribution: string;
+  /** Tile pyramid for deep zoom; z=0 is the coarsest level. */
+  pyramid?: {
+    tile: number;
+    levels: Array<{ z: number; width: number; height: number; cols: number; rows: number }>;
+  };
+}
+
+export type MapImageSize = 'thumb' | 'mid' | 'full';
+
+/** A numbered key label printed on a map plate, positioned in plate-relative 0..1 coordinates. */
+export interface MapPlateLabel {
+  n: number;
+  x: number;
+  y: number;
+  name: string | null;
+  entity_type: string | null;
+  entity_slug: string | null;
 }
 
 export interface WorldAtlasPayload {
@@ -462,4 +482,23 @@ export interface PaginatedResponse<T> {
   limit: number;
   offset: number;
   facets?: Record<string, string[]>;
+}
+
+/** A verbatim wiki article cut from the entity's own section of its sourcebook (etl/16). */
+export type WikiArticleBlock =
+  | { t: 'h'; text: string }
+  | { t: 'p'; text: string }
+  | { t: 'kv'; k: string; v: string }
+  | { t: 'ol'; items: Array<{ n: number; text: string }> };
+
+export interface WikiArticle {
+  lead: string;
+  facts: Array<[string, string]>;
+  blocks: WikiArticleBlock[];
+  start_page: number;
+  end_page: number;
+  /** heading/inline: section starts at the entity's own heading; mention: anchored on the first mention. */
+  confidence: 'heading' | 'inline' | 'mention';
+  maps: Array<{ slug: string; role: string }>;
+  chars: number;
 }

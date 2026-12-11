@@ -247,12 +247,21 @@ def main() -> None:
                 "location_type": lr["location_type"],
                 "match_kind": lr["match_kind"],
             })
+        labels_by_map: dict[str, list[dict[str, Any]]] = {}
+        if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='world_map_labels'").fetchone():
+            for lb in query_dicts(
+                con,
+                "SELECT map_slug, n, x, y, name, entity_type, entity_slug FROM world_map_labels ORDER BY map_slug, n",
+            ):
+                labels_by_map.setdefault(str(lb.pop("map_slug")), []).append(lb)
         by_tier: dict[str, int] = {}
         by_book: dict[str, int] = {}
         for m in atlas_maps:
             m["is_color"] = bool(m.get("is_color"))
             m["is_landscape"] = bool(m.get("is_landscape"))
             m["locations"] = links_by_map.get(str(m["slug"]), [])
+            m["labels"] = labels_by_map.get(str(m["slug"]), [])
+            m["footprint_source"] = m.get("footprint_source") or "legacy"
             t_key = str(m["scale_tier"])
             b_key = str(m["book_code"])
             by_tier[t_key] = by_tier.get(t_key, 0) + 1

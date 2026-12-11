@@ -1339,3 +1339,21 @@ CREATE INDEX idx_world_maps_book_mp ON world_maps (book_code, master_page);
 CREATE INDEX idx_world_maps_master_page ON world_maps (master_page);
 CREATE INDEX idx_world_map_locations_map ON world_map_locations (map_slug, match_kind);
 CREATE INDEX idx_world_map_locations_loc ON world_map_locations (location_slug);
+
+-- Migration 007. world_maps.footprint_source ('legacy' | 'printed_scale' | 'tier_estimate') is added
+-- by etl/15_calibrate_maps_and_labels.py, which measures it from each plate's scale bar.
+CREATE TABLE world_map_labels (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    map_slug      TEXT NOT NULL REFERENCES world_maps(slug) ON DELETE CASCADE,
+    n             INTEGER NOT NULL,
+    x             REAL NOT NULL CHECK (x BETWEEN 0 AND 1),
+    y             REAL NOT NULL CHECK (y BETWEEN 0 AND 1),
+    name          TEXT,
+    key_master_page INTEGER,
+    entity_type   TEXT,
+    entity_slug   TEXT,
+    link_kind     TEXT CHECK (link_kind IN ('named_entity', 'map_subject') OR link_kind IS NULL),
+    ocr_score     REAL
+);
+CREATE INDEX idx_world_map_labels_map ON world_map_labels (map_slug, n);
+CREATE INDEX idx_world_map_labels_entity ON world_map_labels (entity_type, entity_slug);

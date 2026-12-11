@@ -84,6 +84,23 @@ BASEMAP_SPECS: list[dict[str, Any]] = [
         },
         "attribution": "B01 p.288 (printed p.287) — Map of the Known World (K. Siembieda)",
     },
+    {
+        # Registered by least-squares fit of 6 landmarks (Bizantium, Floenry Isles, Zy, Isle of the
+        # Cyclops, Lopan, Phi) against b26-relief; residuals ~50 mi. Crop stays inside the frame so the
+        # purchaser stamp printed below the art is never rendered.
+        "id": "b25-color",
+        "label": "Bizantium Color Map (2013)",
+        "book_code": "B25",
+        "src_pdf_page": 198,
+        "crop_frac": (0.0761, 0.0352, 0.9239, 0.7345),
+        "bounds": {
+            "min_x_mi": -1935,
+            "max_x_mi": 1816,
+            "min_y_mi": -1479,
+            "max_y_mi": 1979,
+        },
+        "attribution": "B25 back cover — Palladium Map of the Known World (Tad Davis, 2013)",
+    },
 ]
 
 

@@ -20,10 +20,11 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { fetchWorldAtlas, getBasemapImageUrl, getMapImageUrl } from '../api/client';
+import { fetchWorldAtlas, getBasemapImageUrl, getBasemapTileUrl, getMapImageUrl } from '../api/client';
 import type {
   EditionFilter,
   EntityType,
+  MapImageSize,
   WorldAtlasPayload,
   WorldBasemapMeta,
   WorldMapRecord,
@@ -123,7 +124,11 @@ function toSvgPoints(poly: Array<[number, number]>): string {
 function pickScaleBarMiles(pxPerMile: number): number {
   const safePx = Number.isFinite(pxPerMile) && pxPerMile > 0 ? pxPerMile : 0.22;
   const targetMi = 135 / safePx;
-  const steps = [5, 10, 20, 25, 50, 100, 200, 300, 400, 500, 600, 800, 1000, 1500];
+  // Sub-mile steps let the bar stay meaningful at street and floor-plan zoom.
+  const steps = [
+    0.005, 0.01, 0.02, 0.025, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 300, 400, 500, 600, 800, 1000,
+    1500,
+  ];
   let best = steps[steps.length - 1];
   let bestDiff = Infinity;
   for (const s of steps) {
@@ -142,6 +147,18 @@ function pickScaleBarMiles(pxPerMile: number): number {
   }
   return steps[steps.length - 1];
 }
+
+function formatScaleDistance(miles: number): string {
+  if (miles >= 1) return `${miles} mi (${Math.round(miles * KM_PER_MILE * 10) / 10} km)`;
+  return `${Math.round(miles * 5280).toLocaleString('en-US')} ft (${Math.round(miles * KM_PER_MILE * 1000)} m)`;
+}
+
+function formatScaleTick(miles: number): string {
+  return miles >= 1 ? String(miles) : `${Math.round(miles * 5280).toLocaleString('en-US')}′`;
+}
+
+// Closest zoom: ~160 ft across, enough to read a single building on a 150 DPI city plate.
+const MIN_VIEW_W_MI = 0.03;
 
 function formatRegionMapLabel(name: string): string {
   const base = name.replace(/^The /, '').replace(/ \(.*\)$/, '');
@@ -172,6 +189,7 @@ export function WorldAtlasView({
   const [basemapId, setBasemapId] = useState<string>('vector');
   const [basemapOpacity, setBasemapOpacity] = useState<number>(0.92);
   const [overlaySelectedMap, setOverlaySelectedMap] = useState<boolean>(false);
+  const [showPlates, setShowPlates] = useState<boolean>(true);
   const [overlayOpacity, setOverlayOpacity] = useState<number>(0.85);
   const [lightboxMapSlug, setLightboxMapSlug] = useState<string | null>(null);
 
@@ -250,8 +268,9 @@ export function WorldAtlasView({
       if (found.scale_tier === 'extradimensional') {
         setInspectorTab('planar');
       } else {
-        const padX = Math.max(240, (found.max_x_mi - found.min_x_mi) * 0.8);
-        const padY = Math.max(200, (found.max_y_mi - found.min_y_mi) * 0.8);
+        // Tight fit so a deep-linked plate is big enough on screen to show its numbered labels.
+        const padX = (found.max_x_mi - found.min_x_mi) * 0.15;
+        const padY = (found.max_y_mi - found.min_y_mi) * 0.15;
         setViewBox({
           x: found.min_x_mi - padX,
           y: -(found.max_y_mi + padY),
@@ -279,7 +298,7 @@ export function WorldAtlasView({
 
   const zoomAround = useCallback((factor: number, centerX?: number, centerY?: number) => {
     setViewBox((vb) => {
-      const minScale = Math.max(260 / vb.w, 220 / vb.h);
+      const minScale = Math.max(MIN_VIEW_W_MI / vb.w, (MIN_VIEW_W_MI * 0.8) / vb.h);
       const maxScale = Math.min(4800 / vb.w, 5400 / vb.h);
       const effFactor = Math.max(minScale, Math.min(maxScale, factor));
       const nextW = vb.w * effFactor;
@@ -528,7 +547,7 @@ export function WorldAtlasView({
   const rankedMatches = useMemo<Array<RankedMapMatch<WorldMapRecord>>>(() => {
     if (!atlas) return [];
     const opts = {
-      pointToleranceMi: Math.max(28, Math.round(viewBox.w * 0.028)),
+      pointToleranceMi: viewBox.w * 0.028,
       scaleTiers: tierFilter === 'all' ? undefined : [tierFilter],
       bookCode: bookFilter === 'all' ? undefined : bookFilter,
       edition: effectiveEdition,
@@ -628,8 +647,15 @@ export function WorldAtlasView({
   const scaleBarWidthPx = Math.max(48, Math.min(240, Math.round(activeScaleMiles * svgMetrics.pxPerMile)));
   const visibleWidthMiles = svgMetrics.pxPerMile > 0 ? svgMetrics.widthPx / svgMetrics.pxPerMile : viewBox.w;
   const repScale = computeRepresentativeScale(visibleWidthMiles, svgMetrics.widthPx);
-  const strokeUnit = Math.max(1.2, viewBox.w / 620);
-  const fontUnit = Math.max(9, Math.min(48, viewBox.w / 56));
+  // Sizes are in map miles, so they scale with the view to stay a constant size on screen.
+  const strokeUnit = viewBox.w / 620;
+  const fontUnit = Math.min(48, viewBox.w / 60);
+  const pxPerMile = svgMetrics.pxPerMile > 0 ? svgMetrics.pxPerMile : svgMetrics.widthPx / viewBox.w;
+  const dpr = typeof window !== 'undefined' ? Math.min(2, window.devicePixelRatio || 1) : 1;
+  const viewMinX = viewBox.x;
+  const viewMaxX = viewBox.x + viewBox.w;
+  const viewMinY = -(viewBox.y + viewBox.h);
+  const viewMaxY = -viewBox.y;
 
   if (loading) {
     return (
@@ -674,6 +700,80 @@ export function WorldAtlasView({
     hasMapImages && basemapId !== 'vector'
       ? availableBasemaps.find((b) => b.id === basemapId) ?? null
       : null;
+
+  // Raster pyramid: pick the coarsest level that still gives >= 1 image pixel per screen pixel,
+  // then request only the tiles intersecting the view. The flat image stays underneath as a fallback.
+  const basemapTiles: Array<{ key: string; href: string; x: number; y: number; w: number; h: number }> = [];
+  if (activeBasemap?.pyramid && activeBasemap.pyramid.levels.length > 0) {
+    const b = activeBasemap.bounds;
+    const bwMi = b.max_x_mi - b.min_x_mi;
+    const bhMi = b.max_y_mi - b.min_y_mi;
+    const neededPx = bwMi * pxPerMile * dpr;
+    const levels = activeBasemap.pyramid.levels;
+    const level = levels.find((l) => l.width >= neededPx) ?? levels[levels.length - 1];
+    if (level.width > activeBasemap.width) {
+      const tile = activeBasemap.pyramid.tile;
+      const miPerPxX = bwMi / level.width;
+      const miPerPxY = bhMi / level.height;
+      const c0 = Math.max(0, Math.floor((viewMinX - b.min_x_mi) / (tile * miPerPxX)));
+      const c1 = Math.min(level.cols - 1, Math.floor((viewMaxX - b.min_x_mi) / (tile * miPerPxX)));
+      const r0 = Math.max(0, Math.floor((b.max_y_mi - viewMaxY) / (tile * miPerPxY)));
+      const r1 = Math.min(level.rows - 1, Math.floor((b.max_y_mi - viewMinY) / (tile * miPerPxY)));
+      for (let r = r0; r <= r1; r++) {
+        for (let c = c0; c <= c1; c++) {
+          const tw = Math.min(tile, level.width - c * tile);
+          const th = Math.min(tile, level.height - r * tile);
+          basemapTiles.push({
+            key: `${level.z}-${c}-${r}`,
+            href: getBasemapTileUrl(activeBasemap.id, level.z, c, r),
+            x: b.min_x_mi + c * tile * miPerPxX,
+            y: -(b.max_y_mi - r * tile * miPerPxY),
+            w: tw * miPerPxX,
+            h: th * miPerPxY,
+          });
+        }
+      }
+    }
+  }
+
+  // In-context plates: every non-world map whose footprint is big enough on screen is drawn inside
+  // its footprint, choosing thumb / mid / full by on-screen size. Small maps draw last, on top.
+  const plateLayers: Array<{ map: WorldMapRecord; size: MapImageSize; screenW: number }> = [];
+  if (hasMapImages && showPlates) {
+    for (const { map } of rankedMatches) {
+      if (map.scale_tier === 'world' || map.scale_tier === 'extradimensional') continue;
+      // Legacy footprints are placement guesses, not measured extents; draping a page scan over
+      // one would misstate its size, so only calibrated maps get a plate.
+      if ((map.footprint_source ?? 'legacy') === 'legacy') continue;
+      if (map.max_x_mi < viewMinX || map.min_x_mi > viewMaxX || map.max_y_mi < viewMinY || map.min_y_mi > viewMaxY) {
+        continue;
+      }
+      const screenW = (map.max_x_mi - map.min_x_mi) * pxPerMile;
+      if (screenW < 56) continue;
+      const px = screenW * dpr;
+      plateLayers.push({ map, size: px <= 360 ? 'thumb' : px <= 900 ? 'mid' : 'full', screenW });
+    }
+    // Larger first so smaller plates sit on top; the selected map always draws last.
+    plateLayers.sort(
+      (a, b) =>
+        Number(a.map.slug === selectedMapSlug) - Number(b.map.slug === selectedMapSlug) || b.screenW - a.screenW,
+    );
+    plateLayers.splice(0, Math.max(0, plateLayers.length - 48));
+  }
+  const plateSlugs = new Set(plateLayers.map((pl) => pl.map.slug));
+  const overlapShare = (a: WorldMapRecord, b: WorldMapRecord): number => {
+    const w = Math.min(a.max_x_mi, b.max_x_mi) - Math.max(a.min_x_mi, b.min_x_mi);
+    const h = Math.min(a.max_y_mi, b.max_y_mi) - Math.max(a.min_y_mi, b.min_y_mi);
+    return w > 0 && h > 0 ? (w * h) / ((a.max_x_mi - a.min_x_mi) * (a.max_y_mi - a.min_y_mi)) : 0;
+  };
+  // A plate mostly hidden under a later one (another edition of the same town) would scatter
+  // circles that match nothing visible, so only uncovered plates show labels.
+  const labelledPlates = plateLayers.filter(
+    (pl, i) =>
+      pl.screenW >= 300 &&
+      (pl.map.labels?.length ?? 0) > 0 &&
+      !plateLayers.slice(i + 1).some((top) => overlapShare(pl.map, top.map) > 0.5),
+  );
 
   const activeLightboxPool: WorldMapRecord[] =
     inspectorTab === 'planar' ? planarMaps : rankedMatches.map((m) => m.map);
@@ -793,6 +893,16 @@ export function WorldAtlasView({
             >
               <Layers size={13} /> Footprints
             </button>
+            {hasMapImages && (
+              <button
+                type="button"
+                className={`btn btn-sm${showPlates ? ' btn-primary' : ''}`}
+                onClick={() => setShowPlates((v) => !v)}
+                title="Draw scanned map plates in place as you zoom in (double-click a plate to open it)"
+              >
+                <ImageIcon size={13} /> Plates
+              </button>
+            )}
             <button
               type="button"
               className="btn btn-sm"
@@ -897,6 +1007,13 @@ export function WorldAtlasView({
                   opacity={basemapOpacity}
                   pointerEvents="none"
                 />
+              )}
+              {activeBasemap && basemapTiles.length > 0 && (
+                <g opacity={basemapOpacity} pointerEvents="none">
+                  {basemapTiles.map((t) => (
+                    <image key={t.key} href={t.href} x={t.x} y={t.y} width={t.w} height={t.h} preserveAspectRatio="none" />
+                  ))}
+                </g>
               )}
 
               {/* Edge of the World Polar Arc (Book 16 Bizantium p.78) */}
@@ -1139,6 +1256,38 @@ export function WorldAtlasView({
                 </g>
               )}
 
+              {/* In-context scanned plates (raster LOD) */}
+              {plateLayers.length > 0 && (
+                <g className="atlas-plates-layer">
+                  {plateLayers.map(({ map, size }) => (
+                    <g key={`plate-${map.slug}`}>
+                      <rect
+                        x={map.min_x_mi}
+                        y={-map.max_y_mi}
+                        width={map.max_x_mi - map.min_x_mi}
+                        height={map.max_y_mi - map.min_y_mi}
+                        fill="#FFFFFF"
+                        opacity={overlayOpacity}
+                      />
+                      <image
+                        href={getMapImageUrl(map.slug, size)}
+                        x={map.min_x_mi}
+                        y={-map.max_y_mi}
+                        width={map.max_x_mi - map.min_x_mi}
+                        height={map.max_y_mi - map.min_y_mi}
+                        preserveAspectRatio="none"
+                        opacity={overlayOpacity}
+                        style={{ cursor: 'pointer' }}
+                        onDoubleClick={(ev) => {
+                          ev.stopPropagation();
+                          setLightboxMapSlug(map.slug);
+                        }}
+                      />
+                    </g>
+                  ))}
+                </g>
+              )}
+
               {/* Selected Map Plate Georeferenced Overlay on World Footprint */}
               {hasMapImages &&
                 overlaySelectedMap &&
@@ -1149,8 +1298,8 @@ export function WorldAtlasView({
                       href={getMapImageUrl(selectedMap.slug, 'full')}
                       x={selectedMap.min_x_mi}
                       y={-selectedMap.max_y_mi}
-                      width={Math.max(40, selectedMap.max_x_mi - selectedMap.min_x_mi)}
-                      height={Math.max(40, selectedMap.max_y_mi - selectedMap.min_y_mi)}
+                      width={selectedMap.max_x_mi - selectedMap.min_x_mi}
+                      height={selectedMap.max_y_mi - selectedMap.min_y_mi}
                       preserveAspectRatio="xMidYMid meet"
                       opacity={overlayOpacity}
                     />
@@ -1165,8 +1314,8 @@ export function WorldAtlasView({
                     const isHovered = hoveredMapSlug === map.slug;
                     const isSelected = selectedMapSlug === map.slug;
                     const isHighlighted = isHovered || isSelected;
-                    const bw = Math.max(12, map.max_x_mi - map.min_x_mi);
-                    const bh = Math.max(12, map.max_y_mi - map.min_y_mi);
+                    const bw = Math.max(strokeUnit * 6, map.max_x_mi - map.min_x_mi);
+                    const bh = Math.max(strokeUnit * 6, map.max_y_mi - map.min_y_mi);
                     const isPinScale = map.scale_tier === 'city_town' || map.scale_tier === 'dungeon_interior';
 
                     if (map.scale_tier === 'world' && !isHighlighted) {
@@ -1192,7 +1341,7 @@ export function WorldAtlasView({
                           width={bw}
                           height={bh}
                           fill={meta.color}
-                          fillOpacity={isHighlighted ? 0.28 : isPinScale ? 0.16 : 0.05}
+                          fillOpacity={plateSlugs.has(map.slug) ? 0 : isHighlighted ? 0.28 : isPinScale ? 0.16 : 0.05}
                           stroke={meta.color}
                           strokeWidth={isHighlighted ? strokeUnit * 2.4 : strokeUnit * 0.85}
                           strokeDasharray={map.scale_tier === 'world' ? `${strokeUnit * 6} ${strokeUnit * 4}` : undefined}
@@ -1229,14 +1378,52 @@ export function WorldAtlasView({
                 </g>
               )}
 
+              {/* Numbered key labels on visible plates, linked to their articles */}
+              {labelledPlates.length > 0 && (
+                <g className="atlas-plate-labels">
+                  {labelledPlates.map(({ map }) => {
+                    const w = map.max_x_mi - map.min_x_mi;
+                    const h = map.max_y_mi - map.min_y_mi;
+                    return (map.labels ?? []).map((lb, idx) => {
+                      const cx = map.min_x_mi + lb.x * w;
+                      const cy = -map.max_y_mi + lb.y * h;
+                      const linked = Boolean(lb.entity_slug && lb.entity_type);
+                      const r = strokeUnit * 7;
+                      return (
+                        <g
+                          key={`${map.slug}-lb-${lb.n}-${idx}`}
+                          style={{ cursor: linked ? 'pointer' : 'help' }}
+                          onPointerDown={(ev) => ev.stopPropagation()}
+                          onClick={(ev) => {
+                            ev.stopPropagation();
+                            if (linked) onNavigateEntity(lb.entity_type as EntityType, lb.entity_slug as string, lb.name ?? undefined);
+                          }}
+                        >
+                          <title>{`${lb.n}. ${lb.name ?? 'Unlisted in key'}${linked ? ' (open article)' : ''}`}</title>
+                          <circle
+                            cx={cx}
+                            cy={cy}
+                            r={r}
+                            fill={linked ? '#155E63' : '#B4432C'}
+                            fillOpacity={0.18}
+                            stroke={linked ? '#155E63' : '#B4432C'}
+                            strokeWidth={strokeUnit * 1.4}
+                          />
+                        </g>
+                      );
+                    });
+                  })}
+                </g>
+              )}
+
               {/* Highlighted Area of Interest (AOI) Box */}
               {activeAoiBox && (
                 <g pointerEvents="none">
                   <rect
                     x={activeAoiBox.min_x_mi}
                     y={-activeAoiBox.max_y_mi}
-                    width={Math.max(4, activeAoiBox.max_x_mi - activeAoiBox.min_x_mi)}
-                    height={Math.max(4, activeAoiBox.max_y_mi - activeAoiBox.min_y_mi)}
+                    width={Math.max(strokeUnit * 2, activeAoiBox.max_x_mi - activeAoiBox.min_x_mi)}
+                    height={Math.max(strokeUnit * 2, activeAoiBox.max_y_mi - activeAoiBox.min_y_mi)}
                     fill="#155E63"
                     fillOpacity="0.14"
                     stroke="#155E63"
@@ -1267,7 +1454,7 @@ export function WorldAtlasView({
                   <circle
                     cx={queryPoint.x}
                     cy={-queryPoint.y}
-                    r={Math.max(28, Math.round(viewBox.w * 0.028))}
+                    r={viewBox.w * 0.028}
                     fill="#155E63"
                     fillOpacity="0.12"
                     stroke="#155E63"
@@ -1355,7 +1542,7 @@ export function WorldAtlasView({
 
             <div className="atlas-scale-overlay" aria-hidden="true">
               <div className="atlas-scale-bar-label mono">
-                0 — {activeScaleMiles / 2} — {activeScaleMiles} mi ({Math.round(activeScaleMiles * KM_PER_MILE)} km)
+                0 — {formatScaleTick(activeScaleMiles / 2)} — {formatScaleDistance(activeScaleMiles)}
               </div>
               <div className="atlas-scale-bar-track" style={{ width: `${scaleBarWidthPx}px` }}>
                 <span className="atlas-scale-seg dark" />

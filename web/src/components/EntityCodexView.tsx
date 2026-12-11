@@ -13,7 +13,7 @@ import {
   Scale,
   Search,
 } from 'lucide-react';
-import { fetchEntities, fetchEntityDetail, fetchWikiNetwork } from '../api/client';
+import { fetchArticle, fetchEntities, fetchEntityDetail, fetchWikiNetwork } from '../api/client';
 import { CODEX_VIEW_CONFIGS, editionLabel, fmtVal, formatMasterId, humanizeCode } from '../config/views';
 import type {
   CompendiumEntity,
@@ -22,11 +22,13 @@ import type {
   EntityType,
   SourceBook,
   WikiNetworkPayload,
+  WikiArticle,
 } from '../types/compendium';
 import { CitationBadge } from './CitationBadge';
 import { CreatureGeneratorsPanel } from './CreatureGeneratorsPanel';
 import { ForceGraphCanvas } from './ForceGraphCanvas';
 import { StructuredProse } from './StructuredProse';
+import { WikiArticleView } from './WikiArticleView';
 import { parseAttributesStrip } from '../utils/structuredText';
 import { reflowArchivalText } from '../utils/textReflow';
 import {
@@ -49,6 +51,7 @@ interface EntityCodexViewProps {
   onJumpToIssue?: (issueCode: string) => void;
   onOpenNetworkFocus?: (focusSlug: string | null, label?: string) => void;
   onActiveLabelChange?: (label: string) => void;
+  onOpenAtlasMap?: (mapSlug: string, label: string) => void;
 }
 
 const PAGE_SIZE = 50;
@@ -67,6 +70,7 @@ export function EntityCodexView({
   onJumpToIssue,
   onOpenNetworkFocus,
   onActiveLabelChange,
+  onOpenAtlasMap,
 }: EntityCodexViewProps) {
   const config = CODEX_VIEW_CONFIGS[entityType];
   const [searchText, setSearchText] = useState('');
@@ -88,6 +92,19 @@ export function EntityCodexView({
   const [showVerbatim, setShowVerbatim] = useState(false);
   const [showLocalGraph, setShowLocalGraph] = useState(false);
   const [wikiNet, setWikiNet] = useState<WikiNetworkPayload | null>(null);
+  const [article, setArticle] = useState<WikiArticle | null>(null);
+
+  useEffect(() => {
+    setArticle(null);
+    if (!selectedSlug) return;
+    let live = true;
+    fetchArticle(entityType, selectedSlug).then((a) => {
+      if (live) setArticle(a);
+    });
+    return () => {
+      live = false;
+    };
+  }, [entityType, selectedSlug]);
 
   // Reset local filters when switching entity type
   useEffect(() => {
@@ -320,6 +337,12 @@ export function EntityCodexView({
   }, [detail?.crossrefs]);
 
   const visibleStats = showEmptyStats ? config.statFields : populatedStats.populated;
+  // Location stat fields were scraped from map-key fragments, so the article's own infobox replaces
+  // them; other types keep their indexed stat grid unless the article carries a fuller set of facts.
+  const articleReplacesStats = Boolean(
+    article && (entityType === 'locations' || article.facts.length >= Math.max(2, visibleStats.length)),
+  );
+
 
   const scrollToFolioSection = (elementId: string) => {
     const el = document.getElementById(elementId);
@@ -797,7 +820,7 @@ export function EntityCodexView({
                     Attributes
                   </button>
                 )}
-                {activeProseSections.map((sec) => (
+                {!article && activeProseSections.map((sec) => (
                   <button
                     key={sec.key}
                     type="button"
@@ -807,7 +830,7 @@ export function EntityCodexView({
                     {sec.label}
                   </button>
                 ))}
-                {detail.raw_excerpt && (
+                {detail.raw_excerpt && !article && (
                   <button
                     type="button"
                     className="section-jump-chip"
@@ -822,7 +845,7 @@ export function EntityCodexView({
               </nav>
             )}
 
-            {visibleStats.length > 0 && (
+            {visibleStats.length > 0 && !articleReplacesStats && (
               <div id="folio-stats" className="stat-grid-wrap">
                 <div className="stat-grid">
                   {visibleStats.map((sf) => {
@@ -866,7 +889,19 @@ export function EntityCodexView({
 
             {entityType === 'creatures' && <CreatureGeneratorsPanel creature={detail} />}
 
-            {(() => {
+            {article && (
+              <WikiArticleView
+                article={article}
+                title={detail.name}
+                bookLabel={typeof detail.book_short_title === 'string' ? detail.book_short_title : null}
+                wikiLinks={inlineWikiLinks}
+                onNavigateEntity={onNavigateEntity}
+                onOpenPage={onOpenPage}
+                onOpenAtlasMap={onOpenAtlasMap}
+              />
+            )}
+
+            {!article && (() => {
               const folioLinkedTracker = new Set<string>();
               return activeProseSections.map((sec) => (
                 <div key={sec.key} id={`folio-sec-${sec.key}`} className="prose-section">
@@ -994,7 +1029,7 @@ export function EntityCodexView({
               </div>
             )}
 
-            {detail.raw_excerpt && (
+            {detail.raw_excerpt && !article && (
               <div id="folio-verbatim" className="verbatim-box">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
                   <button

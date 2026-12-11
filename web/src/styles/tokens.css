@@ -3519,3 +3519,170 @@ textarea {
   font-size: 0.75rem;
   color: var(--ink-secondary);
 }
+
+/* ---- Wiki article (etl/16 verbatim sections) ---- */
+.wiki-article {
+  margin-top: 16px;
+  display: flow-root;
+  /* The article sits in a resizable detail pane, so stacking follows the pane width, not the viewport. */
+  container-type: inline-size;
+}
+.wiki-infobox {
+  float: right;
+  width: min(300px, 100%);
+  margin: 0 0 14px 18px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+.wiki-infobox-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 8px 12px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.wiki-infobox-figure,
+.wiki-figure-img {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--bg-folio);
+  cursor: zoom-in;
+}
+.wiki-infobox-figure img,
+.wiki-figure-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain;
+}
+.wiki-figure-caption {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  padding: 4px 10px 8px;
+  text-align: center;
+}
+.wiki-infobox-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.wiki-infobox-table th,
+.wiki-infobox-table td {
+  padding: 5px 10px;
+  vertical-align: top;
+  border-top: 1px solid var(--border-hairline);
+  text-align: left;
+}
+.wiki-infobox-table th {
+  width: 40%;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+.wiki-toc {
+  display: inline-block;
+  min-width: 220px;
+  max-width: 100%;
+  margin: 4px 0 14px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  font-size: 0.85rem;
+}
+.wiki-toc-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.wiki-toc ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.wiki-toc a {
+  color: var(--accent-prussian);
+}
+.wiki-h {
+  clear: none;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 18px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.wiki-body > p,
+.wiki-body .structured-prose {
+  line-height: 1.6;
+}
+.wiki-kv {
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.wiki-key-list {
+  margin: 6px 0 10px;
+  padding-left: 2.6em;
+  line-height: 1.5;
+}
+.wiki-key-list li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--ink-muted);
+}
+.wiki-maps {
+  clear: both;
+}
+.wiki-map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.wiki-figure {
+  margin: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+.wiki-figure figcaption {
+  padding: 6px 10px 8px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.wiki-figure-role {
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+.wiki-figure-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.wiki-sources {
+  clear: both;
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+.wiki-source-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent-prussian);
+  cursor: pointer;
+  text-decoration: underline;
+}
+@container (max-width: 640px) {
+  .wiki-infobox {
+    float: none;
+    width: 100%;
+    margin: 0 0 14px;
+  }
+}

@@ -5,11 +5,13 @@ import type {
   EditionFilter,
   EngineMode,
   EntityType,
+  MapImageSize,
   PaginatedResponse,
   RulesIssue,
   SearchHit,
   SourceBook,
   VisualPagesCatalog,
+  WikiArticle,
   WikiInconsistency,
   WikiNetworkPayload,
   WikiNetworkStatus,
@@ -32,6 +34,7 @@ import {
   staticFetchWorldAtlas,
   staticGetBasemapImageUrl,
   staticGetMapImageUrl,
+  staticGetBasemapTileUrl,
 } from './staticClient';
 
 const API_BASE = '/api/v1';
@@ -372,9 +375,14 @@ export async function fetchWorldAtlas(signal?: AbortSignal): Promise<WorldAtlasP
   return fetchJson<WorldAtlasPayload>(`${API_BASE}/maps`, signal);
 }
 
-export function getMapImageUrl(slug: string, size: 'thumb' | 'full' = 'full'): string {
+export function getMapImageUrl(slug: string, size: MapImageSize = 'full'): string {
   if (IS_STATIC) return staticGetMapImageUrl(slug, size);
   return `${API_BASE}/maps/${encodeURIComponent(slug)}/image?size=${size}`;
+}
+
+export function getBasemapTileUrl(basemapId: string, z: number, col: number, row: number): string {
+  if (IS_STATIC) return staticGetBasemapTileUrl(basemapId, z, col, row);
+  return `${API_BASE}/maps/tiles/${encodeURIComponent(basemapId)}/${z}/${col}_${row}`;
 }
 
 export function getBasemapImageUrl(basemapId: string): string {
@@ -383,3 +391,21 @@ export function getBasemapImageUrl(basemapId: string): string {
 }
 
 export const IS_STATIC_BUILD = IS_STATIC;
+
+const articleCache = new Map<EntityType, Promise<Record<string, WikiArticle>>>();
+const ARTICLES_BASE = `${(import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/'}data/articles`;
+
+/** Articles are static JSON in both modes (the local server serves web/dist, which includes public/data). */
+export function fetchArticle(type: EntityType, slug: string): Promise<WikiArticle | null> {
+  let pending = articleCache.get(type);
+  if (!pending) {
+    pending = fetch(`${ARTICLES_BASE}/${type}.json`, { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? (res.json() as Promise<Record<string, WikiArticle>>) : {}))
+      .catch(() => {
+        articleCache.delete(type);
+        return {};
+      });
+    articleCache.set(type, pending);
+  }
+  return pending.then((all) => all[slug] ?? null);
+}

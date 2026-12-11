@@ -17,7 +17,40 @@
         "min_y_mi": -1554,
         "max_y_mi": 1424
       },
-      "attribution": "B26 p.13 \u2014 Color Map of the Known World (C. Gleba, 2012 GM Kit)"
+      "attribution": "B26 p.13 \u2014 Color Map of the Known World (C. Gleba, 2012 GM Kit)",
+      "pyramid": {
+        "tile": 512,
+        "levels": [
+          {
+            "z": 0,
+            "width": 476,
+            "height": 354,
+            "cols": 1,
+            "rows": 1
+          },
+          {
+            "z": 1,
+            "width": 952,
+            "height": 708,
+            "cols": 2,
+            "rows": 2
+          },
+          {
+            "z": 2,
+            "width": 1904,
+            "height": 1416,
+            "cols": 4,
+            "rows": 3
+          },
+          {
+            "z": 3,
+            "width": 3808,
+            "height": 2832,
+            "cols": 8,
+            "rows": 6
+          }
+        ]
+      }
     },
     {
       "id": "b26-relief",
@@ -32,7 +65,40 @@
         "min_y_mi": -1539,
         "max_y_mi": 1439
       },
-      "attribution": "B26 p.14 \u2014 Unlabeled Relief Map of the Known World (2012 GM Kit)"
+      "attribution": "B26 p.14 \u2014 Unlabeled Relief Map of the Known World (2012 GM Kit)",
+      "pyramid": {
+        "tile": 512,
+        "levels": [
+          {
+            "z": 0,
+            "width": 425,
+            "height": 412,
+            "cols": 1,
+            "rows": 1
+          },
+          {
+            "z": 1,
+            "width": 850,
+            "height": 825,
+            "cols": 2,
+            "rows": 2
+          },
+          {
+            "z": 2,
+            "width": 1700,
+            "height": 1650,
+            "cols": 4,
+            "rows": 4
+          },
+          {
+            "z": 3,
+            "width": 3400,
+            "height": 3300,
+            "cols": 7,
+            "rows": 7
+          }
+        ]
+      }
     },
     {
       "id": "b01-ink",
@@ -47,7 +113,88 @@
         "min_y_mi": -1573,
         "max_y_mi": 1490
       },
-      "attribution": "B01 p.288 (printed p.287) \u2014 Map of the Known World (K. Siembieda)"
+      "attribution": "B01 p.288 (printed p.287) \u2014 Map of the Known World (K. Siembieda)",
+      "pyramid": {
+        "tile": 512,
+        "levels": [
+          {
+            "z": 0,
+            "width": 394,
+            "height": 396,
+            "cols": 1,
+            "rows": 1
+          },
+          {
+            "z": 1,
+            "width": 788,
+            "height": 792,
+            "cols": 2,
+            "rows": 2
+          },
+          {
+            "z": 2,
+            "width": 1577,
+            "height": 1584,
+            "cols": 4,
+            "rows": 4
+          },
+          {
+            "z": 3,
+            "width": 3155,
+            "height": 3168,
+            "cols": 7,
+            "rows": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "b25-color",
+      "label": "Bizantium Color Map (2013)",
+      "book_code": "B25",
+      "src_pdf_page": 198,
+      "width": 1441,
+      "height": 1538,
+      "bounds": {
+        "min_x_mi": -1935,
+        "max_x_mi": 1816,
+        "min_y_mi": -1479,
+        "max_y_mi": 1979
+      },
+      "attribution": "B25 back cover \u2014 Palladium Map of the Known World (Tad Davis, 2013)",
+      "pyramid": {
+        "tile": 512,
+        "levels": [
+          {
+            "z": 0,
+            "width": 360,
+            "height": 384,
+            "cols": 1,
+            "rows": 1
+          },
+          {
+            "z": 1,
+            "width": 720,
+            "height": 769,
+            "cols": 2,
+            "rows": 2
+          },
+          {
+            "z": 2,
+            "width": 1441,
+            "height": 1538,
+            "cols": 3,
+            "rows": 4
+          },
+          {
+            "z": 3,
+            "width": 2883,
+            "height": 3077,
+            "cols": 6,
+            "rows": 7
+          }
+        ]
+      }
     }
   ],
   "dimensions": {
@@ -1219,5 +1366,10 @@
       "width": 1239,
       "height": 1646
     }
+  },
+  "levels": {
+    "thumb": 360,
+    "mid": 900,
+    "full": "150dpi"
   }
 }

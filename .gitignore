@@ -12,3 +12,4 @@ reports/
 research_notes/
 web/dist/
 web/tsconfig.tsbuildinfo
+data/map_ocr/
