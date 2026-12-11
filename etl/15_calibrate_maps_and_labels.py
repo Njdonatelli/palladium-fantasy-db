@@ -34,8 +34,8 @@ MIGRATION = PROJECT_ROOT / "db" / "migrations" / "007_map_calibration_labels.up.
 
 FEET_PER_MILE = 5280.0
 # Plausible plate widths (miles) per tier; a fit outside these is an OCR misread, not a real scale.
-# Local-area maps run from a keep's environs to whole islands, so a tier median says nothing about
-# an unmeasured one; only towns and dungeons, which cluster tightly, get an estimate.
+# Only towns and dungeons are recalibrated. Local-area maps run from a keep's environs to whole
+# islands and are often page insets, so neither a scale-bar width nor a tier median fits them.
 ESTIMATE_TIERS = {"city_town", "dungeon_interior"}
 WIDTH_LIMITS_MI = {
     "city_town": (0.05, 20.0),
@@ -83,7 +83,7 @@ def measure_scale(
     elsewhere on the plate cannot bend the fit; the fit must be near-linear to be trusted.
     """
     best: tuple[float, str] | None = None
-    best_key = (0, 1.0)
+    best_key: tuple[float, ...] = (0, -1.0, 0, -1.0)
     printed_ticks = {int(x) for x in re.findall(r"\d+", (printed or "").replace(",", ""))}
     for st in (t for t in tokens if re.search(r"scale", t["t"], re.I)):
         unit_src = f"{st['t']} {printed or ''}".lower()
@@ -96,8 +96,13 @@ def measure_scale(
             m = re.fullmatch(r"\d{1,5}", t["t"].replace(",", ""))
             if m:
                 cx, cy = center(t["b"])
+                v = int(m.group())
+                # A misread tick ("264" for "2640") would poison every row it joins; when the book's
+                # bar is known, only its values can be ticks.
+                if len(printed_ticks) >= 3 and v not in printed_ticks:
+                    continue
                 if abs(cy - sy) <= 0.08 and abs(cx - sx) <= 0.3:
-                    cands.append((int(m.group()), cx, cy))
+                    cands.append((v, cx, cy))
         for axis in (0, 1):  # 0: horizontal bar, ticks share y; 1: vertical bar, ticks share x
             for anchor in cands:
                 row = [c for c in cands if abs((c[2] if axis == 0 else c[1]) - (anchor[2] if axis == 0 else anchor[1])) < 0.008]
@@ -114,11 +119,14 @@ def measure_scale(
                 # Two ticks can line up by accident; accept them only when the book's printed bar has them.
                 if len(vals) < 3 and not (printed_ticks and set(vals) <= printed_ticks):
                     continue
-                if printed_ticks and len(printed_ticks) >= 3 and not set(vals) <= printed_ticks:
+                # Room numbers (23, 24, 25...) line up like ticks; no bar in feet steps by 1.
+                if unit == "feet" and len(vals) >= 3 and all(b - a == 1 for a, b in zip(vals, vals[1:])):
                     continue
                 span_units = 1.0 / fit[0]
                 width_units = span_units if axis == 0 else span_units / aspect
-                key = (len(vals), -fit[1])
+                # The real bar sits right beside its "Scale" label; stray number rows sit further off.
+                off = abs(sum((c[2] if axis == 0 else c[1]) for c in row) / len(row) - (sy if axis == 0 else sx))
+                key = (min(len(vals), 3), -round(off, 2), len(vals), -fit[1])
                 if key > best_key:
                     best_key = key
                     best = (width_units / FEET_PER_MILE if unit == "feet" else width_units, unit)
@@ -214,7 +222,11 @@ def run(dry_run: bool = False) -> dict[str, Any]:
         d = dims.get(slug, {"width": 1275, "height": 1650})
         aspect = d["height"] / d["width"]
         src = None
-        if slug in measured:
+        if tier not in ESTIMATE_TIERS:
+            # Local-area maps are often small insets on a text page: the scale bar gives the page's
+            # width, not the map's, so their hand-placed footprints stay.
+            pass
+        elif slug in measured:
             w, src = measured[slug], "printed_scale"
         elif tier in ESTIMATE_TIERS and tier in tier_median and slug in ocr_cache:
             w, src = tier_median[tier], "tier_estimate"

@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any
 
 import pymupdf
-from PIL import Image
+from PIL import Image, ImageDraw
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = PROJECT_ROOT / "data" / "palladium_fantasy.db"
@@ -108,6 +108,22 @@ def pixmap_to_pil(pix: pymupdf.Pixmap) -> Image.Image:
     if pix.n >= 4:
         pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
     return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+
+
+def blank_purchaser_stamp(page: pymupdf.Page, img: Image.Image) -> int:
+    """White out the store's per-purchaser watermark line ("Name (Order #...)") on a rendered page.
+
+    The stamp carries a buyer's name and order number, so it must never reach a published plate.
+    Returns the number of lines blanked.
+    """
+    sx, sy = img.width / page.rect.width, img.height / page.rect.height
+    draw = ImageDraw.Draw(img)
+    hits = 0
+    for x0, y0, x1, y1, text, *_ in page.get_text("blocks"):
+        if "(Order #" in text:
+            draw.rectangle([x0 * sx - 4, y0 * sy - 4, x1 * sx + 4, y1 * sy + 4], fill="white")
+            hits += 1
+    return hits
 
 
 def render_all(
@@ -202,6 +218,7 @@ def render_all(
                     page = doc[src_p - 1]
                     pix = page.get_pixmap(dpi=dpi, alpha=False)
                     img = pixmap_to_pil(pix)
+                    blank_purchaser_stamp(page, img)
                     page_cache[src_p] = img
 
                 img.save(full_path, format="WEBP", quality=82, method=4)
